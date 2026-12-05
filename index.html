@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strażak PSP Trening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Układ: jeden ekran na raz (menu / quiz / nauka / gra), kolumna max 880px, HUD u góry jak w grze NES. */
+:root{
+  /* TRYB DZIENNY */
+  --bg:#dfe3ee;
+  --bg2:#eef1f8;
+  --panel:#ffffff;
+  --panel2:#f1f3fa;
+  --ink:#141a2e;
+  --muted:#5a6384;
+  --line:#141a2e;
+  --red:#c92a1f;
+  --orange:#e06a00;
+  --yellow:#c99700;
+  --green:#1f8a3b;
+  --blue:#1e4fb5;
+  --shadow:rgba(20,26,46,.35);
+  --star:rgba(20,26,46,.10);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#070a16;
+    --bg2:#0e1428;
+    --panel:#151c38;
+    --panel2:#1d2650;
+    --ink:#f3f5ff;
+    --muted:#9aa5d4;
+    --line:#2f3c75;
+    --red:#ff4d3d;
+    --orange:#ff9324;
+    --yellow:#ffd23f;
+    --green:#44d66a;
+    --blue:#5b8cff;
+    --shadow:rgba(0,0,0,.6);
+    --star:rgba(255,255,255,.22);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#070a16;
+  --bg2:#0e1428;
+  --panel:#151c38;
+  --panel2:#1d2650;
+  --ink:#f3f5ff;
+  --muted:#9aa5d4;
+  --line:#2f3c75;
+  --red:#ff4d3d;
+  --orange:#ff9324;
+  --yellow:#ffd23f;
+  --green:#44d66a;
+  --blue:#5b8cff;
+  --shadow:rgba(0,0,0,.6);
+  --star:rgba(255,255,255,.22);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 62%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 61% 41%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 73%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 88%, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 21% 44%, var(--star) 50%, transparent 51%),
+    radial-gradient(1200px 500px at 50% -10%, var(--bg2) 0%, transparent 70%);
+  color:var(--ink);
+  font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+.pix{font-family:"Press Start 2P","Archivo",monospace;letter-spacing:.02em;line-height:1.5}
+
+.wrap{
+  max-width:880px;margin:0 auto;padding:12px 16px 32px;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom));
+  min-height:100%;display:flex;flex-direction:column;gap:14px;
+}
+
+/* ---------- HUD ---------- */
+.hud{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:3px solid var(--line);background:var(--panel);
+  box-shadow:5px 5px 0 var(--shadow);
+  padding:8px 10px;
+}
+.hud .brand{font-size:11px;color:var(--red);white-space:nowrap}
+.hud .spacer{flex:1 1 auto}
+.chip{
+  font-size:10px;border:2px solid var(--line);background:var(--panel2);
+  padding:5px 8px;white-space:nowrap;color:var(--ink);
+}
+.chip b{color:var(--yellow)}
+button{font-family:inherit;color:inherit}
+.btn{
+  font-family:"Press Start 2P","Archivo",monospace;font-size:10px;
+  border:3px solid var(--line);background:var(--panel2);color:var(--ink);
+  padding:9px 11px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);
+  transition:transform .05s linear, box-shadow .05s linear;
+}
+.btn:hover{background:var(--panel)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--line)}
+.btn.go{background:var(--green);color:#06230f}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- MENU ---------- */
+.title-card{
+  border:3px solid var(--line);background:var(--panel);box-shadow:7px 7px 0 var(--shadow);
+  padding:22px 18px;text-align:center;position:relative;overflow:hidden;
+}
+.title-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom, rgba(0,0,0,.08) 0 2px, transparent 2px 4px);
+  mix-blend-mode:multiply;opacity:.5;
+}
+:root[data-theme="dark"] .title-card::after,
+.t-dark .title-card::after{mix-blend-mode:normal;opacity:.35}
+.logo{
+  font-family:"Press Start 2P",monospace;font-size:clamp(20px,7.2vw,42px);line-height:1.25;
+  color:var(--red);margin:0;
+  text-shadow:3px 3px 0 var(--yellow), 6px 6px 0 var(--shadow);
+}
+.logo .sub{display:block;font-size:clamp(9px,2.6vw,14px);color:var(--ink);text-shadow:2px 2px 0 var(--shadow);margin-top:12px}
+.tagline{color:var(--muted);font-size:14px;margin:14px auto 0;max-width:52ch}
+
+.select-label{font-size:11px;color:var(--yellow);margin:4px 2px}
+.menu-list{display:flex;flex-direction:column;gap:10px}
+.menu-item{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  border:3px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 var(--shadow);
+  padding:14px 14px;cursor:pointer;
+  transition:transform .06s linear, box-shadow .06s linear, background .1s;
+}
+.menu-item:hover,.menu-item:focus-visible{background:var(--panel2);outline:none}
+.menu-item:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.menu-item:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--shadow)}
+.menu-item .icon{width:44px;height:44px;flex:0 0 44px}
+.menu-item .mi-name{font-family:"Press Start 2P",monospace;font-size:13px;display:block;margin-bottom:6px}
+.menu-item .mi-desc{font-size:13.5px;color:var(--muted);display:block}
+.menu-item.m1 .mi-name{color:var(--red)}
+.menu-item.m2 .mi-name{color:var(--blue)}
+.menu-item.m3 .mi-name{color:var(--green)}
+.cursor{font-size:14px;color:var(--yellow);width:18px;flex:0 0 18px}
+
+.foot{font-size:12px;color:var(--muted);text-align:center;padding:6px 0 0}
+.foot b{color:var(--ink)}
+.credit{padding-top:14px}
+.credit a{
+  font-size:13px;font-weight:700;color:var(--red);
+  text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;
+}
+.credit a:hover{color:var(--yellow);border-color:var(--yellow)}
+.credit a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.credit span{
+  display:block;margin-top:9px;font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted)
+}
+
+/* ---------- KARTA PYTANIA ---------- */
+.panel{
+  border:3px solid var(--line);background:var(--panel);box-shadow:6px 6px 0 var(--shadow);padding:16px;
+}
+.q-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:10px;font-family:"Press Start 2P",monospace;border:2px solid var(--line);padding:4px 7px;background:var(--panel2);color:var(--muted)}
+.tag.multi{background:var(--yellow);color:#241a00;border-color:var(--line)}
+.q-text{font-size:19px;font-weight:700;line-height:1.4;margin:0 0 14px;text-wrap:balance}
+.answers{display:flex;flex-direction:column;gap:9px}
+.ans{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  border:3px solid var(--line);background:var(--panel2);color:var(--ink);
+  padding:11px 12px;cursor:pointer;font-size:15.5px;line-height:1.45;
+  box-shadow:3px 3px 0 var(--shadow);transition:transform .05s linear, box-shadow .05s linear;
+}
+.ans:hover{background:var(--panel)}
+.ans:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.ans:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.ans .lt{
+  font-family:"Press Start 2P",monospace;font-size:12px;flex:0 0 auto;
+  border:2px solid var(--line);padding:5px 6px;background:var(--panel);min-width:28px;text-align:center;
+}
+.ans.sel{background:var(--blue);color:#fff}
+.ans.sel .lt{background:#fff;color:var(--blue)}
+.ans.ok{background:var(--green);color:#06230f}
+.ans.ok .lt{background:#06230f;color:var(--green)}
+.ans.bad{background:var(--red);color:#fff}
+.ans.bad .lt{background:#fff;color:var(--red)}
+.ans.miss{border-style:dashed;border-color:var(--green)}
+.note{
+  margin-top:12px;border-left:6px solid var(--yellow);background:var(--panel2);
+  padding:10px 12px;font-size:14px;color:var(--ink)
+}
+.note b{color:var(--yellow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+
+/* pasek postępu */
+.bar{height:14px;border:3px solid var(--line);background:var(--panel2);padding:2px}
+.bar > i{display:block;height:100%;background:var(--red);transition:width .2s linear}
+
+/* ---------- WYNIK ---------- */
+.result{text-align:center;padding:24px 16px}
+.result .verdict{font-family:"Press Start 2P",monospace;font-size:clamp(16px,5.5vw,28px);margin:0 0 14px}
+.result .verdict.pass{color:var(--green);text-shadow:3px 3px 0 var(--shadow)}
+.result .verdict.fail{color:var(--red);text-shadow:3px 3px 0 var(--shadow)}
+.score{font-family:"Press Start 2P",monospace;font-size:clamp(28px,11vw,56px);margin:6px 0}
+.score small{font-size:.4em;color:var(--muted)}
+.meter{max-width:420px;margin:16px auto}
+.legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.review{margin-top:18px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.review h3{font-family:"Press Start 2P",monospace;font-size:12px;margin:8px 0 0;color:var(--yellow)}
+
+/* ---------- NAUKA: filtry ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{
+  font-size:12px;border:2px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:7px 9px;cursor:pointer;
+}
+.fchip[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--line)}
+.fchip:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ---------- GRA ---------- */
+.game-wrap{border:3px solid var(--line);background:#000;box-shadow:6px 6px 0 var(--shadow);position:relative;overflow:hidden}
+#game{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;background:#0a1026}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pad .side{display:flex;gap:10px}
+.pad .side.right{justify-content:flex-end}
+.pbtn{
+  flex:1 1 0;min-height:62px;border:3px solid var(--line);background:var(--panel2);
+  font-family:"Press Start 2P",monospace;font-size:11px;color:var(--ink);
+  box-shadow:3px 3px 0 var(--shadow);cursor:pointer;user-select:none;touch-action:none;
+}
+.pbtn:active,.pbtn.on{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow);background:var(--blue);color:#fff}
+.pbtn.fire{background:var(--blue);color:#fff}
+.pbtn.fire:active,.pbtn.fire.on{background:var(--yellow);color:#241a00}
+.hint{font-size:12.5px;color:var(--muted)}
+.hint kbd{
+  font-family:"Press Start 2P",monospace;font-size:9px;border:2px solid var(--line);
+  padding:3px 5px;background:var(--panel2);color:var(--ink)
+}
+.hidden{display:none !important}
+
+@media (max-width:520px){
+  .wrap{padding:10px 12px 24px}
+  .q-text{font-size:17.5px}
+  .ans{font-size:15px}
+  .menu-item .mi-name{font-size:11px}
+  .hud .brand{font-size:9px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ====== HUD ====== -->
+  <header class="hud">
+    <span class="brand pix">PSP&nbsp;TRENING</span>
+    <span class="spacer"></span>
+    <span class="chip pix" id="hudStat">REKORD <b>--</b></span>
+    <button class="btn ghost" id="themeBtn" type="button" title="Tryb dzienny / nocny">NOC</button>
+    <button class="btn ghost hidden" id="backBtn" type="button">&lt; MENU</button>
+  </header>
+
+  <!-- ====== MENU ====== -->
+  <main id="screen-menu">
+    <div class="title-card">
+      <h1 class="logo">STRAŻAK<span class="sub">POWTÓRKA DO EGZAMINU PSP</span></h1>
+      <p class="tagline">63 pytania z 5 działów: podstawy działań, gaz i LPG, fotowoltaika, pożary budynków, prądy gaśnicze i pożary wewnętrzne.</p>
+    </div>
+
+    <p class="select-label pix">PLAY SELECT</p>
+    <div class="menu-list">
+      <button class="menu-item m1" type="button" data-go="quiz">
+        <span class="cursor pix">&#9654;</span>
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="2" y="5" width="12" height="3" fill="currentColor" style="color:var(--red)"/>
+          <rect x="4" y="3" width="8" height="2" fill="currentColor" style="color:var(--red)"/>
+          <rect x="1" y="8" width="14" height="2" fill="currentColor" style="color:var(--yellow)"/>
+          <rect x="3" y="10" width="10" height="3" fill="currentColor" style="color:var(--muted)"/>
+          <rect x="6" y="11" width="4" height="2" fill="currentColor" style="color:var(--ink)"/>
+        </svg>
+        <span>
+          <span class="mi-name">SPRAWDŹ SIĘ</span>
+          <span class="mi-desc">30 losowych pytań, bez podpowiedzi. Zaliczenie od 80% (24/30).</span>
+        </span>
+      </button>
+
+      <button class="menu-item m2" type="button" data-go="learn">
+        <span class="cursor pix">&#9654;</span>
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="2" y="2" width="12" height="12" fill="currentColor" style="color:var(--blue)"/>
+          <rect x="4" y="4" width="8" height="2" fill="currentColor" style="color:var(--panel)"/>
+          <rect x="4" y="7" width="8" height="1" fill="currentColor" style="color:var(--panel)"/>
+          <rect x="4" y="9" width="5" height="1" fill="currentColor" style="color:var(--panel)"/>
+          <rect x="4" y="11" width="7" height="1" fill="currentColor" style="color:var(--panel)"/>
+        </svg>
+        <span>
+          <span class="mi-name">NAUKA</span>
+          <span class="mi-desc">Losowe pytania z natychmiastowym sprawdzeniem i uwagami. Nie wiesz? Pokaż poprawną odpowiedź. Możesz wybrać dział.</span>
+        </span>
+      </button>
+
+      <button class="menu-item m3" type="button" data-go="game">
+        <span class="cursor pix">&#9654;</span>
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="4" fill="currentColor" style="color:var(--yellow)"/>
+          <rect x="5" y="4" width="6" height="4" fill="currentColor" style="color:var(--orange)"/>
+          <rect x="4" y="7" width="8" height="5" fill="currentColor" style="color:var(--red)"/>
+          <rect x="6" y="9" width="4" height="3" fill="currentColor" style="color:var(--yellow)"/>
+          <rect x="2" y="12" width="12" height="2" fill="currentColor" style="color:var(--green)"/>
+        </svg>
+        <span>
+          <span class="mi-name">PRZERWA</span>
+          <span class="mi-desc">Mini-gra: gaś pożar prądem wody, uważaj na iskry. Strzałki + spacja albo przyciski na ekranie.</span>
+        </span>
+      </button>
+    </div>
+
+    <p class="foot credit">
+      proudly made by <a href="https://mbienkow.ski" target="_blank" rel="noopener noreferrer">mbienkow.ski</a>
+      <span>art direction lab</span>
+    </p>
+  </main>
+
+  <!-- ====== SPRAWDŹ SIĘ ====== -->
+  <main id="screen-quiz" class="hidden">
+    <div class="row" style="justify-content:space-between">
+      <span class="chip pix" id="qCounter">PYT. 1/30</span>
+      <span class="chip pix" id="qMarked">ZAZNACZONO 0</span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="qBar" style="width:0%"></i></div>
+    <section class="panel" id="qCard"></section>
+    <div class="row end">
+      <button class="btn ghost" id="qPrev" type="button">&lt; WSTECZ</button>
+      <button class="btn primary" id="qNext" type="button">DALEJ &gt;</button>
+    </div>
+    <p class="hint">Część pytań ma więcej niż jedną poprawną odpowiedź i nie jest to nigdzie oznaczone. Klikaj warianty, żeby je zaznaczyć i odznaczyć — liczy się dokładnie cały komplet.</p>
+  </main>
+
+  <!-- ====== WYNIK ====== -->
+  <main id="screen-result" class="hidden">
+    <section class="panel result" id="resultCard"></section>
+    <div class="row end">
+      <button class="btn ghost" id="rAgain" type="button">NOWY TEST</button>
+      <button class="btn primary" id="rWrong" type="button">POPRAW BŁĘDY</button>
+    </div>
+    <section id="reviewList" class="review"></section>
+  </main>
+
+  <!-- ====== NAUKA ====== -->
+  <main id="screen-learn" class="hidden">
+    <div class="row" style="justify-content:space-between">
+      <span class="chip pix" id="lStreak">SERIA <b>0</b></span>
+      <span class="chip pix" id="lScore">0 / 0</span>
+    </div>
+    <div class="filters" id="lFilters"></div>
+    <section class="panel" id="lCard"></section>
+    <div class="row end">
+      <button class="btn ghost" id="lCheck" type="button">SPRAWDŹ</button>
+      <button class="btn go" id="lNext" type="button">NASTĘPNE &gt;</button>
+    </div>
+  </main>
+
+  <!-- ====== GRA ====== -->
+  <main id="screen-game" class="hidden">
+    <div class="game-wrap">
+      <canvas id="game" width="320" height="200"></canvas>
+    </div>
+    <div class="pad" id="pad">
+      <div class="side left">
+        <button class="pbtn" type="button" data-k="left" aria-label="W lewo">&#9664;</button>
+        <button class="pbtn" type="button" data-k="right" aria-label="W prawo">&#9654;</button>
+      </div>
+      <div class="side right">
+        <button class="pbtn" type="button" data-k="jump" aria-label="Skok">SKOK</button>
+        <button class="pbtn fire" type="button" data-k="fire" aria-label="Woda">WODA</button>
+      </div>
+    </div>
+    <p class="hint">
+      <kbd>&#9664;</kbd> <kbd>&#9654;</kbd> ruch &nbsp;·&nbsp; <kbd>&#9650;</kbd> celuj w górę &nbsp;·&nbsp;
+      <kbd>SPACJA</kbd> skok &nbsp;·&nbsp; <kbd>X</kbd> woda &nbsp;·&nbsp; <kbd>P</kbd> pauza.
+      Ugaś wszystkie ogniska zanim budynek spłonie. Trzymaj WODĘ, żeby lać ciągłym prądem.
+    </p>
+  </main>
+
+</div>
+<script>
+/* ====== BAZA PYTAŃ ======
+   Źródło: "Powtórka do egzaminu PSP – 61 odczytanych pytań" + zdjęcie slajdu (pyt. 26 i 27 bloku V).
+   multi: true  = pytanie wielokrotnego wyboru (trzeba zaznaczyć wszystkie poprawne)
+   note         = uwaga merytoryczna z opracowania
+*/
+const DZIALY = [
+  { id: 1, name: "Podstawy działań ratowniczo-gaśniczych", short: "Podstawy działań" },
+  { id: 2, name: "Instalacje gazowe i LPG", short: "Gaz i LPG" },
+  { id: 3, name: "Instalacje fotowoltaiczne (PV)", short: "Fotowoltaika" },
+  { id: 4, name: "Pożary budynków mieszkalnych i piwnic", short: "Pożary budynków" },
+  { id: 5, name: "Prądy gaśnicze, pożary wewnętrzne i techniki gaszenia", short: "Prądy gaśnicze" }
+];
+
+const QUESTIONS = [
+{ id:1, dz:1, multi:true, q:"Masowa szybkość spalania:", a:[
+  "określa masę materiału, która została wypalona w jednostce czasu",
+  "określa ilość materiału, która została wypalona w jednostce czasu",
+  "zależy od powierzchni pożaru",
+  "jej jednostką jest kg/s"], c:[0,2,3] },
+
+{ id:2, dz:1, multi:true, q:"Łączność pod względem operacyjnym dzielimy na:", a:[
+  "łączność alarmowania",
+  "łączność dyspozycyjną",
+  "łączność dowodzenia",
+  "łączność współpracy"], c:[0,1,2] },
+
+{ id:3, dz:1, multi:true, q:"Pojazd pożarniczy dysponowany do akcji ratowniczej jako pierwszy lub samodzielny ma mieć obsadę:", a:[
+  "nie jest ona określona żadnymi przepisami",
+  "reguluje ją Rozporządzenie MSWiA z dnia 31 sierpnia 2021 r. w sprawie szczegółowych warunków bezpieczeństwa i higieny służby strażaków PSP",
+  "zapewniającą bezpieczne podjęcie czynności ratowniczych",
+  "pełną obsadę samochodu"], c:[1,2],
+  note:"§ 66 rozporządzenia odpowiada treści C; wariant B wskazuje podstawę prawną." },
+
+{ id:4, dz:1, multi:true, q:"Obowiązkiem posterunku pogorzeliskowego jest:", a:[
+  "dogaszanie zgliszcz za pomocą sprzętu i środków pozostawionych do dyspozycji posterunku",
+  "dozorowanie pogorzeliska",
+  "ustalenie przyczyn zdarzenia",
+  "utrzymywanie łączności z właściwym stanowiskiem kierowania"], c:[0,1,3] },
+
+{ id:5, dz:1, multi:true, q:"Temperatura pożaru wewnętrznego jest to:", a:[
+  "uśredniona po objętości temperatura płomienia",
+  "uśredniona po objętości temperatura gazów w pomieszczeniu",
+  "ilość powietrza dopływającego w jednostce czasu do jednostkowej powierzchni pożaru",
+  "zmienia się w czasie rozwoju pożaru"], c:[1,3] },
+
+{ id:6, dz:1, q:"Ilość wytworzonej pary wodnej z 1 litra wody podanej w warunkach pożarowych:", a:[
+  "zawsze taka sama niezależnie od temperatury w pomieszczeniu objętym pożarem",
+  "w temperaturze 100°C wynosi 1800 l",
+  "zależy od wielkości pomieszczenia objętego pożarem",
+  "zależy od temperatury panującej w pomieszczeniu objętym pożarem"], c:[3],
+  note:"Przy pełnym odparowaniu 1 l wody w 100°C i ciśnieniu atmosferycznym powstaje ok. 1700 l pary." },
+
+{ id:7, dz:1, q:"Prawa ręka podniesiona w górę oznacza:", a:[
+  "zwiększ obroty, zwiększ ciśnienie, podaj wodę",
+  "uwaga, zrozumiano, gotowe",
+  "roty wróć, niebezpieczeństwo, wycofać się",
+  "wolniej, zmniejsz obroty, zmniejsz ciśnienie"], c:[1] },
+
+{ id:8, dz:1, q:"Rozmieszczenie stanowisk bojowych na skrzydłach pożaru to:", a:[
+  "szyk okrążający","szyk oskrzydlający","szyk nacierający","szyk frontalny"], c:[1] },
+
+{ id:9, dz:1, q:"Jaka jest rola pomocnika roty przy wejściu do pomieszczenia objętego pożarem:", a:[
+  "wyłącznie obserwacja oznak pożaru",
+  "chłodzenie warstwy podsufitowej",
+  "otwieranie drzwi",
+  "tylko sprawdzanie temperatury drzwi"], c:[2] },
+
+{ id:10, dz:2, q:"Który element redukuje ciśnienie gazu przed dopływem do urządzenia gazowego:", a:[
+  "Zawór bezpieczeństwa","Regulator ciśnienia","Zawór zwrotny","Przewód elastyczny"], c:[1] },
+
+{ id:11, dz:2, q:"Gaz propan-butan magazynowany jest w:", a:[
+  "Butlach niskociśnieniowych","Zbiornikach kriogenicznych","Zbiornikach ciśnieniowych","Zbiornikach aluminiowych"], c:[2] },
+
+{ id:12, dz:2, q:"Przewody gazowe w instalacjach wewnętrznych powinny być wykonane z:", a:[
+  "Tworzywa sztucznego","Aluminium","Miedzi lub stali","Drewna izolowanego"], c:[2] },
+
+{ id:13, dz:2, q:"Zawór odcinający gaz umieszcza się:", a:[
+  "Tylko przy liczniku","Przed każdym urządzeniem gazowym","Tylko przy głównym wejściu","Tylko z boku budynku"], c:[1] },
+
+{ id:14, dz:2, q:"Gaz propan-butan w stanie ciekłym jest:", a:[
+  "Lżejszy od powietrza","Cięższy od powietrza","Ma tę samą gęstość co powietrze","Zawsze wybuchowy"], c:[1],
+  note:"Pytanie dotyczy stanu ciekłego. W praktyce istotne jest też to, że pary LPG są gęstsze od powietrza i gromadzą się przy podłodze." },
+
+{ id:15, dz:2, q:"Główny zawór odcinający gaz w instalacji powinien być umieszczony:", a:[
+  "Na dachu","W piwnicy","Przed licznikiem gazowym","W łazience"], c:[2],
+  note:"C to klucz z materiału. Co do zasady kurek główny znajduje się na zewnątrz budynku – klucz nie opisuje pełnych wymagań lokalizacji." },
+
+{ id:16, dz:2, q:"Który z elementów nie jest częścią instalacji na gaz płynny:", a:[
+  "Zbiornik LPG","Reduktor ciśnienia","Falownik","Zawór bezpieczeństwa"], c:[2] },
+
+{ id:17, dz:2, q:"Instalacja na gaz płynny powinna być wentylowana, ponieważ:", a:[
+  "Gaz propan-butan jest bezwonny",
+  "Gaz wypiera tlen z powietrza",
+  "Gaz jest cięższy i gromadzi się przy podłodze",
+  "Gaz może zamarzać"], c:[2] },
+
+{ id:18, dz:2, q:"Który materiał najlepiej nadaje się na przewody w domowej instalacji LPG:", a:[
+  "Żelazo","Miedź","Aluminium","Ferryt"], c:[1],
+  note:"Miedź jest odpowiedzią spośród podanych wariantów. Dopuszczalność materiału zależy od części instalacji – nie oznacza to, że stal jest niedopuszczalna." },
+
+{ id:19, dz:3, q:"Głównym elementem przetwarzającym prąd stały na zmienny w instalacji PV jest:", a:[
+  "Panel PV","Falownik","Regulator napięcia","Rozdzielnica DC"], c:[1] },
+
+{ id:20, dz:3, q:"Z czego zbudowane są ogniwa fotowoltaiczne?", a:[
+  "Z miedzi","Z aluminium","Z krzemu","Z grafitu"], c:[2] },
+
+{ id:21, dz:3, q:"Jakiego rodzaju prąd wytwarzają panele PV?", a:[
+  "Zmienny","Stały","Przemienny","Przerywany"], c:[1] },
+
+{ id:22, dz:3, q:"Który z elementów służy do ochrony instalacji PV przed przepięciami?", a:[
+  "Falownik","Bezpiecznik DC","Regulator temperatury","Zawór różnicowy"], c:[1],
+  note:"BŁĄD W KLUCZU: bezpiecznik DC chroni przed przetężeniami. Przed przepięciami chroni ogranicznik przepięć (SPD). Wśród wariantów A–D brak poprawnej odpowiedzi." },
+
+{ id:23, dz:3, q:"Gdzie najczęściej montuje się falownik?", a:[
+  "W piwnicy","W rozdzielnicy głównej","W pobliżu licznika energii","W ogrodzeniu posesji"], c:[2],
+  note:"Klucz C. Lokalizacja falownika zależy od projektu i warunków montażu – nie musi być przy liczniku." },
+
+{ id:24, dz:3, q:"Złącze serwisowe w instalacji PV służy do:", a:[
+  "Przeciwdziałania zwarciom","Szybkiego wyłączenia instalacji","Zasilania awaryjnego","Podgrzewania paneli"], c:[1],
+  note:"Wyłączenie instalacji nie musi oznaczać zaniku napięcia na wszystkich przewodach DC i modułach." },
+
+{ id:25, dz:3, q:"Podczas pożaru instalacji PV panele:", a:[
+  "Przestają generować prąd automatycznie",
+  "Mogą nadal generować napięcie",
+  "Stają się odporne na wodę",
+  "Wysyłają sygnał do centrali"], c:[1] },
+
+{ id:26, dz:3, q:"Zagrożeniem przy pożarze instalacji PV jest:", a:[
+  "Niska temperatura pracy","Duża masa urządzeń","Stałe napięcie na przewodach DC","Samogaśnięcie ogniw"], c:[2] },
+
+{ id:27, dz:3, q:"W jakiej porze dnia instalacja PV stwarza największe zagrożenie porażeniowe?", a:[
+  "W nocy","Podczas opadów","W dzień przy nasłonecznieniu","Zimą"], c:[2] },
+
+{ id:28, dz:3, q:"Które działanie jest niezalecane przy gaszeniu pożaru PV:", a:[
+  "Gaszenie prądem zwartym","Wyłączenie falownika","Opieranie drabiny o konstrukcję dachu","Odcięcie napięcia AC"], c:[2],
+  note:"Klucz C. Nie traktuj odpowiedzi A jako bezwarunkowo bezpiecznej – dobór prądu i odległości zależy od zagrożenia elektrycznego i procedur." },
+
+{ id:29, dz:4, q:"Rozpoznanie miejsca pożaru w budynku mieszkalnym rozpoczynamy od:", a:[
+  "Kondygnacji objętej pożarem","Kondygnacji pod miejscem pożaru","Kondygnacji nad miejscem pożaru","Kondygnacji najwyższej"], c:[0] },
+
+{ id:30, dz:4, q:"Kiedy w budynku niskim istnieje zagrożenie rozprzestrzenienia się ognia na strych, należy:", a:[
+  "Skierować rotę tylko do pomieszczenia objętego pożarem",
+  "Czekać na samochód z drabiną",
+  "Równolegle rozwinąć linię gaśniczą w obronie na poddasze lub dach",
+  "Użyć szybkiego natarcia – to przyspieszy podanie prądu wody w obronie"], c:[2] },
+
+{ id:31, dz:4, q:"Która cecha pożaru piwnicy najbardziej utrudnia prowadzenie działań ratowniczo-gaśniczych:", a:[
+  "Mała kubatura pomieszczeń",
+  "Brak urządzeń gaśniczych wewnątrz",
+  "Ograniczona wentylacja i intensywne zadymienie",
+  "Obecność instalacji elektrycznych i gazowych"], c:[2] },
+
+{ id:32, dz:4, q:"Który czynnik techniczny często utrudnia wentylację pożaru piwnicy:", a:[
+  "Wysokie okna piwniczne",
+  "Brak lub niewielka liczba otworów wentylacyjnych",
+  "Zbyt duża liczba wyjść",
+  "Niesprawny wentylator na wozie strażackim"], c:[1] },
+
+{ id:33, dz:4, q:"Ograniczona liczba pomieszczeń w budynkach niskich oznacza:", a:[
+  "Brak konieczności ewakuacji",
+  "Szybsze zadymienie całego obiektu",
+  "Niższe ryzyko dla ratowników",
+  "Większą ilość sił i środków zadysponowanych do działań"], c:[1] },
+
+{ id:34, dz:4, q:"Jakie są sposoby rozwinięcia linii gaśniczej na 3 kondygnację w budynku mieszkalnym wielorodzinnym:", a:[
+  "Wciągnięcie linii po elewacji budynku",
+  "Rozwinięcie linii z kręgu po klatce schodowej",
+  "Rozwinięcie z użyciem kasetonu wężowego po klatce schodowej",
+  "Wszystkie odpowiedzi są poprawne"], c:[3] },
+
+{ id:35, dz:4, q:"Gdy budynek posiada jedno wejście, linia gaśnicza powinna być prowadzona:", a:[
+  "Przez dach",
+  "Z zachowaniem rezerwy i drożności dla ewakuacji osób poszkodowanych",
+  "Tylko przez okno",
+  "Po ścianie zewnętrznej"], c:[1] },
+
+{ id:36, dz:4, q:"W pożarach budynków parterowych często dochodzi do:", a:[
+  "Eksplozji",
+  "Rozwoju pożaru przez podbitkę dachową na inne części budynku",
+  "Wybuchu gazów pożarowych",
+  "Zapalenia się przewodów elektrycznych"], c:[1] },
+
+{ id:37, dz:5, q:"Jakie są podstawowe rodzaje prądów gaśniczych?", a:[
+  "Skupione i rozproszone",
+  "Niskociśnieniowe i wysokociśnieniowe",
+  "Zwarty, rozproszony, mgłowy",
+  "Długi, krótki, silny"], c:[2],
+  note:"Klucz C. Niektóre klasyfikacje ujmują prąd mgłowy jako odmianę prądu rozproszonego." },
+
+{ id:38, dz:5, q:"Dlaczego woda jest bardzo skuteczna przy chłodzeniu gazów pożarowych:", a:[
+  "Bo jest ogólnie dostępna","Bo jest tania","Bo pochłania duże ilości ciepła","Bo jest najczęściej stosowana"], c:[2] },
+
+{ id:39, dz:5, q:"Który z prądów wodnych ma najmniejsze zużycie wody?", a:[
+  "Prąd mgłowy","Prąd zwarty","Prąd rozproszony","Prąd kroplisty"], c:[0],
+  note:"Klucz A. Faktyczne zużycie zależy od wydajności i czasu podawania wody, nie wyłącznie od rodzaju prądu." },
+
+{ id:40, dz:5, q:"Prąd gaśniczy „pulsacyjny” to:", a:[
+  "Ciągły strumień wody","Krótkie, przerywane impulsy wody","Prąd z dyszy pianowej","Prąd z rotora"], c:[1] },
+
+{ id:41, dz:5, q:"Kiedy stosuje się prąd rozproszony?", a:[
+  "Tylko na otwartej przestrzeni",
+  "Tylko w gaszeniu płynów palnych",
+  "Tylko przy dużych pożarach",
+  "Najczęściej w pomieszczeniach zamkniętych i zadymionych"], c:[3] },
+
+{ id:42, dz:5, q:"Jakie są przykłady zagrożeń dla strażaka podczas otwierania drzwi do pomieszczenia objętego pożarem?", a:[
+  "Zwiększenie zadymienia","Wzrost ciśnienia","Wybuch gazów pożarowych","Zwiększenie widoczności"], c:[2] },
+
+{ id:43, dz:5, q:"Co należy zrobić przed otwarciem drzwi do pomieszczenia objętego pożarem?", a:[
+  "Tylko polać je wodą w celu sprawdzenia temperatury",
+  "Podać prąd krótki puls nad drzwi",
+  "Włączyć wentylator",
+  "Zamknąć wszystkie okna"], c:[1] },
+
+{ id:44, dz:5, q:"W jaki sposób należy przeprowadzić wstępną ocenę zagrożeń przed wejściem do strefy pożaru?", a:[
+  "Przez zapytanie dowódcy",
+  "Przez obserwację koloru dymu i temperatury drzwi",
+  "Przez wejście i ocenę wzrokową",
+  "Przez kontakt z poszkodowanymi"], c:[1] },
+
+{ id:45, dz:5, q:"Przez jakie działania można ograniczyć rozwój pożaru w pomieszczeniach?", a:[
+  "Przez odpowiednie podawanie prądów gaśniczych",
+  "Przez podawanie wody tylko z zewnątrz",
+  "Przez pozostawienie drzwi otwartych",
+  "Przez zastosowanie wentylacji naturalnej"], c:[0] },
+
+{ id:46, dz:5, q:"Jakie działania wykonuje się podczas chłodzenia warstwy podsufitowej?", a:[
+  "Podanie prądu zwartego w strefę podsufitową",
+  "Otwieranie okien",
+  "Krótkie impulsowe podawanie prądu wodnego w strefę podsufitową",
+  "Malowanie w strefę podsufitową"], c:[2] },
+
+{ id:47, dz:5, q:"Izolowanie przestrzeni przy użyciu np. kurtyny dymowej jest formą działań:", a:[
+  "Defensywną, pasywną","Defensywną, aktywną","Ofensywną, aktywną","Ofensywną, pasywną"], c:[0] },
+
+{ id:48, dz:5, q:"Co to jest rozgorzenie?", a:[
+  "Zjawisko wentylacji pożarowej",
+  "Nagły wzrost temperatury i objęcie ogniem całego pomieszczenia",
+  "Wybuch chemiczny",
+  "Nagły wyrzut płomieni na zewnątrz pomieszczenia"], c:[1] },
+
+{ id:49, dz:5, q:"Czym jest zapalenie wsteczne (backdraft)?", a:[
+  "Eksplozja po dopływie tlenu do nagrzanego, zadymionego pomieszczenia",
+  "Prąd wsteczny powietrza",
+  "Wybuch gazu propan-butan",
+  "Odbicie płomieni od ścian"], c:[0] },
+
+{ id:50, dz:5, q:"Co oznacza strefa spalania?", a:[
+  "Obszar z największym zadymieniem",
+  "Przestrzeń, w której zachodzi proces spalania",
+  "Całe pomieszczenie objęte dymem",
+  "Przestrzeń, w której zachodzi hydroliza materiałów palnych"], c:[1] },
+
+{ id:51, dz:5, q:"W jaki sposób strażak zabezpiecza się przed oddziaływaniem gazów pożarowych?", a:[
+  "Przez noszenie odzieży lekkiej",
+  "Przez zastosowanie prądu zwartego",
+  "Przez użycie aparatu ochrony dróg oddechowych (SODO)",
+  "Przez zmoczenie ubrania wodą"], c:[2] },
+
+{ id:52, dz:5, q:"Co to jest pułapka wodna?", a:[
+  "Obszar o dużym zadymieniu",
+  "Przestrzeń o wysokiej temperaturze",
+  "Warstwa pary wodnej tworząca się w wyniku odparowania wody",
+  "Prąd wody kierowany pod sufit"], c:[2] },
+
+{ id:53, dz:5, q:"Kiedy najczęściej powstaje pułapka wodna?", a:[
+  "Przy podawaniu piany",
+  "Przy zbyt intensywnym chłodzeniu gorącej powierzchni",
+  "Podczas wentylacji taktycznej",
+  "Podczas wchodzenia do pomieszczenia"], c:[1] },
+
+{ id:54, dz:5, q:"Dlaczego należy unikać nadmiernego odparowywania wody przy chłodzeniu?", a:[
+  "Może uszkodzić ściany","Może pogorszyć widoczność","Powoduje zwiększenie płomieni","Uniemożliwia komunikację radiową"], c:[1] },
+
+{ id:55, dz:5, q:"Jakie zagrożenie wiąże się z niekontrolowanym otwieraniem okien podczas pożaru?", a:[
+  "Nagły wzrost intensywności ognia przez dopływ tlenu",
+  "Zwiększenie wilgotności",
+  "Spadek ciśnienia",
+  "Zanik płomieni"], c:[0] },
+
+{ id:56, dz:5, q:"Jaka jest rola przodownika przy wejściu do pomieszczenia objętego pożarem?", a:[
+  "Wyłącznie obserwacja oznak pożaru",
+  "Otwieranie drzwi",
+  "Chłodzenie warstwy podsufitowej",
+  "Tylko sprawdzanie temperatury drzwi"], c:[2] },
+
+{ id:57, dz:5, q:"Jak rozpoznać, że pomieszczenie jest zagrożone wstecznym ciągiem płomieni?", a:[
+  "Jasny dym i niska temperatura",
+  "Ciemny, gęsty dym i brak płomieni",
+  "Otwarte płomienie przy drzwiach",
+  "Duże otwarte przestrzenie w pomieszczeniu"], c:[1] },
+
+{ id:58, dz:5, q:"Czym różni się prąd krótki puls od długiego?", a:[
+  "Zastosowaniem","Wydajnością","Ciśnieniem","Rodzajem prądownicy"], c:[1],
+  note:"Na zdjęciach zaznaczenie zmieniało się między A i B – przyjęto B. Materiał PSP (Taktyka zwalczania pożarów wewnętrznych i zewnętrznych, s. 16) wskazuje różnice w zastosowaniu, wydajności i czasie impulsu, czyli merytorycznie A i B." },
+
+{ id:59, dz:5, q:"Jak strażacy zapobiegają pułapce wodnej?", a:[
+  "Obserwują sytuację wewnątrz",
+  "Wycofują się z pomieszczenia",
+  "Ograniczają ilość wody i stosują prądy pulsacyjne",
+  "Stosują zwarte prądy wody"], c:[2] },
+
+{ id:60, dz:5, q:"Co jest kluczowe przy działaniach wewnętrznych w pożarach?", a:[
+  "Duża ilość sprzętu",
+  "Skuteczna komunikacja i obserwacja",
+  "Otwieranie drzwi",
+  "Ciągłe podawanie prądu wody"], c:[1] },
+
+{ id:61, dz:5, q:"Inwersja warstw pożarowych:", a:[
+  "polegająca na odwróceniu typowego układu warstw dymu i temperatury w pomieszczeniu",
+  "to obniżenie temperatury gazów, które zmniejsza szansę gwałtownego zapłonu wszystkich materiałów palnych",
+  "występuje podczas pożarów zewnętrznych",
+  "nie ma znaczenia jeżeli chodzi o bezpieczeństwo ratowników"], c:[0] },
+
+{ id:62, dz:5, q:"1 litr wody parując – żeby całkowicie odparować, pochłania ok.:", a:[
+  "2100 kJ ciepła","2160 kJ ciepła","2200 kJ ciepła","2260 kJ ciepła"], c:[3],
+  note:"Ciepło parowania wody to ok. 2257 kJ/kg, stąd zaokrąglenie 2260 kJ." },
+
+{ id:63, dz:5, q:"Do wypełnienia pianą pomieszczenia w piwnicy objętego pożarem użyjesz piany:", a:[
+  "lekkiej","średniej","ciężkiej","lekkiej, średniej lub ciężkiej"], c:[0] }
+];
+</script>
+<script>
+/* ====== NARZĘDZIA ====== */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const LETTERS = ["A", "B", "C", "D", "E"];
+const PASS = 0.8;
+const QUIZ_LEN = 30;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* tryb prywatny */ } }
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const sameSet = (a, b) => a.length === b.length && a.slice().sort().every((v, i) => v === b.slice().sort()[i]);
+const dzialName = (id) => (DZIALY.find(d => d.id === id) || {}).name || "";
+const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" };
+
+/* ====== MOTYW ====== */
+const themeBtn = $("#themeBtn");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  themeBtn.textContent = t === "dark" ? "DZIEŃ" : "NOC";
+  themeBtn.setAttribute("aria-label", t === "dark" ? "Włącz tryb dzienny" : "Włącz tryb nocny");
+  store.set("psp.theme", t);
+}
+applyTheme(store.get("psp.theme", window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+themeBtn.addEventListener("click", () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+/* ====== EKRANY ====== */
+const SCREENS = ["menu", "quiz", "result", "learn", "game"];
+let current = "menu";
+function show(name) {
+  current = name;
+  SCREENS.forEach(s => $("#screen-" + s).classList.toggle("hidden", s !== name));
+  $("#backBtn").classList.toggle("hidden", name === "menu");
+  if (name !== "game" && typeof Game !== "undefined") Game.stop();
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+$("#backBtn").addEventListener("click", () => { show("menu"); refreshHud(); });
+$$("[data-go]").forEach(b => b.addEventListener("click", () => {
+  const go = b.getAttribute("data-go");
+  if (go === "quiz") startQuiz(shuffle(QUESTIONS).slice(0, QUIZ_LEN));
+  if (go === "learn") startLearn();
+  if (go === "game") { show("game"); Game.start(); }
+}));
+
+function refreshHud() {
+  const best = store.get("psp.best", null);
+  const hs = store.get("psp.gameHi", 0);
+  $("#hudStat").innerHTML = best == null
+    ? (hs ? "GRA <b>" + hs + "</b>" : "REKORD <b>--</b>")
+    : "TEST <b>" + best + "/" + QUIZ_LEN + "</b>" + (hs ? " · GRA <b>" + hs + "</b>" : "");
+}
+refreshHud();
+
+/* ====== RENDER PYTANIA ====== */
+function questionCard(q, selected, opts) {
+  opts = opts || {};
+  const wrap = document.createElement("div");
+
+  const meta = document.createElement("div");
+  meta.className = "q-meta";
+  const t1 = document.createElement("span");
+  t1.className = "tag";
+  t1.textContent = (opts.label || ("NR " + q.id)) + " · DZIAŁ " + ROMAN[q.dz];
+  meta.appendChild(t1);
+  const t3 = document.createElement("span");
+  t3.className = "tag";
+  t3.style.border = "none";
+  t3.style.background = "transparent";
+  t3.style.fontFamily = "Archivo, sans-serif";
+  t3.style.fontSize = "12px";
+  t3.textContent = dzialName(q.dz);
+  meta.appendChild(t3);
+  wrap.appendChild(meta);
+
+  const h = document.createElement("h2");
+  h.className = "q-text";
+  h.textContent = q.q;
+  wrap.appendChild(h);
+
+  const list = document.createElement("div");
+  list.className = "answers";
+  q.a.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ans";
+    const isSel = selected.indexOf(i) !== -1;
+    const isCorrect = q.c.indexOf(i) !== -1;
+    if (opts.reveal) {
+      if (isCorrect && isSel) b.classList.add("ok");
+      else if (isCorrect) { b.classList.add("ok"); b.classList.add("miss"); }
+      else if (isSel) b.classList.add("bad");
+      b.disabled = true;
+    } else if (isSel) {
+      b.classList.add("sel");
+    }
+    const lt = document.createElement("span");
+    lt.className = "lt";
+    lt.textContent = LETTERS[i];
+    const tx = document.createElement("span");
+    tx.textContent = text;
+    b.appendChild(lt);
+    b.appendChild(tx);
+    if (!opts.reveal && opts.onToggle) b.addEventListener("click", () => opts.onToggle(i));
+    list.appendChild(b);
+  });
+  wrap.appendChild(list);
+
+  if (opts.reveal) {
+    const key = document.createElement("p");
+    key.className = "hint";
+    key.style.marginTop = "12px";
+    key.innerHTML = "Klucz: <b>" + q.c.map(i => LETTERS[i]).join(" + ") + "</b>";
+    wrap.appendChild(key);
+    if (q.note) {
+      const n = document.createElement("div");
+      n.className = "note";
+      n.innerHTML = "<b>Uwaga:</b> " + q.note;
+      wrap.appendChild(n);
+    }
+  }
+  return wrap;
+}
+
+/* ====== SPRAWDŹ SIĘ ====== */
+let quiz = null;
+function startQuiz(list) {
+  quiz = { qs: list, i: 0, sel: list.map(() => []) };
+  show("quiz");
+  drawQuiz();
+}
+function drawQuiz() {
+  const q = quiz.qs[quiz.i];
+  const sel = quiz.sel[quiz.i];
+  $("#qCounter").textContent = "PYT. " + (quiz.i + 1) + "/" + quiz.qs.length;
+  $("#qMarked").textContent = "ZAZNACZONO " + sel.length;
+  $("#qBar").style.width = Math.round(((quiz.i + 1) / quiz.qs.length) * 100) + "%";
+  const card = $("#qCard");
+  card.innerHTML = "";
+  card.appendChild(questionCard(q, sel, {
+    label: "PYT. " + (quiz.i + 1),
+    onToggle: (i) => {
+      const p = sel.indexOf(i);
+      if (p === -1) sel.push(i); else sel.splice(p, 1);
+      drawQuiz();
+    }
+  }));
+  $("#qPrev").disabled = quiz.i === 0;
+  $("#qNext").textContent = quiz.i === quiz.qs.length - 1 ? "ZAKOŃCZ TEST" : "DALEJ >";
+}
+$("#qPrev").addEventListener("click", () => { if (quiz.i > 0) { quiz.i--; drawQuiz(); } });
+$("#qNext").addEventListener("click", () => {
+  if (quiz.i < quiz.qs.length - 1) { quiz.i++; drawQuiz(); }
+  else finishQuiz();
+});
+
+function finishQuiz() {
+  const wrong = [];
+  let ok = 0;
+  quiz.qs.forEach((q, idx) => {
+    if (sameSet(quiz.sel[idx], q.c)) ok++; else wrong.push(idx);
+  });
+  const total = quiz.qs.length;
+  const pct = Math.round((ok / total) * 100);
+  const passed = ok / total >= PASS;
+  const need = Math.ceil(total * PASS);
+
+  const best = store.get("psp.best", 0);
+  if (ok > best) store.set("psp.best", ok);
+  refreshHud();
+
+  const c = $("#resultCard");
+  c.innerHTML =
+    '<p class="verdict pix ' + (passed ? "pass" : "fail") + '">' + (passed ? "ZALICZONE" : "NIEZALICZONE") + '</p>' +
+    '<p class="score pix">' + ok + '<small>/' + total + '</small></p>' +
+    '<p class="hint" style="font-size:14px">' + pct + '% poprawnych · próg zaliczenia 80% (' + need + '/' + total + ')</p>' +
+    '<div class="meter"><div class="bar"><i style="width:' + pct + '%;background:' + (passed ? "var(--green)" : "var(--red)") + '"></i></div>' +
+    '<div class="legend"><span>0%</span><span>próg 80%</span><span>100%</span></div></div>' +
+    (passed ? '<p class="hint">Dobra robota. Błędne pytania masz niżej — przejrzyj je i powtórz.</p>'
+            : '<p class="hint">Brakuje ' + Math.max(0, need - ok) + ' poprawnych odpowiedzi do zaliczenia. Przejrzyj błędy niżej.</p>');
+
+  const rl = $("#reviewList");
+  rl.innerHTML = "";
+  if (wrong.length) {
+    const h = document.createElement("h3");
+    h.textContent = "BŁĘDNE ODPOWIEDZI (" + wrong.length + ")";
+    rl.appendChild(h);
+    wrong.forEach(idx => {
+      const p = document.createElement("section");
+      p.className = "panel";
+      p.appendChild(questionCard(quiz.qs[idx], quiz.sel[idx], { reveal: true, label: "PYT. " + (idx + 1) }));
+      rl.appendChild(p);
+    });
+  }
+  $("#rWrong").disabled = wrong.length === 0;
+  $("#rWrong").onclick = () => startQuiz(shuffle(wrong.map(i => quiz.qs[i])));
+  show("result");
+}
+$("#rAgain").addEventListener("click", () => startQuiz(shuffle(QUESTIONS).slice(0, QUIZ_LEN)));
+
+/* ====== NAUKA ====== */
+let learn = null;
+function startLearn() {
+  if (!learn) learn = { dz: 0, pool: [], q: null, sel: [], revealed: false, ok: 0, total: 0, streak: 0 };
+  show("learn");
+  drawFilters();
+  if (!learn.q) nextLearn();
+  else drawLearn();
+}
+function drawFilters() {
+  const box = $("#lFilters");
+  box.innerHTML = "";
+  const mk = (id, label, title) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "fchip";
+    b.textContent = label;
+    b.title = title || label;
+    b.setAttribute("aria-pressed", String(learn.dz === id));
+    b.addEventListener("click", () => { learn.dz = id; learn.pool = []; nextLearn(); drawFilters(); });
+    box.appendChild(b);
+  };
+  mk(0, "WSZYSTKIE (" + QUESTIONS.length + ")");
+  DZIALY.forEach(d => {
+    const n = QUESTIONS.filter(q => q.dz === d.id).length;
+    mk(d.id, ROMAN[d.id] + ". " + (d.short || d.name) + " (" + n + ")", d.name);
+  });
+}
+function nextLearn() {
+  if (!learn.pool.length) {
+    const src = learn.dz ? QUESTIONS.filter(q => q.dz === learn.dz) : QUESTIONS;
+    learn.pool = shuffle(src);
+    if (learn.pool.length > 1 && learn.q && learn.pool[0].id === learn.q.id) learn.pool.push(learn.pool.shift());
+  }
+  learn.q = learn.pool.pop();
+  learn.sel = [];
+  learn.revealed = false;
+  learn.peek = false;
+  drawLearn();
+}
+function drawLearn() {
+  const q = learn.q;
+  const card = $("#lCard");
+  card.innerHTML = "";
+  card.appendChild(questionCard(q, learn.sel, {
+    reveal: learn.revealed,
+    onToggle: (i) => {
+      const p = learn.sel.indexOf(i);
+      if (p === -1) learn.sel.push(i); else learn.sel.splice(p, 1);
+      drawLearn();
+    }
+  }));
+  if (learn.revealed) {
+    const good = sameSet(learn.sel, q.c);
+    const b = document.createElement("p");
+    b.className = "pix";
+    b.style.cssText = "margin:14px 0 0;font-size:12px;color:" + (good ? "var(--green)" : "var(--red)");
+    b.textContent = learn.peek ? "PODGLĄD KLUCZA — nie liczy się do wyniku"
+      : (good ? "DOBRZE!" : "ŹLE — zapamiętaj klucz");
+    if (learn.peek) b.style.color = "var(--yellow)";
+    card.appendChild(b);
+  }
+  $("#lCheck").disabled = learn.revealed;
+  $("#lCheck").textContent = learn.sel.length ? "SPRAWDŹ" : "POKAŻ ODPOWIEDŹ";
+  $("#lStreak").innerHTML = "SERIA <b>" + learn.streak + "</b>";
+  $("#lScore").textContent = learn.ok + " / " + learn.total;
+}
+$("#lCheck").addEventListener("click", () => {
+  if (learn.revealed) return;
+  learn.revealed = true;
+  if (learn.sel.length === 0) {
+    learn.peek = true;           // sam podgląd klucza: nie wlicza się do wyniku ani do serii
+  } else {
+    learn.total++;
+    if (sameSet(learn.sel, learn.q.c)) { learn.ok++; learn.streak++; } else { learn.streak = 0; }
+  }
+  drawLearn();
+});
+$("#lNext").addEventListener("click", () => {
+  if (!learn.revealed && learn.sel.length) { $("#lCheck").click(); return; }
+  nextLearn();
+});
+
+/* skróty klawiszowe w quizie i nauce */
+document.addEventListener("keydown", (e) => {
+  if (current === "game" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const idx = ["a", "b", "c", "d"].indexOf(k);
+  if (current === "quiz") {
+    if (idx > -1 && idx < quiz.qs[quiz.i].a.length) { $$("#qCard .ans")[idx].click(); e.preventDefault(); }
+    if (e.key === "Enter" || e.key === "ArrowRight") { $("#qNext").click(); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { $("#qPrev").click(); e.preventDefault(); }
+  } else if (current === "learn") {
+    if (idx > -1 && !learn.revealed && idx < learn.q.a.length) { $$("#lCard .ans")[idx].click(); e.preventDefault(); }
+    if (e.key === "Enter") { (learn.revealed ? $("#lNext") : $("#lCheck")).click(); e.preventDefault(); }
+  }
+});
+</script>
+<script>
+/* ====== PRZERWA: mini-gra „GAŚ POŻAR" (styl Contra / NES) ====== */
+const Game = (function () {
+  const cv = document.getElementById("game");
+  const ctx = cv.getContext("2d");
+  const W = 320, H = 200;
+  ctx.imageSmoothingEnabled = false;
+
+  const PAL = {
+    sky: "#0a1026", sky2: "#141c3e", star: "#ffffff",
+    mountain: "#cfd8ea", mountainDark: "#8e9ab8",
+    jungle: "#14361f", jungle2: "#1d5c2e",
+    rock: "#6b6a2a", rock2: "#50501f", grass: "#3fa13f", grassDark: "#246b24",
+    water: "#7fd4ff", water2: "#2f9fe0", steam: "#dfe9f5",
+    fire1: "#ffe14d", fire2: "#ff9024", fire3: "#e03010",
+    skin: "#f2c08a", coat: "#d8d8e4", coatDark: "#9a9ab0",
+    helmet: "#ff3b2f", pants: "#2a3cc0", boot: "#141428",
+    hudInk: "#ffffff", hudDim: "#8f9bc9", danger: "#ff4d3d", ok: "#44d66a"
+  };
+
+  const PLATFORMS = [
+    { x: 0, y: 176, w: 320 },
+    { x: 24, y: 134, w: 78 },
+    { x: 218, y: 134, w: 78 },
+    { x: 116, y: 98, w: 88 }
+  ];
+
+  const keys = {};
+  let st = null, raf = 0, running = false, lastT = 0, acc = 0;
+
+  const stars = [];
+  for (let i = 0; i < 46; i++) stars.push({ x: Math.random() * W, y: Math.random() * 96, b: Math.random() > .6 });
+
+  function newState() {
+    return {
+      mode: "title",            // title | play | wavedone | over
+      wave: 1, score: 0, lives: 3, integrity: 100,
+      t: 0, msgT: 0,
+      p: { x: 150, y: 158, w: 11, h: 18, vx: 0, vy: 0, onG: false, face: 1, aim: 0, inv: 0, step: 0, jumpHeld: false, coyote: 0 },
+      fires: [], drops: [], embers: [], parts: [],
+      cool: 0
+    };
+  }
+
+  function spawnFires(n) {
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(makeFire());
+    return out;
+  }
+  function makeFire() {
+    const pl = PLATFORMS[Math.floor(Math.random() * PLATFORMS.length)];
+    const x = pl.x + 8 + Math.random() * Math.max(8, pl.w - 24);
+    return { x: x, y: pl.y, hp: 60, max: 60, size: 10 + Math.random() * 6, t: Math.random() * 10, shoot: 60 + Math.random() * 120 };
+  }
+
+  /* ---------- rysowanie ---------- */
+  function px(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, w | 0, h | 0); }
+
+  function drawBg() {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, PAL.sky); g.addColorStop(1, PAL.sky2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    stars.forEach(s => px(s.x, s.y, s.b ? 2 : 1, s.b ? 2 : 1, PAL.star));
+    // góry
+    const peaks = [[18, 58], [72, 38], [128, 52], [196, 34], [258, 50], [306, 44]];
+    peaks.forEach(p => {
+      const bx = p[0], h = p[1];
+      for (let i = 0; i < h; i++) {
+        const half = Math.round(i * 0.95);
+        px(bx - half, 108 - h + i, half * 2 + 1, 1, i < h * 0.3 ? PAL.mountain : PAL.mountainDark);
+      }
+    });
+    // dżungla
+    px(0, 104, W, 16, PAL.jungle);
+    for (let x = 0; x < W; x += 6) {
+      const h = 5 + ((x * 7) % 9);
+      px(x, 104 - h, 5, h, (x / 6) % 2 ? PAL.jungle2 : PAL.jungle);
+    }
+  }
+
+  function drawPlatform(pl) {
+    px(pl.x, pl.y, pl.w, 4, PAL.grass);
+    px(pl.x, pl.y + 3, pl.w, 2, PAL.grassDark);
+    const depth = pl.y === 176 ? H - pl.y - 5 : 7;
+    for (let x = pl.x; x < pl.x + pl.w; x += 8) {
+      for (let y = pl.y + 5; y < pl.y + 5 + depth; y += 7) {
+        px(x, y, 7, 6, ((x + y) / 7) % 2 ? PAL.rock : PAL.rock2);
+      }
+    }
+  }
+
+  function drawFire(f) {
+    const s = f.size * (f.hp / f.max) * 0.6 + f.size * 0.4;
+    const wob = Math.sin(f.t * 0.25) * 1.5;
+    const b = f.y;
+    px(f.x - s / 2, b - s * 0.45, s, s * 0.45, PAL.fire3);
+    px(f.x - s / 2.6 + wob * 0.3, b - s * 0.78, s / 1.3, s * 0.4, PAL.fire2);
+    px(f.x - s / 4 + wob, b - s * 1.05, s / 2, s * 0.35, PAL.fire1);
+    px(f.x - 1 + wob * 1.4, b - s * 1.25, 2, 3, PAL.fire1);
+    // pasek zdrowia ognia
+    const bw = 14;
+    px(f.x - bw / 2, b - s * 1.34 - 3, bw, 2, "#000");
+    px(f.x - bw / 2, b - s * 1.34 - 3, Math.max(0, (f.hp / f.max) * bw), 2, PAL.fire2);
+  }
+
+  function drawPlayer(p) {
+    if (p.inv > 0 && Math.floor(p.inv / 4) % 2) return;
+    const x = Math.round(p.x), y = Math.round(p.y), f = p.face;
+    px(x + 1, y + 0, 9, 3, PAL.helmet);              // hełm
+    px(x + (f > 0 ? 8 : 1), y + 1, 2, 2, "#ffd23f"); // daszek
+    px(x + 2, y + 3, 7, 3, PAL.skin);                // twarz
+    px(x + 1, y + 6, 9, 7, PAL.coat);                // kurtka
+    px(x + 1, y + 9, 9, 2, PAL.coatDark);            // pas odblaskowy
+    px(x + 1, y + 13, 4, 4, PAL.pants);
+    px(x + 6, y + 13, 4, 4, PAL.pants);
+    const run = p.onG && Math.abs(p.vx) > 0.2 ? Math.floor(p.step / 6) % 2 : 0;
+    px(x + (run ? 0 : 1), y + 17, 4, 2, PAL.boot);
+    px(x + (run ? 7 : 6), y + 17, 4, 2, PAL.boot);
+    // prądownica
+    if (p.aim) { px(x + 4, y + 1, 3, 6, PAL.water2); }
+    else { px(x + (f > 0 ? 9 : -2), y + 7, 4, 3, PAL.water2); }
+  }
+
+  function drawHud(s) {
+    px(0, 0, W, 14, "rgba(0,0,0,.55)");
+    ctx.font = '8px "Press Start 2P", monospace';
+    ctx.textBaseline = "top";
+    ctx.fillStyle = PAL.hudInk;
+    ctx.fillText("PKT " + String(s.score).padStart(4, "0"), 4, 3);
+    ctx.fillText("FALA " + s.wave, 112, 3);
+    for (let i = 0; i < s.lives; i++) px(170 + i * 10, 4, 8, 3, PAL.helmet);
+    ctx.fillStyle = PAL.hudDim;
+    ctx.fillText("BUDYNEK", 208, 3);
+    px(270, 4, 46, 6, "#000");
+    const w = Math.max(0, (s.integrity / 100) * 44);
+    px(271, 5, w, 4, s.integrity > 40 ? PAL.ok : PAL.danger);
+  }
+
+  function center(lines, y0) {
+    ctx.textAlign = "center";
+    lines.forEach((l, i) => {
+      ctx.font = (l.big ? '12px' : '8px') + ' "Press Start 2P", monospace';
+      ctx.fillStyle = l.c || PAL.hudInk;
+      ctx.fillText(l.t, W / 2, y0 + i * (l.big ? 20 : 14));
+    });
+    ctx.textAlign = "left";
+  }
+
+  function draw() {
+    const s = st;
+    drawBg();
+    PLATFORMS.forEach(drawPlatform);
+    s.fires.forEach(drawFire);
+    s.parts.forEach(p => px(p.x, p.y, 2, 2, p.c));
+    s.drops.forEach(d => px(d.x, d.y, 3, 2, d.t % 2 ? PAL.water : PAL.water2));
+    s.embers.forEach(e => px(e.x, e.y, 3, 3, Math.floor(s.t / 4) % 2 ? PAL.fire1 : PAL.fire2));
+    drawPlayer(s.p);
+    drawHud(s);
+
+    if (s.mode === "title") {
+      px(24, 52, W - 48, 96, "rgba(0,0,0,.82)");
+      ctx.strokeStyle = PAL.fire2; ctx.lineWidth = 2; ctx.strokeRect(25, 53, W - 50, 94);
+      center([
+        { t: "GAŚ POŻAR", big: true, c: PAL.fire1 },
+        { t: "", c: PAL.hudInk },
+        { t: "UGAŚ WSZYSTKIE OGNISKA", c: PAL.hudInk },
+        { t: "UNIKAJ ISKIER", c: PAL.hudDim },
+        { t: "SPACJA / WODA = START", c: PAL.ok }
+      ], 64);
+    } else if (s.mode === "wavedone") {
+      px(40, 70, W - 80, 58, "rgba(0,0,0,.82)");
+      ctx.strokeStyle = PAL.ok; ctx.lineWidth = 2; ctx.strokeRect(41, 71, W - 82, 56);
+      center([
+        { t: "FALA " + s.wave + " UGASZONA", c: PAL.ok },
+        { t: "+" + (s.wave * 100) + " PKT", c: PAL.fire1 },
+        { t: "NASTĘPNA FALA...", c: PAL.hudDim }
+      ], 82);
+    } else if (s.mode === "over") {
+      px(32, 60, W - 64, 76, "rgba(0,0,0,.86)");
+      ctx.strokeStyle = PAL.danger; ctx.lineWidth = 2; ctx.strokeRect(33, 61, W - 66, 74);
+      center([
+        { t: "KONIEC GRY", big: true, c: PAL.danger },
+        { t: "WYNIK " + s.score, c: PAL.hudInk },
+        { t: "REKORD " + store.get("psp.gameHi", 0), c: PAL.fire1 },
+        { t: "SPACJA / WODA = JESZCZE RAZ", c: PAL.hudDim }
+      ], 72);
+    } else if (s.paused) {
+      px(100, 86, 120, 28, "rgba(0,0,0,.8)");
+      center([{ t: "PAUZA", c: PAL.hudInk }], 94);
+    }
+  }
+
+  /* ---------- logika ---------- */
+  function hurt(s) {
+    if (s.p.inv > 0) return;
+    s.lives--;
+    s.p.inv = 90;
+    for (let i = 0; i < 10; i++) s.parts.push({ x: s.p.x + 5, y: s.p.y + 8, vx: (Math.random() - .5) * 3, vy: -Math.random() * 2, life: 24, c: PAL.danger });
+    if (s.lives <= 0) endGame(s);
+  }
+  function endGame(s) {
+    s.mode = "over";
+    const hi = store.get("psp.gameHi", 0);
+    if (s.score > hi) store.set("psp.gameHi", s.score);
+    refreshHud();
+  }
+
+  function step(s) {
+    s.t++;
+    if (s.mode !== "play") {
+      if (s.mode === "wavedone") {
+        s.msgT--;
+        if (s.msgT <= 0) { s.wave++; s.fires = spawnFires(Math.min(3 + s.wave, 7)); s.integrity = Math.min(100, s.integrity + 18); s.mode = "play"; }
+      }
+      s.parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .06; p.life--; });
+      s.parts = s.parts.filter(p => p.life > 0);
+      return;
+    }
+
+    const p = s.p;
+    const left = keys.left, right = keys.right;
+    p.aim = keys.up && p.onG ? 1 : 0;
+    const spd = 1.5;
+    if (left && !right) { p.vx = -spd; p.face = -1; }
+    else if (right && !left) { p.vx = spd; p.face = 1; }
+    else p.vx *= 0.6;
+    if (Math.abs(p.vx) > 0.1) p.step++;
+
+    if (keys.jump && (p.onG || p.coyote > 0) && !p.jumpHeld) { p.vy = -5.4; p.onG = false; p.coyote = 0; }
+    p.jumpHeld = !!keys.jump;   // trzeba puścić i wcisnąć ponownie, żeby skoczyć znowu
+    p.vy += 0.26;
+    if (p.vy > 6.5) p.vy = 6.5;
+
+    p.x += p.vx;
+    if (p.x < 0) p.x = 0;
+    if (p.x > W - p.w) p.x = W - p.w;
+
+    const prevBottom = p.y + p.h;
+    p.y += p.vy;
+    p.onG = false;
+    PLATFORMS.forEach(pl => {
+      const bottom = p.y + p.h;
+      if (p.vy >= 0 && prevBottom <= pl.y + 1 && bottom >= pl.y &&
+          p.x + p.w > pl.x + 1 && p.x < pl.x + pl.w - 1) {
+        p.y = pl.y - p.h; p.vy = 0; p.onG = true;
+      }
+    });
+    p.coyote = p.onG ? 8 : Math.max(0, (p.coyote || 0) - 1);   // można jeszcze skoczyć chwilę po zejściu z krawędzi
+    if (p.y > H) { p.y = 0; p.vy = 0; }
+    if (p.inv > 0) p.inv--;
+
+    // woda
+    if (s.cool > 0) s.cool--;
+    if (keys.fire && s.cool === 0) {
+      s.cool = 5;
+      const ox = p.aim ? p.x + 5 : p.x + (p.face > 0 ? 12 : -2);
+      const oy = p.aim ? p.y - 1 : p.y + 7;
+      for (let i = 0; i < 2; i++) {
+        s.drops.push({
+          x: ox, y: oy,
+          vx: p.aim ? (Math.random() - .5) * 1.2 : p.face * (3.4 + Math.random() * .6),
+          vy: p.aim ? -(3.6 + Math.random() * .6) : -0.6 + Math.random() * .5,
+          t: 0, life: 42
+        });
+      }
+    }
+    s.drops.forEach(d => { d.x += d.vx; d.y += d.vy; d.vy += 0.085; d.t++; d.life--; });
+
+    // ogniska
+    let alive = 0;
+    s.fires.forEach(f => {
+      if (f.hp <= 0) return;
+      alive++;
+      f.t++;
+      f.hp = Math.min(f.max, f.hp + 0.06);
+      s.integrity -= 0.018;
+      if (Math.random() < 0.08) s.parts.push({ x: f.x + (Math.random() - .5) * 8, y: f.y - 10, vx: (Math.random() - .5) * .4, vy: -.5 - Math.random(), life: 20, c: PAL.fire2 });
+      f.shoot--;
+      if (f.shoot <= 0) {
+        f.shoot = Math.max(95, 265 - s.wave * 16) + Math.random() * 90;
+        const dx = (s.p.x + 5) - f.x, dy = (s.p.y + 8) - (f.y - 10);
+        const len = Math.max(1, Math.hypot(dx, dy));
+        s.embers.push({ x: f.x, y: f.y - 10, vx: (dx / len) * 1.1, vy: (dy / len) * 1.1 - 0.3 });
+      }
+    });
+
+    // trafienia wody w ogniska
+    s.drops.forEach(d => {
+      if (d.life <= 0) return;
+      s.fires.forEach(f => {
+        if (f.hp <= 0) return;
+        const s2 = f.size;
+        if (d.x > f.x - s2 / 1.6 && d.x < f.x + s2 / 1.6 && d.y > f.y - s2 * 1.4 && d.y < f.y + 3) {
+          f.hp -= 4.2; d.life = 0;
+          s.parts.push({ x: d.x, y: d.y, vx: (Math.random() - .5) * .8, vy: -.6 - Math.random() * .6, life: 18, c: PAL.steam });
+          if (f.hp <= 0) {
+            s.score += 50;
+            for (let i = 0; i < 14; i++) s.parts.push({ x: f.x, y: f.y - 6, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 2, life: 30, c: PAL.steam });
+          }
+        }
+      });
+    });
+    s.drops = s.drops.filter(d => d.life > 0 && d.y < H && d.x > -6 && d.x < W + 6);
+
+    // iskry
+    s.embers.forEach(e => {
+      e.x += e.vx; e.y += e.vy; e.vy += 0.028;
+      if (e.x > p.x - 1 && e.x < p.x + p.w + 1 && e.y > p.y && e.y < p.y + p.h) { hurt(s); e.dead = true; }
+    });
+    s.embers = s.embers.filter(e => !e.dead && e.y < H && e.x > -8 && e.x < W + 8);
+
+    s.parts.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy += .035; q.life--; });
+    s.parts = s.parts.filter(q => q.life > 0);
+
+    if (s.integrity <= 0) { s.integrity = 0; endGame(s); }
+    if (alive === 0 && s.mode === "play") {
+      s.score += s.wave * 100;
+      s.mode = "wavedone";
+      s.msgT = 110;
+      s.embers = [];
+    }
+  }
+
+  function loop(t) {
+    if (!running) return;
+    raf = requestAnimationFrame(loop);
+    if (!lastT) lastT = t;
+    let dt = Math.min(100, t - lastT);
+    lastT = t;
+    if (st.paused) { draw(); return; }
+    acc += dt;
+    let guard = 0;
+    while (acc >= 16.6667 && guard < 4) { step(st); acc -= 16.6667; guard++; }
+    if (guard === 4) acc = 0;
+    draw();
+  }
+
+  function startRun() {
+    st = newState();
+    st.mode = "play";
+    st.fires = spawnFires(4);
+  }
+
+  function press() {
+    if (st.mode === "title" || st.mode === "over") startRun();
+  }
+
+  /* ---------- sterowanie ---------- */
+  function setKey(k, v) {
+    keys[k] = v;
+    if (v && (k === "fire" || k === "jump")) press();
+  }
+  document.addEventListener("keydown", (e) => {
+    if (current !== "game") return;
+    const m = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", " ": "jump", x: "fire", X: "fire", z: "fire", Z: "fire" };
+    const k = m[e.key];
+    if (k) { setKey(k, true); e.preventDefault(); }
+    if (e.key === "p" || e.key === "P") { if (st && st.mode === "play") st.paused = !st.paused; }
+  });
+  document.addEventListener("keyup", (e) => {
+    const m = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", " ": "jump", x: "fire", X: "fire", z: "fire", Z: "fire" };
+    const k = m[e.key];
+    if (k) { keys[k] = false; e.preventDefault(); }
+  });
+  $$("#pad .pbtn").forEach(b => {
+    const k = b.getAttribute("data-k");
+    const on = (e) => { e.preventDefault(); b.classList.add("on"); setKey(k, true); };
+    const off = (e) => { e.preventDefault(); b.classList.remove("on"); keys[k] = false; };
+    b.addEventListener("pointerdown", on);
+    b.addEventListener("pointerup", off);
+    b.addEventListener("pointerleave", off);
+    b.addEventListener("pointercancel", off);
+    b.addEventListener("contextmenu", e => e.preventDefault());
+  });
+  cv.addEventListener("pointerdown", (e) => { e.preventDefault(); press(); });
+
+  return {
+    start() {
+      if (!st) st = newState(); else if (st.mode === "play" || st.mode === "wavedone") { /* wznów */ } else st = newState();
+      running = true; lastT = 0; acc = 0;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(loop);
+      draw();
+    },
+    stop() { running = false; cancelAnimationFrame(raf); Object.keys(keys).forEach(k => keys[k] = false); }
+  };
+})();
+</script>
+</body>
+</html>
