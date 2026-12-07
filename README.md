@@ -8,6 +8,6 @@ Jeden plik `index.html`, bez backendu i bez logowania.
 - **Przerwa** — mini-gra w stylu Contry o gaszeniu pożaru
 - Tryb nocny i dzienny
 
-63 pytania z 5 działów. Postępy zapisują się lokalnie w przeglądarce.
+87 pytań z 6 działów (w tym łączność radiowa, kryptonimy i znaki gestowe). Postępy zapisują się lokalnie w przeglądarce.
 
 proudly made by [mbienkow.ski](https://mbienkow.ski) — art direction lab

@@ -286,7 +286,7 @@ button{font-family:inherit;color:inherit}
   <main id="screen-menu">
     <div class="title-card">
       <h1 class="logo">STRAŻAK<span class="sub">POWTÓRKA DO EGZAMINU PSP</span></h1>
-      <p class="tagline">63 pytania z 5 działów: podstawy działań, gaz i LPG, fotowoltaika, pożary budynków, prądy gaśnicze i pożary wewnętrzne.</p>
+      <p class="tagline">87 pytań z 6 działów: podstawy działań, gaz i LPG, fotowoltaika, pożary budynków, prądy gaśnicze i pożary wewnętrzne oraz łączność radiowa i kryptonimy.</p>
     </div>
 
     <p class="select-label pix">PLAY SELECT</p>
@@ -416,7 +416,8 @@ const DZIALY = [
   { id: 2, name: "Instalacje gazowe i LPG", short: "Gaz i LPG" },
   { id: 3, name: "Instalacje fotowoltaiczne (PV)", short: "Fotowoltaika" },
   { id: 4, name: "Pożary budynków mieszkalnych i piwnic", short: "Pożary budynków" },
-  { id: 5, name: "Prądy gaśnicze, pożary wewnętrzne i techniki gaszenia", short: "Prądy gaśnicze" }
+  { id: 5, name: "Prądy gaśnicze, pożary wewnętrzne i techniki gaszenia", short: "Prądy gaśnicze" },
+  { id: 6, name: "Łączność radiowa, kryptonimy i znaki gestowe", short: "Łączność i kryptonimy" }
 ];
 
 const QUESTIONS = [
@@ -426,7 +427,7 @@ const QUESTIONS = [
   "zależy od powierzchni pożaru",
   "jej jednostką jest kg/s"], c:[0,2,3] },
 
-{ id:2, dz:1, multi:true, q:"Łączność pod względem operacyjnym dzielimy na:", a:[
+{ id:2, dz:6, multi:true, q:"Łączność pod względem operacyjnym dzielimy na:", a:[
   "łączność alarmowania",
   "łączność dyspozycyjną",
   "łączność dowodzenia",
@@ -458,7 +459,7 @@ const QUESTIONS = [
   "zależy od temperatury panującej w pomieszczeniu objętym pożarem"], c:[3],
   note:"Przy pełnym odparowaniu 1 l wody w 100°C i ciśnieniu atmosferycznym powstaje ok. 1700 l pary." },
 
-{ id:7, dz:1, q:"Prawa ręka podniesiona w górę oznacza:", a:[
+{ id:7, dz:6, q:"Prawa ręka podniesiona w górę oznacza:", a:[
   "zwiększ obroty, zwiększ ciśnienie, podaj wodę",
   "uwaga, zrozumiano, gotowe",
   "roty wróć, niebezpieczeństwo, wycofać się",
@@ -725,7 +726,119 @@ const QUESTIONS = [
   note:"Ciepło parowania wody to ok. 2257 kJ/kg, stąd zaokrąglenie 2260 kJ." },
 
 { id:63, dz:5, q:"Do wypełnienia pianą pomieszczenia w piwnicy objętego pożarem użyjesz piany:", a:[
-  "lekkiej","średniej","ciężkiej","lekkiej, średniej lub ciężkiej"], c:[0] }
+  "lekkiej","średniej","ciężkiej","lekkiej, średniej lub ciężkiej"], c:[0] },
+
+/* ===== Nowe pytania z opracowania „Kompletny Zbiór Pytań Egzaminacyjnych PSP" (87 pytań) ===== */
+
+{ id:64, dz:6, q:"Skrót Krajowej Sieci Współdziałania i Alarmowania to:", a:[
+  "KSWiA","KSWA","KSW","KWIA"], c:[0] },
+
+{ id:65, dz:6, q:"Wydane zaświadczenia dotyczące przeszkolenia podstawowego w zakresie łączności radiowej zachowują ważność przez okres:", a:[
+  "bezterminowo (do czasu zmiany przepisów lub utraty uprawnień)","3 lat","5 lat","10 lat"], c:[0],
+  note:"Na slajdzie widoczna była sama treść pytania — warianty odtworzono w opracowaniu zgodnie z zasadami organizacji łączności w PSP." },
+
+{ id:66, dz:6, q:"Kryptonim okólnikowy stanowiska ratowniczego zastępu lub sekcji to:", a:[
+  "REDUTA","GRANIT","GEJZER","STOPER"], c:[3] },
+
+{ id:67, dz:6, q:"Poprawny sposób nawiązania łączności w sieciach radiowych PSP to użycie zwrotu:", a:[
+  "WARSZAWA 998 ZGŁOŚ SIĘ DLA WF 303-21 ODBIÓR",
+  "WARSZAWA 998 ZGŁOŚ SIĘ – TU WF 303-21 ODBIÓR",
+  "WARSZAWA 998 TU WF 303-21 ODBIÓR",
+  "WARSZAWA 998 DLA WF 303-21 ODBIÓR"], c:[2] },
+
+{ id:68, dz:6, q:"Indeks literowy kryptonimu dla KG PSP to:", a:[
+  "PF","AF","MF","WF"], c:[1] },
+
+{ id:69, dz:6, q:"Znak gestowy przedstawiający ratownika z podniesioną w górę prawą ręką, opuszczaną w dół przed sobą, oznacza:", a:[
+  "prędzej, zwiększ obroty, woda naprzód",
+  "wykonać, spraw, odjazd, woda naprzód",
+  "wolniej, zmniejsz obroty, woda naprzód",
+  "niebezpieczeństwo, roty wróć, woda naprzód"], c:[1] },
+
+{ id:70, dz:6, q:"„Daria” to kryptonim oznaczający:", a:[
+  "stanowisko przy zaworze nasady tłocznej",
+  "stanowisko ratownicze",
+  "dowódcę zastępu, sekcji lub odcinka bojowego podczas działań",
+  "stanowisko rozdzielacza"], c:[2] },
+
+{ id:71, dz:6, q:"Skrót „KSWL” oznacza:", a:[
+  "Krajowa Sieć Współdziałania i Alarmowania",
+  "Krajowa Sieć Współdziałania ze Statkami Powietrznymi",
+  "Krajowa Sieć Współdziałania z Wojskami Lądowymi",
+  "Krajowa Sieć Współdziałania Logistycznego"], c:[1] },
+
+{ id:72, dz:6, q:"Na jakim kanale prowadzimy łączność radiową z LPR?", a:[
+  "kanał U02","kanał B040","kanał B028","kanał KRG04"], c:[0] },
+
+{ id:73, dz:6, q:"Okólnik „Gejzer” oznacza:", a:[
+  "punkt przyjęcia sił i środków",
+  "stanowisko wodne",
+  "kryptonim KDR",
+  "nakaz alarmowego opuszczenia miejsca działań"], c:[3] },
+
+{ id:74, dz:6, q:"Który z poniżej wymienionych kryptonimów należy do OSP z KSRG:", a:[
+  "DF 587-88","FF 588-91","SF 220-93","GF 589-87"], c:[3] },
+
+{ id:75, dz:6, q:"Do łączności pomiędzy członkami SGR w trakcie przelotu statku powietrznego przeznaczony jest kanał:", a:[
+  "kanał KSWL U02","kanał PSWL U06","kanał B 028","kanał B 040"], c:[1] },
+
+{ id:76, dz:6, q:"Zwrot „BEZ ODBIORU” stosuje się:", a:[
+  "zawsze jako informację całkowitego zakończenia łączności w sieci radiowej",
+  "po zakończeniu prowadzenia działań ratowniczych",
+  "w celu wstrzymania korespondencji, żeby był czas na uzupełnienie karty manipulacyjnej",
+  "gdy pojazd udaje się do innego powiatu"], c:[0] },
+
+{ id:77, dz:6, q:"Prawidłowo prowadzona korespondencja radiowa to:", a:[
+  "REDUTA, TU, ZF 330-11, SPOTKANIE W OMEGA, ODBIÓR",
+  "OMEGA, TU, ZF 330-11, SPOTKANIE W REDUTA, ODBIÓR",
+  "Radom 8004, TU, AF 330-11, ZGŁASZAM POWRÓT, ODBIÓR",
+  "SK, TU, AF 331-11, ODBIÓR"], c:[1] },
+
+{ id:78, dz:6, q:"Kryptonim okólnikowy REDUTA oznacza:", a:[
+  "stanowisko wodne",
+  "dowódcę zastępu lub sekcji, odcinka bojowego",
+  "kierującego działaniem ratowniczym",
+  "rejon koncentracji / punkt przyjęcia sił i środków"], c:[3] },
+
+{ id:79, dz:1, multi:true, q:"Liniowa prędkość rozprzestrzeniania się pożaru zależy od:", a:[
+  "rodzaju materiału palnego",
+  "temperatury początkowej materiału",
+  "intensywności wymiany gazowej",
+  "stanu rozdrobnienia materiału"], c:[0,1,2,3] },
+
+{ id:80, dz:1, multi:true, q:"Podczas ustawiania pojazdu gaśniczego na miejscu akcji uwzględnia się:", a:[
+  "kierunek wiatru",
+  "zapewnienie możliwości ewakuacji pojazdów",
+  "jak najbliższy i szybki dostęp ratowników do obiektu palącego się, bez względu na inne zagrożenia",
+  "przejezdność dla innych służb"], c:[0,1,3] },
+
+{ id:81, dz:1, q:"Elementem terenu pożaru nie jest:", a:[
+  "front pożaru","oś pożaru","pozycja wężowa","środek pożaru"], c:[2] },
+
+{ id:82, dz:1, q:"Podczas prowadzenia działań ratowniczo-gaśniczych w obiektach użyteczności publicznej w pierwszej fazie działań należy:", a:[
+  "nie otwierać ani wyjść, ani okien, aby nie dopuścić do szybkiego rozwoju pożaru, a ludzi ewakuować przy pomocy sprzętu ratowniczego",
+  "otworzyć tylko drzwi w stronę których będą kierować się ludzie",
+  "otworzyć wszystkie wyjścia, aby ludzie zagrożeni mogli wyjść",
+  "odłączyć dopływ energii elektrycznej"], c:[2] },
+
+{ id:83, dz:1, q:"Pożar lasu o powierzchni 12,5 ha zakwalifikujesz jako pożar:", a:[
+  "średni","mały","bardzo duży","duży"], c:[3] },
+
+{ id:84, dz:1, q:"Wybór właściwej proporcji pomiędzy otworem wlotowym a wylotowym dla uzyskania minimalnych warunków wentylacji nadciśnieniowej wynosi:", a:[
+  "1:1","1:0,5","1:2","1:4"], c:[1] },
+
+{ id:85, dz:1, q:"Stosując wentylację nadciśnieniową w piwnicy, należy pamiętać o:", a:[
+  "całkowitym zamknięciu okien",
+  "zamknięciu okien",
+  "asekuracji drożnego otworu wentylacyjnego",
+  "odłączeniu mediów"], c:[2] },
+
+{ id:86, dz:5, q:"Podawanie krótkich strzałów prądem zwartym to technika:", a:[
+  "malowania","rysowania","chłodzenia warstwy podsufitowej","zraszania"], c:[0],
+  note:"Na zdjęciu slajdu pytanie było ucięte — widoczne były tylko warianty A i B. Techniki podawania prądu zwartego to m.in. malowanie i punktowanie." },
+
+{ id:87, dz:3, q:"Jakie napięcie mogą osiągać domowe instalacje PV po stronie DC?", a:[
+  "Do 24 V","Do 230 V","Do 1000 V","Do 12 V"], c:[2] }
 ];
 </script>
 <script>
@@ -751,7 +864,7 @@ function shuffle(arr) {
 }
 const sameSet = (a, b) => a.length === b.length && a.slice().sort().every((v, i) => v === b.slice().sort()[i]);
 const dzialName = (id) => (DZIALY.find(d => d.id === id) || {}).name || "";
-const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V" };
+const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI" };
 
 /* ====== MOTYW ====== */
 const themeBtn = $("#themeBtn");
