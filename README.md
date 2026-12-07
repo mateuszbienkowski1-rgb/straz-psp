@@ -6,8 +6,8 @@ Jeden plik `index.html`, bez backendu i bez logowania.
 - **Sprawdź się** — 30 losowych pytań, zaliczenie od 80% (24/30), przegląd błędów na końcu
 - **Nauka** — losowe pytania z natychmiastowym sprawdzeniem, podglądem klucza i filtrem działu
 - **Przerwa** — mini-gra w stylu Contry o gaszeniu pożaru
-- Tryb nocny i dzienny
+- Przełącznik zestawów pytań, tryb nocny i dzienny
 
-87 pytań z 6 działów (w tym łączność radiowa, kryptonimy i znaki gestowe). Postępy zapisują się lokalnie w przeglądarce.
+Dwa zestawy pytań do wyboru na ekranie startowym: zestaw 1 (87 pytań, 6 działów: taktyka, instalacje, łączność) i zestaw 2 (54 pytania, 3 działy: działania ratownicze, sprzęt, pytania otwarte). Razem 141 pytań. Postępy zapisują się lokalnie w przeglądarce.
 
 proudly made by [mbienkow.ski](https://mbienkow.ski) — art direction lab

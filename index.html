@@ -209,6 +209,11 @@ button{font-family:inherit;color:inherit}
   padding:10px 12px;font-size:14px;color:var(--ink)
 }
 .note b{color:var(--yellow)}
+.model{margin-top:4px;border:3px solid var(--line);background:var(--panel2);padding:12px 14px}
+.model h3{font-family:"Press Start 2P",monospace;font-size:10px;color:var(--green);margin:0 0 10px}
+.model ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.model li{font-size:15px;line-height:1.45}
+.open-hint{margin-top:4px;border-left:6px solid var(--blue);background:var(--panel2);padding:10px 12px;font-size:14px;color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row.end{justify-content:flex-end}
 
@@ -286,8 +291,11 @@ button{font-family:inherit;color:inherit}
   <main id="screen-menu">
     <div class="title-card">
       <h1 class="logo">STRAŻAK<span class="sub">POWTÓRKA DO EGZAMINU PSP</span></h1>
-      <p class="tagline">87 pytań z 6 działów: podstawy działań, gaz i LPG, fotowoltaika, pożary budynków, prądy gaśnicze i pożary wewnętrzne oraz łączność radiowa i kryptonimy.</p>
+      <p class="tagline" id="tagline"></p>
     </div>
+
+    <p class="select-label pix">ZESTAW PYTAŃ</p>
+    <div class="filters" id="setFilters"></div>
 
     <p class="select-label pix">PLAY SELECT</p>
     <div class="menu-list">
@@ -302,7 +310,7 @@ button{font-family:inherit;color:inherit}
         </svg>
         <span>
           <span class="mi-name">SPRAWDŹ SIĘ</span>
-          <span class="mi-desc">30 losowych pytań, bez podpowiedzi. Zaliczenie od 80% (24/30).</span>
+          <span class="mi-desc" id="quizDesc">30 losowych pytań, bez podpowiedzi. Zaliczenie od 80% (24/30).</span>
         </span>
       </button>
 
@@ -411,13 +419,21 @@ button{font-family:inherit;color:inherit}
    multi: true  = pytanie wielokrotnego wyboru (trzeba zaznaczyć wszystkie poprawne)
    note         = uwaga merytoryczna z opracowania
 */
+const ZESTAWY = [
+  { id: 1, short: "ZESTAW 1", name: "Powtórka PSP: taktyka, instalacje, łączność" },
+  { id: 2, short: "ZESTAW 2", name: "Egzamin: działania ratownicze i sprzęt pożarniczy" }
+];
+
 const DZIALY = [
-  { id: 1, name: "Podstawy działań ratowniczo-gaśniczych", short: "Podstawy działań" },
-  { id: 2, name: "Instalacje gazowe i LPG", short: "Gaz i LPG" },
-  { id: 3, name: "Instalacje fotowoltaiczne (PV)", short: "Fotowoltaika" },
-  { id: 4, name: "Pożary budynków mieszkalnych i piwnic", short: "Pożary budynków" },
-  { id: 5, name: "Prądy gaśnicze, pożary wewnętrzne i techniki gaszenia", short: "Prądy gaśnicze" },
-  { id: 6, name: "Łączność radiowa, kryptonimy i znaki gestowe", short: "Łączność i kryptonimy" }
+  { id: 1, z: 1, rz: "I",   name: "Podstawy działań ratowniczo-gaśniczych", short: "Podstawy działań" },
+  { id: 2, z: 1, rz: "II",  name: "Instalacje gazowe i LPG", short: "Gaz i LPG" },
+  { id: 3, z: 1, rz: "III", name: "Instalacje fotowoltaiczne (PV)", short: "Fotowoltaika" },
+  { id: 4, z: 1, rz: "IV",  name: "Pożary budynków mieszkalnych i piwnic", short: "Pożary budynków" },
+  { id: 5, z: 1, rz: "V",   name: "Prądy gaśnicze, pożary wewnętrzne i techniki gaszenia", short: "Prądy gaśnicze" },
+  { id: 6, z: 1, rz: "VI",  name: "Łączność radiowa, kryptonimy i znaki gestowe", short: "Łączność i kryptonimy" },
+  { id: 7, z: 2, rz: "I",   name: "Taktyka działań ratowniczych, KSRG i ratownictwo specjalistyczne", short: "Taktyka i KSRG" },
+  { id: 8, z: 2, rz: "II",  name: "Sprzęt pożarniczy, ratowniczy i środki ochrony indywidualnej", short: "Sprzęt i ŚOI" },
+  { id: 9, z: 2, rz: "III", name: "Pytania otwarte", short: "Pytania otwarte" }
 ];
 
 const QUESTIONS = [
@@ -838,8 +854,201 @@ const QUESTIONS = [
   note:"Na zdjęciu slajdu pytanie było ucięte — widoczne były tylko warianty A i B. Techniki podawania prądu zwartego to m.in. malowanie i punktowanie." },
 
 { id:87, dz:3, q:"Jakie napięcie mogą osiągać domowe instalacje PV po stronie DC?", a:[
-  "Do 24 V","Do 230 V","Do 1000 V","Do 12 V"], c:[2] }
+  "Do 24 V","Do 230 V","Do 1000 V","Do 12 V"], c:[2] },
+
+/* ===== ZESTAW 2: „Egzamin z podstaw działań ratowniczych i sprzętu pożarniczego" =====
+   50 pytań zamkniętych (klucz z arkusza) + 4 pytania otwarte z odpowiedziami wzorcowymi. */
+
+{ id:101, z:2, dz:7, q:"Określenie kształtu zbiornika słowem „kuferkowy” odnosi się do:", a:[
+  "zbiornika wolnostojącego z substancją niebezpieczną","rodzaju cysterny paliwowej","dużego pojemnika do przewozu luzem","kanistra"], c:[1] },
+{ id:102, z:2, dz:7, q:"W jakiej minimalnej odległości należy ustawić znaki ostrzegawcze przed pojazdem ratowniczym na drodze z dozwoloną prędkością do 50 km/h?", a:[
+  "30–50 m","10 m","50–100 m","tuż za pojazdem"], c:[0] },
+{ id:103, z:2, dz:7, q:"W dokumentacji przewozowej towarów niebezpiecznych nie wymaga się:", a:[
+  "karty charakterystyki substancji",
+  "instrukcji pisemnej",
+  "na terenie kraju listu przewozowego",
+  "w przypadku wyjazdu samochodu zgodnego z ADR z Polski do Holandii sporządzenia dokumentacji w języku urzędowym ADR, np. francuskim"], c:[0] },
+{ id:104, z:2, dz:7, q:"Pojęcie absorpcja dotyczy:", a:[
+  "objętościowego pochłaniania substancji","powierzchniowego pochłaniania substancji","objętościowej i powierzchniowej kondensacji substancji","sublimacji substancji"], c:[0] },
+{ id:105, z:2, dz:7, q:"Podstacja między innymi odpowiada za przekształcenie napięcia sieciowego na prąd:", a:[
+  "stały","przemienny","prosty","zmienny"], c:[0] },
+{ id:106, z:2, dz:7, q:"Sprzęt dozymetryczny służący do pomiaru dawki po włączeniu i ustabilizowaniu powinien wskazywać moc dawki:", a:[
+  "0 μSv/h","0,05–0,13 μSv/h","do 100 μSv/h","0,05–0,13 mSv/h"], c:[1],
+  note:"To wartość naturalnego tła promieniowania." },
+{ id:107, z:2, dz:7, q:"Które promieniowanie ma najkrótszy zasięg:", a:[
+  "alfa","beta","gamma","rentgenowskie"], c:[0],
+  note:"Promieniowanie alfa ma zasięg kilku centymetrów w powietrzu." },
+{ id:108, z:2, dz:7, q:"Podczas stabilizacji samochodu ciężarowego nie ma konieczności stabilizowania:", a:[
+  "kabiny pojazdu",
+  "podwozia – od ruchów pionowych",
+  "całego pojazdu od przetaczania",
+  "ze względu na dużą masę i automatyczne hamulce taki pojazd nie wymaga stabilizacji"], c:[1] },
+{ id:109, z:2, dz:7, q:"Szczegółowy zakres obowiązków grup ratownictwa specjalistycznego określają zatwierdzone przez Komendanta Głównego PSP:", a:[
+  "standardowe zasady postępowania…",
+  "zasady organizacji ratownictwa… w KSRG",
+  "zarządzenia w sprawie organizacji ratownictwa…",
+  "wytyczne KG PSP"], c:[1] },
+{ id:110, z:2, dz:7, q:"W czasie powodzi na obszarze dwóch powiatów działania w ramach KSRG koordynuje:", a:[
+  "Komendant Wojewódzki PSP","Szef zarządzania kryzysowego","Starosta","Wojewoda"], c:[0] },
+{ id:111, z:2, dz:7, q:"Zdarzenie, w którym liczba poszkodowanych czerwonych jest większa niż jeden, ale nie przekracza liczby ratowników, to:", a:[
+  "zdarzenie mnogie","zdarzenie masowe","mieszane","zdarzenie pojedyncze"], c:[0] },
+{ id:112, z:2, dz:7, q:"Czy podczas kierowania ruchem strażak może poruszać się po skrzyżowaniu:", a:[
+  "tak, może poruszać się po skrzyżowaniu w sposób nieograniczony",
+  "tak, nie zmieniając jednak pozycji ciała w stosunku do obowiązującego w danym czasie kierunku ruchu",
+  "nie, nie może poruszać się po skrzyżowaniu w sposób nieograniczony",
+  "tylko policja drogowa może poruszać się po skrzyżowaniu w czasie kierowania ruchem"], c:[1] },
+{ id:113, z:2, dz:7, q:"Jaką czynność powinniśmy zrobić jako pierwszą podczas dezaktywacji pojazdu o napędzie elektrycznym/hybrydowym:", a:[
+  "zaklinować koła pojazdu","wyłączyć zapłon","rozłączyć system wysokiego napięcia","zbić szyby"], c:[0] },
+{ id:114, z:2, dz:7, q:"Jeżeli dostęp do wnętrza wagonu pasażerskiego przez drzwi lub okna jest niemożliwy, należy wycinać otwory w poszyciu wagonu w miejscach:", a:[
+  "dowolnych","tylko specjalnie znakowanych","pod oknami na ich szerokości","w okolicy dachu wagonu"], c:[2] },
+{ id:115, z:2, dz:7, q:"Nr zagrożenia 30 na pomarańczowej tablicy pojazdu oznacza:", a:[
+  "ciecz łatwopalną, np. benzynę",
+  "ciecz łatwopalną, np. olej napędowy",
+  "gaz palny",
+  "materiał niebezpieczny, należy wyznaczyć strefę awaryjną i kontrolowaną"], c:[1] },
+{ id:116, z:2, dz:7, q:"Sieć trakcyjna do tramwajów miejskich jest zasilana energią elektryczną o napięciu:", a:[
+  "3000 V prądu stałego","650 V prądu przemiennego","3000 V prądu przemiennego","650 V prądu stałego"], c:[3] },
+{ id:117, z:2, dz:7, q:"Jakie zadanie w układzie napędowym samochodu elektrycznego pełni kondensator:", a:[
+  "zmienia prąd AC na DC",
+  "awaryjnie zasila silnik elektryczny",
+  "magazynuje energię elektryczną, aby w razie dużego zapotrzebowania przekazać ją do silnika napędowego",
+  "uruchamia systemy bezpieczeństwa SRS"], c:[2] },
+{ id:118, z:2, dz:7, q:"Który zacisk (klemę) akumulatora 12 V odłączamy w pierwszej kolejności:", a:[
+  "zacisk ujemny","zacisk dodatni","oba jednocześnie","bez znaczenia"], c:[0] },
+{ id:119, z:2, dz:7, q:"Która kolejność postępowania jest prawidłowa podczas ewakuacji poszkodowanych z dźwigów osobowych:", a:[
+  "wyłączenie napięcia windy, ewakuacja, otwarcie drzwi, sprowadzenie windy na przystanek",
+  "wyłączenie napięcia windy, otwarcie drzwi, sprowadzenie windy na przystanek, ewakuacja",
+  "wyłączenie napięcia windy, sprowadzenie windy na przystanek, otwarcie drzwi, ewakuacja",
+  "zawsze należy czekać na pogotowie windowe"], c:[2] },
+{ id:120, z:2, dz:7, q:"Masa przeciwwagi w windzie jest równa:", a:[
+  "masie windy","masie windy plus połowie dopuszczalnego udźwigu","dopuszczalnemu udźwigowi","zależy od producenta"], c:[1] },
+{ id:121, z:2, dz:7, q:"Pokrycie rozlewu substancji ropopochodnych pianą gaśniczą ma na celu:", a:[
+  "obniżenie procesu parowania lotnych związków mogących spowodować pożar",
+  "absorpcję substancji ropopochodnej",
+  "ograniczenie dostępu tlenu",
+  "zmniejszenie ryzyka powstania zapłonu mieszaniny paliwowo-powietrznej"], c:[0] },
+{ id:122, z:2, dz:7, q:"W jakiej minimalnej odległości należy ustawić pojazd ratowniczy po dojeździe do roju błonkoskrzydłych (szerszeni):", a:[
+  "10 m","20 m","30 m","nie dotyczy drabin mechanicznych"], c:[1] },
+{ id:123, z:2, dz:7, q:"Co między innymi określa tryb (rodzaj) ewakuacji natychmiastowej osoby uwięzionej w zakleszczonym pojeździe samochodowym:", a:[
+  "stan świadomości poszkodowanego (przytomny – nieprzytomny)",
+  "występowanie oddechów paradoksalnych",
+  "wystąpienie zagrożenia od czynników zewnętrznych",
+  "objawy wstrząsu hipowolemicznego"], c:[2] },
+{ id:124, z:2, dz:7, q:"Który z wymienionych systemów bezpieczeństwa jest czynny:", a:[
+  "sprawne amortyzatory","poduszka kierowcy","ABS","napinacz pasów"], c:[2] },
+{ id:125, z:2, dz:7, q:"Na drogach podczas działań RT w pojeździe ratowniczym należy:", a:[
+  "mieć włączone jedynie światła mijania",
+  "mieć włączone światła mijania i sygnalizację świetlną",
+  "mieć włączone światła mijania, sygnalizację świetlną i sygnalizację dźwiękową",
+  "zabezpieczyć pojazd i strefę działań stożkami i znakami ostrzegawczymi"], c:[1] },
+{ id:126, z:2, dz:7, q:"Czym charakteryzują się pojazdy o napędzie wodorowym:", a:[
+  "posiadają akumulator trakcyjny, jak w samochodzie elektrycznym",
+  "posiadają alternatywny układ spalinowy – zastępczy dla wodorowego",
+  "posiadają pomarańczowe przewody wysokiego napięcia pod maską",
+  "napęd pochodzi z silników elektrycznych"], c:[3] },
+{ id:127, z:2, dz:7, q:"Straż Pożarna podczas transportu materiałów niebezpiecznych poza działaniami ratowniczymi:", a:[
+  "podlega przepisom ADR",
+  "nie podlega przepisom ADR",
+  "podlega częściowym przepisom ADR",
+  "może przewozić niektóre materiały niebezpieczne w takich ilościach, aby nie podlegały przepisom ADR"], c:[0] },
+{ id:128, z:2, dz:7, q:"W zbiornikach samochodowych zasilanych gazem LPG stosuje się systemy zabezpieczające w postaci:", a:[
+  "kontrolowania poziomu napełnienia zbiornika do 80%",
+  "kontrolowania poziomu napełnienia zbiornika do 85%",
+  "trzech zaworów bezpieczeństwa w układzie wielozaworowym",
+  "czterech zaworów bezpieczeństwa w układzie wielozaworowym"], c:[0] },
+{ id:129, z:2, dz:7, q:"Znak ostrzegawczy CLP przedstawiający sylwetkę człowieka z białą gwiazdą na klatce piersiowej (GHS08) oznacza:", a:[
+  "produkt poważnie zagrażający zdrowiu",
+  "produkt działający drażniąco na skórę",
+  "produkt o działaniu mutagennym",
+  "produkt o działaniu rakotwórczym"], c:[0] },
+{ id:130, z:2, dz:7, q:"Wyłączenie zapłonu w pojeździe wyłącza natychmiast:", a:[
+  "systemy SRS",
+  "elektrozawory zasilania gazem",
+  "przekaźniki akumulatorów trakcyjnych w pojeździe elektrycznym",
+  "wszystkie systemy „komfortu”"], c:[1] },
+
+{ id:131, z:2, dz:8, q:"Ze względu na sposób magazynowania czynnika roboczego (gazu napędowego) wyróżniamy gaśnice:", a:[
+  "ABC; BC","A, B, C, D, F","ZX","ABCX, BCZ"], c:[2],
+  note:"Gaśnice typu Z (pod stałym ciśnieniem) i X (z nabojem z gazem napędowym)." },
+{ id:132, z:2, dz:8, q:"Gaśnica proszkowa, w której środkiem gaśniczym jest proszek wyrzucany za pomocą sprężonego gazu, używana jest do grup pożarów:", a:[
+  "ZX","A, B, C, D, F","ABC, BC","AB, BC"], c:[2] },
+{ id:133, z:2, dz:8, q:"Ubranie pełnej ochrony chemicznej dla ratownika to:", a:[
+  "kategorii I typ 1, 2, 3, 4, 5, 6","kategoria IV typ 1, 2","kategorii III typ 5","kategorii III typ 1"], c:[3],
+  note:"Kategoria III, typ 1 — ubranie gazoszczelne." },
+{ id:134, z:2, dz:8, q:"W skład ubrania żaroochronnego ciężkiego USC-4 typu 3 wchodzi:", a:[
+  "dodatkowy kaptur","bluza z miejscem na aparat powietrzny","dodatkowa bielizna","płaszcz zewnętrzny (ponczo)"], c:[1] },
+{ id:135, z:2, dz:8, q:"Sprzęt ochrony dróg oddechowych dzielimy na:", a:[
+  "sprzęt filtracyjny oraz sprzęt izolacyjny",
+  "sprzęt szybko i wolno głosowy",
+  "aparaty o obiegu zamkniętym oraz aparaty o obiegu otwartym",
+  "aparaty podciśnieniowe oraz aparaty nadciśnieniowe"], c:[0] },
+{ id:136, z:2, dz:8, q:"Pompa o napędzie turbinowym:", a:[
+  "posiada jedną nasadę wlotową 52 i jedną nasadę wylotową 75",
+  "służy do pompowania wody z hydrantu podziemnego",
+  "jest urządzeniem, w którym czynnikiem roboczym jest woda napędzająca turbinę wodną",
+  "posiada jeden wirnik, jedną kierownicę oraz dwie nasady tłoczne"], c:[2] },
+{ id:137, z:2, dz:8, q:"Skokochrony, które utrzymują swój kształt dzięki pneumatycznemu stelażowi, są zasilane:", a:[
+  "wentylatorami spalinowymi","butlą sprężonego powietrza","wentylatorami elektrycznymi","wszystkie odpowiedzi są poprawne"], c:[1] },
+{ id:138, z:2, dz:8, q:"Jakie wielkości nasad posiadają prądownice wodne:", a:[
+  "25, 52 i 75","52, 75 i 110","tylko 52 i 75","tylko 75 i 110"], c:[0] },
+{ id:139, z:2, dz:8, q:"W oznaczeniu M16/8 dotyczącym motopomp cyfra 16 oznacza:", a:[
+  "ciśnienie w atmosferach","wysokość podnoszenia w barach","wydajność maksymalną w l/min","wydajność nominalną w hl/min"], c:[3],
+  note:"16 hl/min = 1600 l/min, a 8 to ciśnienie nominalne w barach." },
+{ id:140, z:2, dz:8, q:"Wysysacz głębinowy posiada:", a:[
+  "nasadę 75 wylotową i nasadę 52 do zasilania",
+  "nasadę 75 do zasilania i nasadę 52 wylotową",
+  "dwie nasady do zasilania 52 i nasadę wylotową 110",
+  "dwie nasady do zasilania 52 i nasadę wylotową 75"], c:[0] },
+{ id:141, z:2, dz:8, q:"Wierzchołek drabiny powinien wystawać ponad konstrukcję podpierającego elementu:", a:[
+  "jeden szczebel","dwa szczeble","trzy szczeble","cztery szczeble"], c:[2] },
+{ id:142, z:2, dz:8, q:"Agregat hydrauliczny przeznaczony do zasilania dwóch narzędzi, które działają jednocześnie, ma symbol:", a:[
+  "STO","ATO","MTO","MSO"], c:[2] },
+{ id:143, z:2, dz:8, q:"Generator piany GPL2/700W wytwarza pianę o liczbie spienienia:", a:[
+  "1–20","21–200","powyżej 200","poniżej 200"], c:[2],
+  note:"Piana lekka — liczba spienienia powyżej 200." },
+{ id:144, z:2, dz:8, q:"Symbol Z-2500 oznacza:", a:[
+  "wysysacz głębinowy o wydajności 25 hl",
+  "zasysacz liniowy o liczbie spienienia 2500",
+  "zwilżacz z zasuwą o przepustowości 2500 l/min",
+  "zbiornik wodny składany o pojemności 2500 l"], c:[3] },
+{ id:145, z:2, dz:8, q:"Sito kominowe wchodzi w skład jakiego rodzaju sprzętu:", a:[
+  "podręcznego sprzętu gaśniczego","mechanicznego","burzącego","ręcznego"], c:[0] },
+{ id:146, z:2, dz:8, q:"Linka strażacka ratownicza o średnicy 12 mm i długości 2000 cm posiada minimalną wytrzymałość na zerwanie:", a:[
+  "25 kg","15 kN","800 kg","1500 kN"], c:[1] },
+{ id:147, z:2, dz:8, q:"Przy pomocy prądownicy pianowej PP4/12 w ciągu 15 minut wytworzy się objętość piany ciężkiej:", a:[
+  "6 m³","72 m³","18 m³","7,2 m³"], c:[1],
+  note:"400 l/min × 12 (liczba spienienia) × 15 min = 72 000 l = 72 m³." },
+{ id:148, z:2, dz:8, q:"Nominalna wydajność pianowa wytwornicy WP 4-75 wynosi:", a:[
+  "3000 l/min","4000 l/min","30 m³/min","40 m³/min"], c:[2],
+  note:"400 l/min × 75 = 30 000 l/min = 30 m³/min." },
+{ id:149, z:2, dz:8, q:"Liny stosowane w ratownictwie wysokościowym to:", a:[
+  "liny statyczne","liny dynamiczne","liny nierozciągliwe","liny półdynamiczne"], c:[0],
+  note:"Liny statyczne, czyli niskorozciągliwe." },
+{ id:150, z:2, dz:8, q:"Oznaczenie AS35/750-15 zgodne z normą PN-EN 13204 dotyczy następującego sprzętu:", a:[
+  "agregat piany lekkiej o wydajności wodnej 35 hl/min i liczbie spienienia 750",
+  "rozpieracz ramieniowy typ AS o nominalnej sile rozpierania 35 kN, nominalnym rozwarciu ramion 750 mm i masie 15 kg",
+  "nożyce hydrauliczne typ AS o nominalnej sile cięcia 35 kN, nominalnym rozwarciu ostrzy 750 mm i masie 15 kg",
+  "rozpieracz cylindryczny typ AS o sile rozpierania 35 kN, wysuwie tłoczyska 750 mm i masie 15 kg"], c:[1] },
+
+{ id:151, z:2, dz:9, open:true, q:"Podaj sekwencję odłączenia napięcia w samochodzie osobowym hybrydowym, składającą się z trzech podstawowych elementów.", model:[
+  "Wyłączenie zapłonu (wyjęcie kluczyka lub oddalenie kluczyka zbliżeniowego poza strefę detekcji).",
+  "Odłączenie akumulatora niskiego napięcia 12 V — najpierw klema ujemna, potem dodatnia.",
+  "Rozłączenie układu wysokiego napięcia (wyjęcie wtyczki serwisowej / rozłącznika HV) z zachowaniem czasu rozładowania kondensatorów."] },
+{ id:152, z:2, dz:9, open:true, q:"Podaj trzy typy powodzi, które występowały na rzekach na terenie Polski.", model:[
+  "Powodzie opadowe (nawalne lub rozlewne).",
+  "Powodzie roztopowe.",
+  "Powodzie zimowe (zatorowe — śryżowe i lodowe) lub sztormowe (cofkowe)."] },
+{ id:153, z:2, dz:9, open:true, q:"Wypisz przynajmniej sześć elementów składowych szelek ratowniczych.", model:[
+  "Pas biodrowy, taśmy udowe (pętle udowe), szelki piersiowe (taśmy barkowe).",
+  "Przedni punkt wpinania (kolucho piersiowe/brzuszne) i tylny, grzbietowy punkt wpinania.",
+  "Boczne punkty do pracy w podparciu, klamry regulacyjne, szpejarki (uchwyty sprzętowe)."] },
+{ id:154, z:2, dz:9, open:true, q:"Wypisz parametry drabiny nasadkowej drewnianej: długość 1, 2, 3 i 4 przęseł, rozstaw bocznic, masę jednego przęsła.", model:[
+  "Długość przęseł: 1 przęsło — 2,73 m; 2 przęsła — 4,68 m; 3 przęsła — 6,63 m; 4 przęsła — 8,58 m.",
+  "Rozstaw bocznic (szerokość): ok. 380 mm.",
+  "Masa jednego przęsła: ok. 11,5–12 kg (cztery przęsła razem ok. 46–48 kg)."] }
 ];
+
+QUESTIONS.forEach(q => { if (!q.z) q.z = 1; });   // wszystko bez oznaczenia należy do zestawu 1
 </script>
 <script>
 /* ====== NARZĘDZIA ====== */
@@ -847,7 +1056,7 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const LETTERS = ["A", "B", "C", "D", "E"];
 const PASS = 0.8;
-const QUIZ_LEN = 30;
+const QUIZ_MAX = 30;
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -863,8 +1072,17 @@ function shuffle(arr) {
   return a;
 }
 const sameSet = (a, b) => a.length === b.length && a.slice().sort().every((v, i) => v === b.slice().sort()[i]);
-const dzialName = (id) => (DZIALY.find(d => d.id === id) || {}).name || "";
-const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI" };
+const dzialOf = (id) => DZIALY.find(d => d.id === id) || {};
+const dzialName = (id) => dzialOf(id).name || "";
+
+/* ====== ZESTAWY PYTAŃ ====== */
+let zestaw = store.get("psp.zestaw", 1);                  // 0 = wszystkie zestawy razem
+if (zestaw !== 0 && !ZESTAWY.some(z => z.id === zestaw)) zestaw = 1;
+const pula = () => QUESTIONS.filter(q => zestaw === 0 || q.z === zestaw);
+const pulaTestu = () => pula().filter(q => !q.open);      // pytania otwarte tylko w nauce
+const dzialyZestawu = () => DZIALY.filter(d => (zestaw === 0 || d.z === zestaw) && QUESTIONS.some(q => q.dz === d.id));
+const nazwaZestawu = () => zestaw === 0 ? "WSZYSTKIE" : (ZESTAWY.find(z => z.id === zestaw) || {}).short || "";
+const kluczRekordu = () => "psp.best.z" + zestaw;
 
 /* ====== MOTYW ====== */
 const themeBtn = $("#themeBtn");
@@ -892,17 +1110,18 @@ function show(name) {
 $("#backBtn").addEventListener("click", () => { show("menu"); refreshHud(); });
 $$("[data-go]").forEach(b => b.addEventListener("click", () => {
   const go = b.getAttribute("data-go");
-  if (go === "quiz") startQuiz(shuffle(QUESTIONS).slice(0, QUIZ_LEN));
+  if (go === "quiz") startQuiz(shuffle(pulaTestu()).slice(0, Math.min(QUIZ_MAX, pulaTestu().length)));
   if (go === "learn") startLearn();
   if (go === "game") { show("game"); Game.start(); }
 }));
 
 function refreshHud() {
-  const best = store.get("psp.best", null);
+  const best = store.get(kluczRekordu(), null);
   const hs = store.get("psp.gameHi", 0);
-  $("#hudStat").innerHTML = best == null
-    ? (hs ? "GRA <b>" + hs + "</b>" : "REKORD <b>--</b>")
-    : "TEST <b>" + best + "/" + QUIZ_LEN + "</b>" + (hs ? " · GRA <b>" + hs + "</b>" : "");
+  const len = Math.min(QUIZ_MAX, pulaTestu().length);
+  $("#hudStat").innerHTML = (zestaw === 0 ? "RAZEM" : "Z" + zestaw) + " · " + (best == null
+    ? (hs ? "GRA <b>" + hs + "</b>" : "TEST <b>--</b>")
+    : "TEST <b>" + best + "/" + len + "</b>" + (hs ? " · GRA <b>" + hs + "</b>" : ""));
 }
 refreshHud();
 
@@ -915,7 +1134,7 @@ function questionCard(q, selected, opts) {
   meta.className = "q-meta";
   const t1 = document.createElement("span");
   t1.className = "tag";
-  t1.textContent = (opts.label || ("NR " + q.id)) + " · DZIAŁ " + ROMAN[q.dz];
+  t1.textContent = (opts.label || ("NR " + q.id)) + " · Z" + q.z + " · DZIAŁ " + dzialOf(q.dz).rz;
   meta.appendChild(t1);
   const t3 = document.createElement("span");
   t3.className = "tag";
@@ -931,6 +1150,26 @@ function questionCard(q, selected, opts) {
   h.className = "q-text";
   h.textContent = q.q;
   wrap.appendChild(h);
+
+  if (q.open) {                       // pytanie otwarte: bez wariantów A-D
+    if (opts.reveal) {
+      const box = document.createElement("div");
+      box.className = "model";
+      const h = document.createElement("h3");
+      h.textContent = "ODPOWIEDŹ WZORCOWA";
+      box.appendChild(h);
+      const ul = document.createElement("ul");
+      (q.model || []).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      box.appendChild(ul);
+      wrap.appendChild(box);
+    } else {
+      const hint = document.createElement("p");
+      hint.className = "open-hint";
+      hint.textContent = "Pytanie otwarte — ułóż odpowiedź w głowie albo zapisz ją, potem sprawdź z wzorcową.";
+      wrap.appendChild(hint);
+    }
+    return wrap;
+  }
 
   const list = document.createElement("div");
   list.className = "answers";
@@ -1019,8 +1258,8 @@ function finishQuiz() {
   const passed = ok / total >= PASS;
   const need = Math.ceil(total * PASS);
 
-  const best = store.get("psp.best", 0);
-  if (ok > best) store.set("psp.best", ok);
+  const best = store.get(kluczRekordu(), 0);
+  if (ok > best) store.set(kluczRekordu(), ok);
   refreshHud();
 
   const c = $("#resultCard");
@@ -1050,7 +1289,7 @@ function finishQuiz() {
   $("#rWrong").onclick = () => startQuiz(shuffle(wrong.map(i => quiz.qs[i])));
   show("result");
 }
-$("#rAgain").addEventListener("click", () => startQuiz(shuffle(QUESTIONS).slice(0, QUIZ_LEN)));
+$("#rAgain").addEventListener("click", () => startQuiz(shuffle(pulaTestu()).slice(0, Math.min(QUIZ_MAX, pulaTestu().length))));
 
 /* ====== NAUKA ====== */
 let learn = null;
@@ -1074,15 +1313,15 @@ function drawFilters() {
     b.addEventListener("click", () => { learn.dz = id; learn.pool = []; nextLearn(); drawFilters(); });
     box.appendChild(b);
   };
-  mk(0, "WSZYSTKIE (" + QUESTIONS.length + ")");
-  DZIALY.forEach(d => {
-    const n = QUESTIONS.filter(q => q.dz === d.id).length;
-    mk(d.id, ROMAN[d.id] + ". " + (d.short || d.name) + " (" + n + ")", d.name);
+  mk(0, "WSZYSTKIE (" + pula().length + ")");
+  dzialyZestawu().forEach(d => {
+    const n = pula().filter(q => q.dz === d.id).length;
+    mk(d.id, d.rz + ". " + (d.short || d.name) + " (" + n + ")", d.name);
   });
 }
 function nextLearn() {
   if (!learn.pool.length) {
-    const src = learn.dz ? QUESTIONS.filter(q => q.dz === learn.dz) : QUESTIONS;
+    const src = learn.dz ? pula().filter(q => q.dz === learn.dz) : pula();
     learn.pool = shuffle(src);
     if (learn.pool.length > 1 && learn.q && learn.pool[0].id === learn.q.id) learn.pool.push(learn.pool.shift());
   }
@@ -1105,24 +1344,25 @@ function drawLearn() {
     }
   }));
   if (learn.revealed) {
-    const good = sameSet(learn.sel, q.c);
+    const good = !q.open && sameSet(learn.sel, q.c);
     const b = document.createElement("p");
     b.className = "pix";
     b.style.cssText = "margin:14px 0 0;font-size:12px;color:" + (good ? "var(--green)" : "var(--red)");
-    b.textContent = learn.peek ? "PODGLĄD KLUCZA — nie liczy się do wyniku"
-      : (good ? "DOBRZE!" : "ŹLE — zapamiętaj klucz");
-    if (learn.peek) b.style.color = "var(--yellow)";
+    b.textContent = q.open ? "PYTANIE OTWARTE — porównaj z odpowiedzią wzorcową"
+      : (learn.peek ? "PODGLĄD KLUCZA — nie liczy się do wyniku"
+        : (good ? "DOBRZE!" : "ŹLE — zapamiętaj klucz"));
+    if (learn.peek || q.open) b.style.color = "var(--yellow)";
     card.appendChild(b);
   }
   $("#lCheck").disabled = learn.revealed;
-  $("#lCheck").textContent = learn.sel.length ? "SPRAWDŹ" : "POKAŻ ODPOWIEDŹ";
+  $("#lCheck").textContent = q.open ? "ODPOWIEDŹ WZORCOWA" : (learn.sel.length ? "SPRAWDŹ" : "POKAŻ ODPOWIEDŹ");
   $("#lStreak").innerHTML = "SERIA <b>" + learn.streak + "</b>";
   $("#lScore").textContent = learn.ok + " / " + learn.total;
 }
 $("#lCheck").addEventListener("click", () => {
   if (learn.revealed) return;
   learn.revealed = true;
-  if (learn.sel.length === 0) {
+  if (learn.q.open || learn.sel.length === 0) {
     learn.peek = true;           // sam podgląd klucza: nie wlicza się do wyniku ani do serii
   } else {
     learn.total++;
@@ -1135,6 +1375,46 @@ $("#lNext").addEventListener("click", () => {
   nextLearn();
 });
 
+/* ====== PRZEŁĄCZNIK ZESTAWÓW ====== */
+function opisZestawu() {
+  const qs = pula(), dz = dzialyZestawu(), otw = qs.filter(q => q.open).length;
+  const nazwy = dz.map(d => d.short || d.name).join(", ");
+  const baza = zestaw === 0
+    ? "Oba zestawy razem: " + qs.length + " pytań z " + dz.length + " działów."
+    : qs.length + " pytań z " + dz.length + " działów: " + nazwy + ".";
+  return baza + (otw ? " W tym " + otw + " pytania otwarte — pojawiają się tylko w nauce." : "");
+}
+function drawSets() {
+  const box = $("#setFilters");
+  box.innerHTML = "";
+  const mk = (id, label, title) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "fchip";
+    b.textContent = label;
+    b.title = title;
+    b.setAttribute("aria-pressed", String(zestaw === id));
+    b.addEventListener("click", () => {
+      zestaw = id;
+      store.set("psp.zestaw", id);
+      if (learn) { learn.dz = 0; learn.pool = []; learn.q = null; }
+      drawSets();
+      refreshHud();
+    });
+    box.appendChild(b);
+  };
+  ZESTAWY.forEach(z => {
+    const n = QUESTIONS.filter(q => q.z === z.id).length;
+    mk(z.id, z.short + " · " + n, z.name);
+  });
+  mk(0, "WSZYSTKIE · " + QUESTIONS.length, "Pytania ze wszystkich zestawów razem");
+  $("#tagline").textContent = opisZestawu();
+  const len = Math.min(QUIZ_MAX, pulaTestu().length);
+  $("#quizDesc").textContent = len + " losowych pytań, bez podpowiedzi. Zaliczenie od 80% (" +
+    Math.ceil(len * PASS) + "/" + len + ").";
+}
+drawSets();
+
 /* skróty klawiszowe w quizie i nauce */
 document.addEventListener("keydown", (e) => {
   if (current === "game" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -1145,7 +1425,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === "ArrowRight") { $("#qNext").click(); e.preventDefault(); }
     if (e.key === "ArrowLeft") { $("#qPrev").click(); e.preventDefault(); }
   } else if (current === "learn") {
-    if (idx > -1 && !learn.revealed && idx < learn.q.a.length) { $$("#lCard .ans")[idx].click(); e.preventDefault(); }
+    if (idx > -1 && !learn.revealed && learn.q.a && idx < learn.q.a.length) { $$("#lCard .ans")[idx].click(); e.preventDefault(); }
     if (e.key === "Enter") { (learn.revealed ? $("#lNext") : $("#lCheck")).click(); e.preventDefault(); }
   }
 });
