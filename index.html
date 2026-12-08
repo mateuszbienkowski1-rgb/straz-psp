@@ -862,7 +862,7 @@ const QUESTIONS = [
 { id:101, z:2, dz:7, q:"Określenie kształtu zbiornika słowem „kuferkowy” odnosi się do:", a:[
   "zbiornika wolnostojącego z substancją niebezpieczną","rodzaju cysterny paliwowej","dużego pojemnika do przewozu luzem","kanistra"], c:[1] },
 { id:102, z:2, dz:7, q:"W jakiej minimalnej odległości należy ustawić znaki ostrzegawcze przed pojazdem ratowniczym na drodze z dozwoloną prędkością do 50 km/h?", a:[
-  "30–50 m","10 m","50–100 m","tuż za pojazdem"], c:[0] },
+  "30–50 m","10 m","50–100 m","tuż za pojazdem"], c:[3] },
 { id:103, z:2, dz:7, q:"W dokumentacji przewozowej towarów niebezpiecznych nie wymaga się:", a:[
   "karty charakterystyki substancji",
   "instrukcji pisemnej",
@@ -889,7 +889,7 @@ const QUESTIONS = [
   "zarządzenia w sprawie organizacji ratownictwa…",
   "wytyczne KG PSP"], c:[1] },
 { id:110, z:2, dz:7, q:"W czasie powodzi na obszarze dwóch powiatów działania w ramach KSRG koordynuje:", a:[
-  "Komendant Wojewódzki PSP","Szef zarządzania kryzysowego","Starosta","Wojewoda"], c:[0] },
+  "Komendant Wojewódzki PSP","Szef zarządzania kryzysowego","Starosta","Wojewoda"], c:[3] },
 { id:111, z:2, dz:7, q:"Zdarzenie, w którym liczba poszkodowanych czerwonych jest większa niż jeden, ale nie przekracza liczby ratowników, to:", a:[
   "zdarzenie mnogie","zdarzenie masowe","mieszane","zdarzenie pojedyncze"], c:[0] },
 { id:112, z:2, dz:7, q:"Czy podczas kierowania ruchem strażak może poruszać się po skrzyżowaniu:", a:[
@@ -922,50 +922,59 @@ const QUESTIONS = [
   "zawsze należy czekać na pogotowie windowe"], c:[2] },
 { id:120, z:2, dz:7, q:"Masa przeciwwagi w windzie jest równa:", a:[
   "masie windy","masie windy plus połowie dopuszczalnego udźwigu","dopuszczalnemu udźwigowi","zależy od producenta"], c:[1] },
-{ id:121, z:2, dz:7, q:"Pokrycie rozlewu substancji ropopochodnych pianą gaśniczą ma na celu:", a:[
+{ id:121, z:2, dz:7, multi:true, q:"Pokrycie rozlewu substancji ropopochodnych pianą gaśniczą ma na celu:", a:[
   "obniżenie procesu parowania lotnych związków mogących spowodować pożar",
   "absorpcję substancji ropopochodnej",
   "ograniczenie dostępu tlenu",
-  "zmniejszenie ryzyka powstania zapłonu mieszaniny paliwowo-powietrznej"], c:[0] },
+  "zmniejszenie ryzyka powstania zapłonu mieszaniny paliwowo-powietrznej"], c:[0,2,3],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A, C i D; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź A." },
 { id:122, z:2, dz:7, q:"W jakiej minimalnej odległości należy ustawić pojazd ratowniczy po dojeździe do roju błonkoskrzydłych (szerszeni):", a:[
   "10 m","20 m","30 m","nie dotyczy drabin mechanicznych"], c:[1] },
-{ id:123, z:2, dz:7, q:"Co między innymi określa tryb (rodzaj) ewakuacji natychmiastowej osoby uwięzionej w zakleszczonym pojeździe samochodowym:", a:[
+{ id:123, z:2, dz:7, multi:true, q:"Co między innymi określa tryb (rodzaj) ewakuacji natychmiastowej osoby uwięzionej w zakleszczonym pojeździe samochodowym:", a:[
   "stan świadomości poszkodowanego (przytomny – nieprzytomny)",
   "występowanie oddechów paradoksalnych",
   "wystąpienie zagrożenia od czynników zewnętrznych",
-  "objawy wstrząsu hipowolemicznego"], c:[2] },
-{ id:124, z:2, dz:7, q:"Który z wymienionych systemów bezpieczeństwa jest czynny:", a:[
-  "sprawne amortyzatory","poduszka kierowcy","ABS","napinacz pasów"], c:[2] },
-{ id:125, z:2, dz:7, q:"Na drogach podczas działań RT w pojeździe ratowniczym należy:", a:[
+  "objawy wstrząsu hipowolemicznego"], c:[0,2],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A i C; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź C." },
+{ id:124, z:2, dz:7, multi:true, q:"Który z wymienionych systemów bezpieczeństwa jest czynny:", a:[
+  "sprawne amortyzatory","poduszka kierowcy","ABS","napinacz pasów"], c:[0,2],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A i C; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź C." },
+{ id:125, z:2, dz:7, multi:true, q:"Na drogach podczas działań RT w pojeździe ratowniczym należy:", a:[
   "mieć włączone jedynie światła mijania",
   "mieć włączone światła mijania i sygnalizację świetlną",
   "mieć włączone światła mijania, sygnalizację świetlną i sygnalizację dźwiękową",
-  "zabezpieczyć pojazd i strefę działań stożkami i znakami ostrzegawczymi"], c:[1] },
-{ id:126, z:2, dz:7, q:"Czym charakteryzują się pojazdy o napędzie wodorowym:", a:[
+  "zabezpieczyć pojazd i strefę działań stożkami i znakami ostrzegawczymi"], c:[1,3],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są B i D; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź B." },
+{ id:126, z:2, dz:7, multi:true, q:"Czym charakteryzują się pojazdy o napędzie wodorowym:", a:[
   "posiadają akumulator trakcyjny, jak w samochodzie elektrycznym",
   "posiadają alternatywny układ spalinowy – zastępczy dla wodorowego",
   "posiadają pomarańczowe przewody wysokiego napięcia pod maską",
-  "napęd pochodzi z silników elektrycznych"], c:[3] },
-{ id:127, z:2, dz:7, q:"Straż Pożarna podczas transportu materiałów niebezpiecznych poza działaniami ratowniczymi:", a:[
+  "napęd pochodzi z silników elektrycznych"], c:[0,2,3],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A, C i D; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź D." },
+{ id:127, z:2, dz:7, multi:true, q:"Straż Pożarna podczas transportu materiałów niebezpiecznych poza działaniami ratowniczymi:", a:[
   "podlega przepisom ADR",
   "nie podlega przepisom ADR",
   "podlega częściowym przepisom ADR",
-  "może przewozić niektóre materiały niebezpieczne w takich ilościach, aby nie podlegały przepisom ADR"], c:[0] },
-{ id:128, z:2, dz:7, q:"W zbiornikach samochodowych zasilanych gazem LPG stosuje się systemy zabezpieczające w postaci:", a:[
+  "może przewozić niektóre materiały niebezpieczne w takich ilościach, aby nie podlegały przepisom ADR"], c:[0,3],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A i D; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź A." },
+{ id:128, z:2, dz:7, multi:true, q:"W zbiornikach samochodowych zasilanych gazem LPG stosuje się systemy zabezpieczające w postaci:", a:[
   "kontrolowania poziomu napełnienia zbiornika do 80%",
   "kontrolowania poziomu napełnienia zbiornika do 85%",
   "trzech zaworów bezpieczeństwa w układzie wielozaworowym",
-  "czterech zaworów bezpieczeństwa w układzie wielozaworowym"], c:[0] },
-{ id:129, z:2, dz:7, q:"Znak ostrzegawczy CLP przedstawiający sylwetkę człowieka z białą gwiazdą na klatce piersiowej (GHS08) oznacza:", a:[
+  "czterech zaworów bezpieczeństwa w układzie wielozaworowym"], c:[0,2],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A i C; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź A." },
+{ id:129, z:2, dz:7, multi:true, q:"Znak ostrzegawczy CLP przedstawiający sylwetkę człowieka z białą gwiazdą na klatce piersiowej (GHS08) oznacza:", a:[
   "produkt poważnie zagrażający zdrowiu",
   "produkt działający drażniąco na skórę",
   "produkt o działaniu mutagennym",
-  "produkt o działaniu rakotwórczym"], c:[0] },
-{ id:130, z:2, dz:7, q:"Wyłączenie zapłonu w pojeździe wyłącza natychmiast:", a:[
+  "produkt o działaniu rakotwórczym"], c:[0,2,3],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są A, C i D; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź A." },
+{ id:130, z:2, dz:7, multi:true, q:"Wyłączenie zapłonu w pojeździe wyłącza natychmiast:", a:[
   "systemy SRS",
   "elektrozawory zasilania gazem",
   "przekaźniki akumulatorów trakcyjnych w pojeździe elektrycznym",
-  "wszystkie systemy „komfortu”"], c:[1] },
+  "wszystkie systemy „komfortu”"], c:[1,2],
+  note:"Arkusz egzaminacyjny (Taktyka i Sprzęt): w teście wielokrotnego wyboru poprawne są B i C; w wariancie jednokrotnego wyboru klucz wskazuje odpowiedź B." },
 
 { id:131, z:2, dz:8, q:"Ze względu na sposób magazynowania czynnika roboczego (gazu napędowego) wyróżniamy gaśnice:", a:[
   "ABC; BC","A, B, C, D, F","ZX","ABCX, BCZ"], c:[2],
