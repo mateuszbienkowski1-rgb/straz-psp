@@ -421,439 +421,463 @@ button{font-family:inherit;color:inherit}
 */
 const ZESTAWY = [
   { id: 1, short: "ZESTAW 1", name: "Powtórka PSP: taktyka, instalacje, łączność" },
-  { id: 2, short: "ZESTAW 2", name: "Egzamin: działania ratownicze i sprzęt pożarniczy" }
+  { id: 2, short: "ZESTAW 2", name: "Egzamin: działania ratownicze i sprzęt pożarniczy" },
+  { id: 3, short: "ZESTAW 3", name: "Testy 1–3: taktyka pożarowa, ratownictwo i sprzęt" }
 ];
 
 const DZIALY = [
-  { id: 1, z: 1, rz: "I",   name: "Podstawy działań ratowniczo-gaśniczych", short: "Podstawy działań" },
-  { id: 2, z: 1, rz: "II",  name: "Instalacje gazowe i LPG", short: "Gaz i LPG" },
-  { id: 3, z: 1, rz: "III", name: "Instalacje fotowoltaiczne (PV)", short: "Fotowoltaika" },
-  { id: 4, z: 1, rz: "IV",  name: "Pożary budynków mieszkalnych i piwnic", short: "Pożary budynków" },
-  { id: 5, z: 1, rz: "V",   name: "Prądy gaśnicze, pożary wewnętrzne i techniki gaszenia", short: "Prądy gaśnicze" },
-  { id: 6, z: 1, rz: "VI",  name: "Łączność radiowa, kryptonimy i znaki gestowe", short: "Łączność i kryptonimy" },
+  { id: 1, z: 1, rz: "I",   name: "Taktyka działań ratowniczych, KSRG i ratownictwo specjalistyczne", short: "Taktyka i ratownictwo" },
+  { id: 2, z: 1, rz: "II",  name: "Taktyka zwalczania pożarów i organizacja KSRG", short: "Zwalczanie pożarów" },
+  { id: 3, z: 1, rz: "III", name: "Sprzęt pożarniczy, ratowniczy i środki ochrony indywidualnej", short: "Sprzęt i środki gaśnicze" },
   { id: 7, z: 2, rz: "I",   name: "Taktyka działań ratowniczych, KSRG i ratownictwo specjalistyczne", short: "Taktyka i KSRG" },
   { id: 8, z: 2, rz: "II",  name: "Sprzęt pożarniczy, ratowniczy i środki ochrony indywidualnej", short: "Sprzęt i ŚOI" },
-  { id: 9, z: 2, rz: "III", name: "Pytania otwarte", short: "Pytania otwarte" }
+  { id: 9, z: 2, rz: "III", name: "Pytania otwarte", short: "Pytania otwarte" },
+  { id: 10, z: 3, rz: "I", name: "Test 1 · Teoria pożaru i spalanie", short: "Teoria pożaru" },
+  { id: 11, z: 3, rz: "II", name: "Test 1 · Taktyka gaśnicza i stanowiska", short: "Taktyka gaśnicza" },
+  { id: 12, z: 3, rz: "III", name: "Test 1 · Prądy gaśnicze, pożary wewnętrzne", short: "Prądy gaśnicze" },
+  { id: 13, z: 3, rz: "IV", name: "Test 1 · Wentylacja taktyczna", short: "Wentylacja" },
+  { id: 14, z: 3, rz: "V", name: "Test 1 · Instalacje gazowe i fotowoltaiczne", short: "Gaz i PV" },
+  { id: 15, z: 3, rz: "VI", name: "Test 1 · Pożary lasów", short: "Pożary lasów" },
+  { id: 16, z: 3, rz: "VII", name: "Test 1 · Łączność radiowa i znaki gestowe", short: "Łączność" },
+  { id: 17, z: 3, rz: "VIII", name: "Test 1 · Bezpieczeństwo, organizacja działań i dojazd", short: "Bezpieczeństwo" },
+  { id: 18, z: 3, rz: "IX", name: "Test 2 · Ratownictwo techniczne i drogowe", short: "Ratownictwo drogowe" },
+  { id: 19, z: 3, rz: "X", name: "Test 2 · Ratownictwo wodne i powodzie", short: "Ratownictwo wodne" },
+  { id: 20, z: 3, rz: "XI", name: "Test 2 · Ratownictwo wysokościowe", short: "Wysokościowe" },
+  { id: 21, z: 3, rz: "XII", name: "Test 2 · Pojazdy elektryczne, hybrydowe i alternatywne", short: "Pojazdy EV i hybrydy" },
+  { id: 22, z: 3, rz: "XIII", name: "Test 2 · Ceremoniał, służba wewnętrzna i umundurowanie", short: "Ceremoniał" },
+  { id: 23, z: 3, rz: "XIV", name: "Test 2 · Ratownictwo kolejowe i tramwajowe", short: "Kolej i tramwaje" },
+  { id: 24, z: 3, rz: "XV", name: "Test 2 · Windy", short: "Windy" },
+  { id: 25, z: 3, rz: "XVI", name: "Test 2 · Owady błonkoskrzydłe", short: "Owady" },
+  { id: 26, z: 3, rz: "XVII", name: "Test 2 · Grupy specjalistyczne i KSRG", short: "Grupy i KSRG" },
+  { id: 27, z: 3, rz: "XVIII", name: "Test 2 · Teren akcji ratowniczej", short: "Teren akcji" },
+  { id: 28, z: 3, rz: "XIX", name: "Test 2 · Ratownictwo chemiczne, ekologiczne, ADR i pomiary", short: "Chemia i ADR" },
+  { id: 29, z: 3, rz: "XX", name: "Test 3 · Sprzęt ogólny i ochronny", short: "Sprzęt ochronny" },
+  { id: 30, z: 3, rz: "XXI", name: "Test 3 · Motopompy i autopompy", short: "Motopompy" },
+  { id: 31, z: 3, rz: "XXII", name: "Test 3 · Armatura wodna i pianowa", short: "Armatura" },
+  { id: 32, z: 3, rz: "XXIII", name: "Test 3 · Podręczny sprzęt gaśniczy", short: "Gaśnice" },
+  { id: 33, z: 3, rz: "XXIV", name: "Test 3 · Sprzęt burzący i mechaniczny", short: "Sprzęt burzący" },
+  { id: 34, z: 3, rz: "XXV", name: "Test 3 · Hydraulika, rozpieracze, pneumatyka i normy", short: "Hydraulika" },
+  { id: 35, z: 3, rz: "XXVI", name: "Test 3 · Drabiny, skokochrony i sprzęt wysokościowy", short: "Drabiny" }
 ];
 
 const QUESTIONS = [
-{ id:1, dz:1, multi:true, q:"Masowa szybkość spalania:", a:[
+{ id:1, dz:2, multi:true, q:"Masowa szybkość spalania:", a:[
   "określa masę materiału, która została wypalona w jednostce czasu",
   "określa ilość materiału, która została wypalona w jednostce czasu",
   "zależy od powierzchni pożaru",
   "jej jednostką jest kg/s"], c:[0,2,3] },
 
-{ id:2, dz:6, multi:true, q:"Łączność pod względem operacyjnym dzielimy na:", a:[
+{ id:2, dz:2, multi:true, q:"Łączność pod względem operacyjnym dzielimy na:", a:[
   "łączność alarmowania",
   "łączność dyspozycyjną",
   "łączność dowodzenia",
   "łączność współpracy"], c:[0,1,2] },
 
-{ id:3, dz:1, multi:true, q:"Pojazd pożarniczy dysponowany do akcji ratowniczej jako pierwszy lub samodzielny ma mieć obsadę:", a:[
+{ id:3, dz:2, multi:true, q:"Pojazd pożarniczy dysponowany do akcji ratowniczej jako pierwszy lub samodzielny ma mieć obsadę:", a:[
   "nie jest ona określona żadnymi przepisami",
   "reguluje ją Rozporządzenie MSWiA z dnia 31 sierpnia 2021 r. w sprawie szczegółowych warunków bezpieczeństwa i higieny służby strażaków PSP",
   "zapewniającą bezpieczne podjęcie czynności ratowniczych",
   "pełną obsadę samochodu"], c:[1,2],
   note:"§ 66 rozporządzenia odpowiada treści C; wariant B wskazuje podstawę prawną." },
 
-{ id:4, dz:1, multi:true, q:"Obowiązkiem posterunku pogorzeliskowego jest:", a:[
+{ id:4, dz:2, multi:true, q:"Obowiązkiem posterunku pogorzeliskowego jest:", a:[
   "dogaszanie zgliszcz za pomocą sprzętu i środków pozostawionych do dyspozycji posterunku",
   "dozorowanie pogorzeliska",
   "ustalenie przyczyn zdarzenia",
   "utrzymywanie łączności z właściwym stanowiskiem kierowania"], c:[0,1,3] },
 
-{ id:5, dz:1, multi:true, q:"Temperatura pożaru wewnętrznego jest to:", a:[
+{ id:5, dz:2, multi:true, q:"Temperatura pożaru wewnętrznego jest to:", a:[
   "uśredniona po objętości temperatura płomienia",
   "uśredniona po objętości temperatura gazów w pomieszczeniu",
   "ilość powietrza dopływającego w jednostce czasu do jednostkowej powierzchni pożaru",
   "zmienia się w czasie rozwoju pożaru"], c:[1,3] },
 
-{ id:6, dz:1, q:"Ilość wytworzonej pary wodnej z 1 litra wody podanej w warunkach pożarowych:", a:[
+{ id:6, dz:2, q:"Ilość wytworzonej pary wodnej z 1 litra wody podanej w warunkach pożarowych:", a:[
   "zawsze taka sama niezależnie od temperatury w pomieszczeniu objętym pożarem",
   "w temperaturze 100°C wynosi 1800 l",
   "zależy od wielkości pomieszczenia objętego pożarem",
   "zależy od temperatury panującej w pomieszczeniu objętym pożarem"], c:[3],
   note:"Przy pełnym odparowaniu 1 l wody w 100°C i ciśnieniu atmosferycznym powstaje ok. 1700 l pary." },
 
-{ id:7, dz:6, q:"Prawa ręka podniesiona w górę oznacza:", a:[
+{ id:7, dz:2, q:"Prawa ręka podniesiona w górę oznacza:", a:[
   "zwiększ obroty, zwiększ ciśnienie, podaj wodę",
   "uwaga, zrozumiano, gotowe",
   "roty wróć, niebezpieczeństwo, wycofać się",
   "wolniej, zmniejsz obroty, zmniejsz ciśnienie"], c:[1] },
 
-{ id:8, dz:1, q:"Rozmieszczenie stanowisk bojowych na skrzydłach pożaru to:", a:[
+{ id:8, dz:2, q:"Rozmieszczenie stanowisk bojowych na skrzydłach pożaru to:", a:[
   "szyk okrążający","szyk oskrzydlający","szyk nacierający","szyk frontalny"], c:[1] },
 
-{ id:9, dz:1, q:"Jaka jest rola pomocnika roty przy wejściu do pomieszczenia objętego pożarem:", a:[
+{ id:9, dz:2, q:"Jaka jest rola pomocnika roty przy wejściu do pomieszczenia objętego pożarem:", a:[
   "wyłącznie obserwacja oznak pożaru",
   "chłodzenie warstwy podsufitowej",
   "otwieranie drzwi",
   "tylko sprawdzanie temperatury drzwi"], c:[2] },
 
-{ id:10, dz:2, q:"Który element redukuje ciśnienie gazu przed dopływem do urządzenia gazowego:", a:[
+{ id:10, dz:1, q:"Który element redukuje ciśnienie gazu przed dopływem do urządzenia gazowego:", a:[
   "Zawór bezpieczeństwa","Regulator ciśnienia","Zawór zwrotny","Przewód elastyczny"], c:[1] },
 
-{ id:11, dz:2, q:"Gaz propan-butan magazynowany jest w:", a:[
+{ id:11, dz:1, q:"Gaz propan-butan magazynowany jest w:", a:[
   "Butlach niskociśnieniowych","Zbiornikach kriogenicznych","Zbiornikach ciśnieniowych","Zbiornikach aluminiowych"], c:[2] },
 
-{ id:12, dz:2, q:"Przewody gazowe w instalacjach wewnętrznych powinny być wykonane z:", a:[
+{ id:12, dz:1, q:"Przewody gazowe w instalacjach wewnętrznych powinny być wykonane z:", a:[
   "Tworzywa sztucznego","Aluminium","Miedzi lub stali","Drewna izolowanego"], c:[2] },
 
-{ id:13, dz:2, q:"Zawór odcinający gaz umieszcza się:", a:[
+{ id:13, dz:1, q:"Zawór odcinający gaz umieszcza się:", a:[
   "Tylko przy liczniku","Przed każdym urządzeniem gazowym","Tylko przy głównym wejściu","Tylko z boku budynku"], c:[1] },
 
-{ id:14, dz:2, q:"Gaz propan-butan w stanie ciekłym jest:", a:[
+{ id:14, dz:1, q:"Gaz propan-butan w stanie ciekłym jest:", a:[
   "Lżejszy od powietrza","Cięższy od powietrza","Ma tę samą gęstość co powietrze","Zawsze wybuchowy"], c:[1],
   note:"Pytanie dotyczy stanu ciekłego. W praktyce istotne jest też to, że pary LPG są gęstsze od powietrza i gromadzą się przy podłodze." },
 
-{ id:15, dz:2, q:"Główny zawór odcinający gaz w instalacji powinien być umieszczony:", a:[
+{ id:15, dz:1, q:"Główny zawór odcinający gaz w instalacji powinien być umieszczony:", a:[
   "Na dachu","W piwnicy","Przed licznikiem gazowym","W łazience"], c:[2],
   note:"C to klucz z materiału. Co do zasady kurek główny znajduje się na zewnątrz budynku – klucz nie opisuje pełnych wymagań lokalizacji." },
 
-{ id:16, dz:2, q:"Który z elementów nie jest częścią instalacji na gaz płynny:", a:[
+{ id:16, dz:1, q:"Który z elementów nie jest częścią instalacji na gaz płynny:", a:[
   "Zbiornik LPG","Reduktor ciśnienia","Falownik","Zawór bezpieczeństwa"], c:[2] },
 
-{ id:17, dz:2, q:"Instalacja na gaz płynny powinna być wentylowana, ponieważ:", a:[
+{ id:17, dz:1, q:"Instalacja na gaz płynny powinna być wentylowana, ponieważ:", a:[
   "Gaz propan-butan jest bezwonny",
   "Gaz wypiera tlen z powietrza",
   "Gaz jest cięższy i gromadzi się przy podłodze",
   "Gaz może zamarzać"], c:[2] },
 
-{ id:18, dz:2, q:"Który materiał najlepiej nadaje się na przewody w domowej instalacji LPG:", a:[
+{ id:18, dz:1, q:"Który materiał najlepiej nadaje się na przewody w domowej instalacji LPG:", a:[
   "Żelazo","Miedź","Aluminium","Ferryt"], c:[1],
   note:"Miedź jest odpowiedzią spośród podanych wariantów. Dopuszczalność materiału zależy od części instalacji – nie oznacza to, że stal jest niedopuszczalna." },
 
-{ id:19, dz:3, q:"Głównym elementem przetwarzającym prąd stały na zmienny w instalacji PV jest:", a:[
+{ id:19, dz:1, q:"Głównym elementem przetwarzającym prąd stały na zmienny w instalacji PV jest:", a:[
   "Panel PV","Falownik","Regulator napięcia","Rozdzielnica DC"], c:[1] },
 
-{ id:20, dz:3, q:"Z czego zbudowane są ogniwa fotowoltaiczne?", a:[
+{ id:20, dz:1, q:"Z czego zbudowane są ogniwa fotowoltaiczne?", a:[
   "Z miedzi","Z aluminium","Z krzemu","Z grafitu"], c:[2] },
 
-{ id:21, dz:3, q:"Jakiego rodzaju prąd wytwarzają panele PV?", a:[
+{ id:21, dz:1, q:"Jakiego rodzaju prąd wytwarzają panele PV?", a:[
   "Zmienny","Stały","Przemienny","Przerywany"], c:[1] },
 
-{ id:22, dz:3, q:"Który z elementów służy do ochrony instalacji PV przed przepięciami?", a:[
+{ id:22, dz:1, q:"Który z elementów służy do ochrony instalacji PV przed przepięciami?", a:[
   "Falownik","Bezpiecznik DC","Regulator temperatury","Zawór różnicowy"], c:[1],
   note:"BŁĄD W KLUCZU: bezpiecznik DC chroni przed przetężeniami. Przed przepięciami chroni ogranicznik przepięć (SPD). Wśród wariantów A–D brak poprawnej odpowiedzi." },
 
-{ id:23, dz:3, q:"Gdzie najczęściej montuje się falownik?", a:[
+{ id:23, dz:1, q:"Gdzie najczęściej montuje się falownik?", a:[
   "W piwnicy","W rozdzielnicy głównej","W pobliżu licznika energii","W ogrodzeniu posesji"], c:[2],
   note:"Klucz C. Lokalizacja falownika zależy od projektu i warunków montażu – nie musi być przy liczniku." },
 
-{ id:24, dz:3, q:"Złącze serwisowe w instalacji PV służy do:", a:[
+{ id:24, dz:1, q:"Złącze serwisowe w instalacji PV służy do:", a:[
   "Przeciwdziałania zwarciom","Szybkiego wyłączenia instalacji","Zasilania awaryjnego","Podgrzewania paneli"], c:[1],
   note:"Wyłączenie instalacji nie musi oznaczać zaniku napięcia na wszystkich przewodach DC i modułach." },
 
-{ id:25, dz:3, q:"Podczas pożaru instalacji PV panele:", a:[
+{ id:25, dz:1, q:"Podczas pożaru instalacji PV panele:", a:[
   "Przestają generować prąd automatycznie",
   "Mogą nadal generować napięcie",
   "Stają się odporne na wodę",
   "Wysyłają sygnał do centrali"], c:[1] },
 
-{ id:26, dz:3, q:"Zagrożeniem przy pożarze instalacji PV jest:", a:[
+{ id:26, dz:1, q:"Zagrożeniem przy pożarze instalacji PV jest:", a:[
   "Niska temperatura pracy","Duża masa urządzeń","Stałe napięcie na przewodach DC","Samogaśnięcie ogniw"], c:[2] },
 
-{ id:27, dz:3, q:"W jakiej porze dnia instalacja PV stwarza największe zagrożenie porażeniowe?", a:[
+{ id:27, dz:1, q:"W jakiej porze dnia instalacja PV stwarza największe zagrożenie porażeniowe?", a:[
   "W nocy","Podczas opadów","W dzień przy nasłonecznieniu","Zimą"], c:[2] },
 
-{ id:28, dz:3, q:"Które działanie jest niezalecane przy gaszeniu pożaru PV:", a:[
+{ id:28, dz:1, q:"Które działanie jest niezalecane przy gaszeniu pożaru PV:", a:[
   "Gaszenie prądem zwartym","Wyłączenie falownika","Opieranie drabiny o konstrukcję dachu","Odcięcie napięcia AC"], c:[2],
   note:"Klucz C. Nie traktuj odpowiedzi A jako bezwarunkowo bezpiecznej – dobór prądu i odległości zależy od zagrożenia elektrycznego i procedur." },
 
-{ id:29, dz:4, q:"Rozpoznanie miejsca pożaru w budynku mieszkalnym rozpoczynamy od:", a:[
+{ id:29, dz:2, q:"Rozpoznanie miejsca pożaru w budynku mieszkalnym rozpoczynamy od:", a:[
   "Kondygnacji objętej pożarem","Kondygnacji pod miejscem pożaru","Kondygnacji nad miejscem pożaru","Kondygnacji najwyższej"], c:[0] },
 
-{ id:30, dz:4, q:"Kiedy w budynku niskim istnieje zagrożenie rozprzestrzenienia się ognia na strych, należy:", a:[
+{ id:30, dz:2, q:"Kiedy w budynku niskim istnieje zagrożenie rozprzestrzenienia się ognia na strych, należy:", a:[
   "Skierować rotę tylko do pomieszczenia objętego pożarem",
   "Czekać na samochód z drabiną",
   "Równolegle rozwinąć linię gaśniczą w obronie na poddasze lub dach",
   "Użyć szybkiego natarcia – to przyspieszy podanie prądu wody w obronie"], c:[2] },
 
-{ id:31, dz:4, q:"Która cecha pożaru piwnicy najbardziej utrudnia prowadzenie działań ratowniczo-gaśniczych:", a:[
+{ id:31, dz:2, q:"Która cecha pożaru piwnicy najbardziej utrudnia prowadzenie działań ratowniczo-gaśniczych:", a:[
   "Mała kubatura pomieszczeń",
   "Brak urządzeń gaśniczych wewnątrz",
   "Ograniczona wentylacja i intensywne zadymienie",
   "Obecność instalacji elektrycznych i gazowych"], c:[2] },
 
-{ id:32, dz:4, q:"Który czynnik techniczny często utrudnia wentylację pożaru piwnicy:", a:[
+{ id:32, dz:2, q:"Który czynnik techniczny często utrudnia wentylację pożaru piwnicy:", a:[
   "Wysokie okna piwniczne",
   "Brak lub niewielka liczba otworów wentylacyjnych",
   "Zbyt duża liczba wyjść",
   "Niesprawny wentylator na wozie strażackim"], c:[1] },
 
-{ id:33, dz:4, q:"Ograniczona liczba pomieszczeń w budynkach niskich oznacza:", a:[
+{ id:33, dz:2, q:"Ograniczona liczba pomieszczeń w budynkach niskich oznacza:", a:[
   "Brak konieczności ewakuacji",
   "Szybsze zadymienie całego obiektu",
   "Niższe ryzyko dla ratowników",
   "Większą ilość sił i środków zadysponowanych do działań"], c:[1] },
 
-{ id:34, dz:4, q:"Jakie są sposoby rozwinięcia linii gaśniczej na 3 kondygnację w budynku mieszkalnym wielorodzinnym:", a:[
+{ id:34, dz:3, q:"Jakie są sposoby rozwinięcia linii gaśniczej na 3 kondygnację w budynku mieszkalnym wielorodzinnym:", a:[
   "Wciągnięcie linii po elewacji budynku",
   "Rozwinięcie linii z kręgu po klatce schodowej",
   "Rozwinięcie z użyciem kasetonu wężowego po klatce schodowej",
   "Wszystkie odpowiedzi są poprawne"], c:[3] },
 
-{ id:35, dz:4, q:"Gdy budynek posiada jedno wejście, linia gaśnicza powinna być prowadzona:", a:[
+{ id:35, dz:3, q:"Gdy budynek posiada jedno wejście, linia gaśnicza powinna być prowadzona:", a:[
   "Przez dach",
   "Z zachowaniem rezerwy i drożności dla ewakuacji osób poszkodowanych",
   "Tylko przez okno",
   "Po ścianie zewnętrznej"], c:[1] },
 
-{ id:36, dz:4, q:"W pożarach budynków parterowych często dochodzi do:", a:[
+{ id:36, dz:2, q:"W pożarach budynków parterowych często dochodzi do:", a:[
   "Eksplozji",
   "Rozwoju pożaru przez podbitkę dachową na inne części budynku",
   "Wybuchu gazów pożarowych",
   "Zapalenia się przewodów elektrycznych"], c:[1] },
 
-{ id:37, dz:5, q:"Jakie są podstawowe rodzaje prądów gaśniczych?", a:[
+{ id:37, dz:3, q:"Jakie są podstawowe rodzaje prądów gaśniczych?", a:[
   "Skupione i rozproszone",
   "Niskociśnieniowe i wysokociśnieniowe",
   "Zwarty, rozproszony, mgłowy",
   "Długi, krótki, silny"], c:[2],
   note:"Klucz C. Niektóre klasyfikacje ujmują prąd mgłowy jako odmianę prądu rozproszonego." },
 
-{ id:38, dz:5, q:"Dlaczego woda jest bardzo skuteczna przy chłodzeniu gazów pożarowych:", a:[
+{ id:38, dz:2, q:"Dlaczego woda jest bardzo skuteczna przy chłodzeniu gazów pożarowych:", a:[
   "Bo jest ogólnie dostępna","Bo jest tania","Bo pochłania duże ilości ciepła","Bo jest najczęściej stosowana"], c:[2] },
 
-{ id:39, dz:5, q:"Który z prądów wodnych ma najmniejsze zużycie wody?", a:[
+{ id:39, dz:3, q:"Który z prądów wodnych ma najmniejsze zużycie wody?", a:[
   "Prąd mgłowy","Prąd zwarty","Prąd rozproszony","Prąd kroplisty"], c:[0],
   note:"Klucz A. Faktyczne zużycie zależy od wydajności i czasu podawania wody, nie wyłącznie od rodzaju prądu." },
 
-{ id:40, dz:5, q:"Prąd gaśniczy „pulsacyjny” to:", a:[
+{ id:40, dz:3, q:"Prąd gaśniczy „pulsacyjny” to:", a:[
   "Ciągły strumień wody","Krótkie, przerywane impulsy wody","Prąd z dyszy pianowej","Prąd z rotora"], c:[1] },
 
-{ id:41, dz:5, q:"Kiedy stosuje się prąd rozproszony?", a:[
+{ id:41, dz:3, q:"Kiedy stosuje się prąd rozproszony?", a:[
   "Tylko na otwartej przestrzeni",
   "Tylko w gaszeniu płynów palnych",
   "Tylko przy dużych pożarach",
   "Najczęściej w pomieszczeniach zamkniętych i zadymionych"], c:[3] },
 
-{ id:42, dz:5, q:"Jakie są przykłady zagrożeń dla strażaka podczas otwierania drzwi do pomieszczenia objętego pożarem?", a:[
+{ id:42, dz:2, q:"Jakie są przykłady zagrożeń dla strażaka podczas otwierania drzwi do pomieszczenia objętego pożarem?", a:[
   "Zwiększenie zadymienia","Wzrost ciśnienia","Wybuch gazów pożarowych","Zwiększenie widoczności"], c:[2] },
 
-{ id:43, dz:5, q:"Co należy zrobić przed otwarciem drzwi do pomieszczenia objętego pożarem?", a:[
+{ id:43, dz:2, q:"Co należy zrobić przed otwarciem drzwi do pomieszczenia objętego pożarem?", a:[
   "Tylko polać je wodą w celu sprawdzenia temperatury",
   "Podać prąd krótki puls nad drzwi",
   "Włączyć wentylator",
   "Zamknąć wszystkie okna"], c:[1] },
 
-{ id:44, dz:5, q:"W jaki sposób należy przeprowadzić wstępną ocenę zagrożeń przed wejściem do strefy pożaru?", a:[
+{ id:44, dz:2, q:"W jaki sposób należy przeprowadzić wstępną ocenę zagrożeń przed wejściem do strefy pożaru?", a:[
   "Przez zapytanie dowódcy",
   "Przez obserwację koloru dymu i temperatury drzwi",
   "Przez wejście i ocenę wzrokową",
   "Przez kontakt z poszkodowanymi"], c:[1] },
 
-{ id:45, dz:5, q:"Przez jakie działania można ograniczyć rozwój pożaru w pomieszczeniach?", a:[
+{ id:45, dz:2, q:"Przez jakie działania można ograniczyć rozwój pożaru w pomieszczeniach?", a:[
   "Przez odpowiednie podawanie prądów gaśniczych",
   "Przez podawanie wody tylko z zewnątrz",
   "Przez pozostawienie drzwi otwartych",
   "Przez zastosowanie wentylacji naturalnej"], c:[0] },
 
-{ id:46, dz:5, q:"Jakie działania wykonuje się podczas chłodzenia warstwy podsufitowej?", a:[
+{ id:46, dz:2, q:"Jakie działania wykonuje się podczas chłodzenia warstwy podsufitowej?", a:[
   "Podanie prądu zwartego w strefę podsufitową",
   "Otwieranie okien",
   "Krótkie impulsowe podawanie prądu wodnego w strefę podsufitową",
   "Malowanie w strefę podsufitową"], c:[2] },
 
-{ id:47, dz:5, q:"Izolowanie przestrzeni przy użyciu np. kurtyny dymowej jest formą działań:", a:[
+{ id:47, dz:2, q:"Izolowanie przestrzeni przy użyciu np. kurtyny dymowej jest formą działań:", a:[
   "Defensywną, pasywną","Defensywną, aktywną","Ofensywną, aktywną","Ofensywną, pasywną"], c:[0] },
 
-{ id:48, dz:5, q:"Co to jest rozgorzenie?", a:[
+{ id:48, dz:2, q:"Co to jest rozgorzenie?", a:[
   "Zjawisko wentylacji pożarowej",
   "Nagły wzrost temperatury i objęcie ogniem całego pomieszczenia",
   "Wybuch chemiczny",
   "Nagły wyrzut płomieni na zewnątrz pomieszczenia"], c:[1] },
 
-{ id:49, dz:5, q:"Czym jest zapalenie wsteczne (backdraft)?", a:[
+{ id:49, dz:2, q:"Czym jest zapalenie wsteczne (backdraft)?", a:[
   "Eksplozja po dopływie tlenu do nagrzanego, zadymionego pomieszczenia",
   "Prąd wsteczny powietrza",
   "Wybuch gazu propan-butan",
   "Odbicie płomieni od ścian"], c:[0] },
 
-{ id:50, dz:5, q:"Co oznacza strefa spalania?", a:[
+{ id:50, dz:2, q:"Co oznacza strefa spalania?", a:[
   "Obszar z największym zadymieniem",
   "Przestrzeń, w której zachodzi proces spalania",
   "Całe pomieszczenie objęte dymem",
   "Przestrzeń, w której zachodzi hydroliza materiałów palnych"], c:[1] },
 
-{ id:51, dz:5, q:"W jaki sposób strażak zabezpiecza się przed oddziaływaniem gazów pożarowych?", a:[
+{ id:51, dz:3, q:"W jaki sposób strażak zabezpiecza się przed oddziaływaniem gazów pożarowych?", a:[
   "Przez noszenie odzieży lekkiej",
   "Przez zastosowanie prądu zwartego",
   "Przez użycie aparatu ochrony dróg oddechowych (SODO)",
   "Przez zmoczenie ubrania wodą"], c:[2] },
 
-{ id:52, dz:5, q:"Co to jest pułapka wodna?", a:[
+{ id:52, dz:2, q:"Co to jest pułapka wodna?", a:[
   "Obszar o dużym zadymieniu",
   "Przestrzeń o wysokiej temperaturze",
   "Warstwa pary wodnej tworząca się w wyniku odparowania wody",
   "Prąd wody kierowany pod sufit"], c:[2] },
 
-{ id:53, dz:5, q:"Kiedy najczęściej powstaje pułapka wodna?", a:[
+{ id:53, dz:2, q:"Kiedy najczęściej powstaje pułapka wodna?", a:[
   "Przy podawaniu piany",
   "Przy zbyt intensywnym chłodzeniu gorącej powierzchni",
   "Podczas wentylacji taktycznej",
   "Podczas wchodzenia do pomieszczenia"], c:[1] },
 
-{ id:54, dz:5, q:"Dlaczego należy unikać nadmiernego odparowywania wody przy chłodzeniu?", a:[
+{ id:54, dz:2, q:"Dlaczego należy unikać nadmiernego odparowywania wody przy chłodzeniu?", a:[
   "Może uszkodzić ściany","Może pogorszyć widoczność","Powoduje zwiększenie płomieni","Uniemożliwia komunikację radiową"], c:[1] },
 
-{ id:55, dz:5, q:"Jakie zagrożenie wiąże się z niekontrolowanym otwieraniem okien podczas pożaru?", a:[
+{ id:55, dz:2, q:"Jakie zagrożenie wiąże się z niekontrolowanym otwieraniem okien podczas pożaru?", a:[
   "Nagły wzrost intensywności ognia przez dopływ tlenu",
   "Zwiększenie wilgotności",
   "Spadek ciśnienia",
   "Zanik płomieni"], c:[0] },
 
-{ id:56, dz:5, q:"Jaka jest rola przodownika przy wejściu do pomieszczenia objętego pożarem?", a:[
+{ id:56, dz:2, q:"Jaka jest rola przodownika przy wejściu do pomieszczenia objętego pożarem?", a:[
   "Wyłącznie obserwacja oznak pożaru",
   "Otwieranie drzwi",
   "Chłodzenie warstwy podsufitowej",
   "Tylko sprawdzanie temperatury drzwi"], c:[2] },
 
-{ id:57, dz:5, q:"Jak rozpoznać, że pomieszczenie jest zagrożone wstecznym ciągiem płomieni?", a:[
+{ id:57, dz:2, q:"Jak rozpoznać, że pomieszczenie jest zagrożone wstecznym ciągiem płomieni?", a:[
   "Jasny dym i niska temperatura",
   "Ciemny, gęsty dym i brak płomieni",
   "Otwarte płomienie przy drzwiach",
   "Duże otwarte przestrzenie w pomieszczeniu"], c:[1] },
 
-{ id:58, dz:5, q:"Czym różni się prąd krótki puls od długiego?", a:[
+{ id:58, dz:3, q:"Czym różni się prąd krótki puls od długiego?", a:[
   "Zastosowaniem","Wydajnością","Ciśnieniem","Rodzajem prądownicy"], c:[1],
   note:"Na zdjęciach zaznaczenie zmieniało się między A i B – przyjęto B. Materiał PSP (Taktyka zwalczania pożarów wewnętrznych i zewnętrznych, s. 16) wskazuje różnice w zastosowaniu, wydajności i czasie impulsu, czyli merytorycznie A i B." },
 
-{ id:59, dz:5, q:"Jak strażacy zapobiegają pułapce wodnej?", a:[
+{ id:59, dz:2, q:"Jak strażacy zapobiegają pułapce wodnej?", a:[
   "Obserwują sytuację wewnątrz",
   "Wycofują się z pomieszczenia",
   "Ograniczają ilość wody i stosują prądy pulsacyjne",
   "Stosują zwarte prądy wody"], c:[2] },
 
-{ id:60, dz:5, q:"Co jest kluczowe przy działaniach wewnętrznych w pożarach?", a:[
+{ id:60, dz:2, q:"Co jest kluczowe przy działaniach wewnętrznych w pożarach?", a:[
   "Duża ilość sprzętu",
   "Skuteczna komunikacja i obserwacja",
   "Otwieranie drzwi",
   "Ciągłe podawanie prądu wody"], c:[1] },
 
-{ id:61, dz:5, q:"Inwersja warstw pożarowych:", a:[
+{ id:61, dz:2, q:"Inwersja warstw pożarowych:", a:[
   "polegająca na odwróceniu typowego układu warstw dymu i temperatury w pomieszczeniu",
   "to obniżenie temperatury gazów, które zmniejsza szansę gwałtownego zapłonu wszystkich materiałów palnych",
   "występuje podczas pożarów zewnętrznych",
   "nie ma znaczenia jeżeli chodzi o bezpieczeństwo ratowników"], c:[0] },
 
-{ id:62, dz:5, q:"1 litr wody parując – żeby całkowicie odparować, pochłania ok.:", a:[
+{ id:62, dz:2, q:"1 litr wody parując – żeby całkowicie odparować, pochłania ok.:", a:[
   "2100 kJ ciepła","2160 kJ ciepła","2200 kJ ciepła","2260 kJ ciepła"], c:[3],
   note:"Ciepło parowania wody to ok. 2257 kJ/kg, stąd zaokrąglenie 2260 kJ." },
 
-{ id:63, dz:5, q:"Do wypełnienia pianą pomieszczenia w piwnicy objętego pożarem użyjesz piany:", a:[
+{ id:63, dz:3, q:"Do wypełnienia pianą pomieszczenia w piwnicy objętego pożarem użyjesz piany:", a:[
   "lekkiej","średniej","ciężkiej","lekkiej, średniej lub ciężkiej"], c:[0] },
 
 /* ===== Nowe pytania z opracowania „Kompletny Zbiór Pytań Egzaminacyjnych PSP" (87 pytań) ===== */
 
-{ id:64, dz:6, q:"Skrót Krajowej Sieci Współdziałania i Alarmowania to:", a:[
+{ id:64, dz:2, q:"Skrót Krajowej Sieci Współdziałania i Alarmowania to:", a:[
   "KSWiA","KSWA","KSW","KWIA"], c:[0] },
 
-{ id:65, dz:6, q:"Wydane zaświadczenia dotyczące przeszkolenia podstawowego w zakresie łączności radiowej zachowują ważność przez okres:", a:[
+{ id:65, dz:2, q:"Wydane zaświadczenia dotyczące przeszkolenia podstawowego w zakresie łączności radiowej zachowują ważność przez okres:", a:[
   "bezterminowo (do czasu zmiany przepisów lub utraty uprawnień)","3 lat","5 lat","10 lat"], c:[0],
   note:"Na slajdzie widoczna była sama treść pytania — warianty odtworzono w opracowaniu zgodnie z zasadami organizacji łączności w PSP." },
 
-{ id:66, dz:6, q:"Kryptonim okólnikowy stanowiska ratowniczego zastępu lub sekcji to:", a:[
+{ id:66, dz:2, q:"Kryptonim okólnikowy stanowiska ratowniczego zastępu lub sekcji to:", a:[
   "REDUTA","GRANIT","GEJZER","STOPER"], c:[3] },
 
-{ id:67, dz:6, q:"Poprawny sposób nawiązania łączności w sieciach radiowych PSP to użycie zwrotu:", a:[
+{ id:67, dz:2, q:"Poprawny sposób nawiązania łączności w sieciach radiowych PSP to użycie zwrotu:", a:[
   "WARSZAWA 998 ZGŁOŚ SIĘ DLA WF 303-21 ODBIÓR",
   "WARSZAWA 998 ZGŁOŚ SIĘ – TU WF 303-21 ODBIÓR",
   "WARSZAWA 998 TU WF 303-21 ODBIÓR",
   "WARSZAWA 998 DLA WF 303-21 ODBIÓR"], c:[2] },
 
-{ id:68, dz:6, q:"Indeks literowy kryptonimu dla KG PSP to:", a:[
+{ id:68, dz:2, q:"Indeks literowy kryptonimu dla KG PSP to:", a:[
   "PF","AF","MF","WF"], c:[1] },
 
-{ id:69, dz:6, q:"Znak gestowy przedstawiający ratownika z podniesioną w górę prawą ręką, opuszczaną w dół przed sobą, oznacza:", a:[
+{ id:69, dz:2, q:"Znak gestowy przedstawiający ratownika z podniesioną w górę prawą ręką, opuszczaną w dół przed sobą, oznacza:", a:[
   "prędzej, zwiększ obroty, woda naprzód",
   "wykonać, spraw, odjazd, woda naprzód",
   "wolniej, zmniejsz obroty, woda naprzód",
   "niebezpieczeństwo, roty wróć, woda naprzód"], c:[1] },
 
-{ id:70, dz:6, q:"„Daria” to kryptonim oznaczający:", a:[
+{ id:70, dz:2, q:"„Daria” to kryptonim oznaczający:", a:[
   "stanowisko przy zaworze nasady tłocznej",
   "stanowisko ratownicze",
   "dowódcę zastępu, sekcji lub odcinka bojowego podczas działań",
   "stanowisko rozdzielacza"], c:[2] },
 
-{ id:71, dz:6, q:"Skrót „KSWL” oznacza:", a:[
+{ id:71, dz:2, q:"Skrót „KSWL” oznacza:", a:[
   "Krajowa Sieć Współdziałania i Alarmowania",
   "Krajowa Sieć Współdziałania ze Statkami Powietrznymi",
   "Krajowa Sieć Współdziałania z Wojskami Lądowymi",
   "Krajowa Sieć Współdziałania Logistycznego"], c:[1] },
 
-{ id:72, dz:6, q:"Na jakim kanale prowadzimy łączność radiową z LPR?", a:[
+{ id:72, dz:2, q:"Na jakim kanale prowadzimy łączność radiową z LPR?", a:[
   "kanał U02","kanał B040","kanał B028","kanał KRG04"], c:[0] },
 
-{ id:73, dz:6, q:"Okólnik „Gejzer” oznacza:", a:[
+{ id:73, dz:2, q:"Okólnik „Gejzer” oznacza:", a:[
   "punkt przyjęcia sił i środków",
   "stanowisko wodne",
   "kryptonim KDR",
   "nakaz alarmowego opuszczenia miejsca działań"], c:[3] },
 
-{ id:74, dz:6, q:"Który z poniżej wymienionych kryptonimów należy do OSP z KSRG:", a:[
+{ id:74, dz:2, q:"Który z poniżej wymienionych kryptonimów należy do OSP z KSRG:", a:[
   "DF 587-88","FF 588-91","SF 220-93","GF 589-87"], c:[3] },
 
-{ id:75, dz:6, q:"Do łączności pomiędzy członkami SGR w trakcie przelotu statku powietrznego przeznaczony jest kanał:", a:[
+{ id:75, dz:2, q:"Do łączności pomiędzy członkami SGR w trakcie przelotu statku powietrznego przeznaczony jest kanał:", a:[
   "kanał KSWL U02","kanał PSWL U06","kanał B 028","kanał B 040"], c:[1] },
 
-{ id:76, dz:6, q:"Zwrot „BEZ ODBIORU” stosuje się:", a:[
+{ id:76, dz:2, q:"Zwrot „BEZ ODBIORU” stosuje się:", a:[
   "zawsze jako informację całkowitego zakończenia łączności w sieci radiowej",
   "po zakończeniu prowadzenia działań ratowniczych",
   "w celu wstrzymania korespondencji, żeby był czas na uzupełnienie karty manipulacyjnej",
   "gdy pojazd udaje się do innego powiatu"], c:[0] },
 
-{ id:77, dz:6, q:"Prawidłowo prowadzona korespondencja radiowa to:", a:[
+{ id:77, dz:2, q:"Prawidłowo prowadzona korespondencja radiowa to:", a:[
   "REDUTA, TU, ZF 330-11, SPOTKANIE W OMEGA, ODBIÓR",
   "OMEGA, TU, ZF 330-11, SPOTKANIE W REDUTA, ODBIÓR",
   "Radom 8004, TU, AF 330-11, ZGŁASZAM POWRÓT, ODBIÓR",
   "SK, TU, AF 331-11, ODBIÓR"], c:[1] },
 
-{ id:78, dz:6, q:"Kryptonim okólnikowy REDUTA oznacza:", a:[
+{ id:78, dz:2, q:"Kryptonim okólnikowy REDUTA oznacza:", a:[
   "stanowisko wodne",
   "dowódcę zastępu lub sekcji, odcinka bojowego",
   "kierującego działaniem ratowniczym",
   "rejon koncentracji / punkt przyjęcia sił i środków"], c:[3] },
 
-{ id:79, dz:1, multi:true, q:"Liniowa prędkość rozprzestrzeniania się pożaru zależy od:", a:[
+{ id:79, dz:2, multi:true, q:"Liniowa prędkość rozprzestrzeniania się pożaru zależy od:", a:[
   "rodzaju materiału palnego",
   "temperatury początkowej materiału",
   "intensywności wymiany gazowej",
   "stanu rozdrobnienia materiału"], c:[0,1,2,3] },
 
-{ id:80, dz:1, multi:true, q:"Podczas ustawiania pojazdu gaśniczego na miejscu akcji uwzględnia się:", a:[
+{ id:80, dz:3, multi:true, q:"Podczas ustawiania pojazdu gaśniczego na miejscu akcji uwzględnia się:", a:[
   "kierunek wiatru",
   "zapewnienie możliwości ewakuacji pojazdów",
   "jak najbliższy i szybki dostęp ratowników do obiektu palącego się, bez względu na inne zagrożenia",
   "przejezdność dla innych służb"], c:[0,1,3] },
 
-{ id:81, dz:1, q:"Elementem terenu pożaru nie jest:", a:[
+{ id:81, dz:2, q:"Elementem terenu pożaru nie jest:", a:[
   "front pożaru","oś pożaru","pozycja wężowa","środek pożaru"], c:[2] },
 
-{ id:82, dz:1, q:"Podczas prowadzenia działań ratowniczo-gaśniczych w obiektach użyteczności publicznej w pierwszej fazie działań należy:", a:[
+{ id:82, dz:2, q:"Podczas prowadzenia działań ratowniczo-gaśniczych w obiektach użyteczności publicznej w pierwszej fazie działań należy:", a:[
   "nie otwierać ani wyjść, ani okien, aby nie dopuścić do szybkiego rozwoju pożaru, a ludzi ewakuować przy pomocy sprzętu ratowniczego",
   "otworzyć tylko drzwi w stronę których będą kierować się ludzie",
   "otworzyć wszystkie wyjścia, aby ludzie zagrożeni mogli wyjść",
   "odłączyć dopływ energii elektrycznej"], c:[2] },
 
-{ id:83, dz:1, q:"Pożar lasu o powierzchni 12,5 ha zakwalifikujesz jako pożar:", a:[
+{ id:83, dz:2, q:"Pożar lasu o powierzchni 12,5 ha zakwalifikujesz jako pożar:", a:[
   "średni","mały","bardzo duży","duży"], c:[3] },
 
-{ id:84, dz:1, q:"Wybór właściwej proporcji pomiędzy otworem wlotowym a wylotowym dla uzyskania minimalnych warunków wentylacji nadciśnieniowej wynosi:", a:[
+{ id:84, dz:2, q:"Wybór właściwej proporcji pomiędzy otworem wlotowym a wylotowym dla uzyskania minimalnych warunków wentylacji nadciśnieniowej wynosi:", a:[
   "1:1","1:0,5","1:2","1:4"], c:[1] },
 
-{ id:85, dz:1, q:"Stosując wentylację nadciśnieniową w piwnicy, należy pamiętać o:", a:[
+{ id:85, dz:2, q:"Stosując wentylację nadciśnieniową w piwnicy, należy pamiętać o:", a:[
   "całkowitym zamknięciu okien",
   "zamknięciu okien",
   "asekuracji drożnego otworu wentylacyjnego",
   "odłączeniu mediów"], c:[2] },
 
-{ id:86, dz:5, q:"Podawanie krótkich strzałów prądem zwartym to technika:", a:[
+{ id:86, dz:3, q:"Podawanie krótkich strzałów prądem zwartym to technika:", a:[
   "malowania","rysowania","chłodzenia warstwy podsufitowej","zraszania"], c:[0],
   note:"Na zdjęciu slajdu pytanie było ucięte — widoczne były tylko warianty A i B. Techniki podawania prądu zwartego to m.in. malowanie i punktowanie." },
 
-{ id:87, dz:3, q:"Jakie napięcie mogą osiągać domowe instalacje PV po stronie DC?", a:[
+{ id:87, dz:1, q:"Jakie napięcie mogą osiągać domowe instalacje PV po stronie DC?", a:[
   "Do 24 V","Do 230 V","Do 1000 V","Do 12 V"], c:[2] },
 
 /* ===== ZESTAW 2: „Egzamin z podstaw działań ratowniczych i sprzętu pożarniczego" =====
@@ -1054,7 +1078,2221 @@ const QUESTIONS = [
 { id:154, z:2, dz:9, open:true, q:"Wypisz parametry drabiny nasadkowej drewnianej: długość 1, 2, 3 i 4 przęseł, rozstaw bocznic, masę jednego przęsła.", model:[
   "Długość przęseł: 1 przęsło — 2,73 m; 2 przęsła — 4,68 m; 3 przęsła — 6,63 m; 4 przęsła — 8,58 m.",
   "Rozstaw bocznic (szerokość): ok. 380 mm.",
-  "Masa jednego przęsła: ok. 11,5–12 kg (cztery przęsła razem ok. 46–48 kg)."] }
+  "Masa jednego przęsła: ok. 11,5–12 kg (cztery przęsła razem ok. 46–48 kg)."] },
+
+/* ZESTAW 3 · TEST 1 · Teoria pożaru i spalanie */
+{ id:201, z:3, dz:10, multi:true, q:"Masowa szybkość spalania", a:[
+  "Określa masę materiału, która została wypalona w jednostce czasu.",
+  "Określa ilość materiału, która została wypalona w jednostce czasu.",
+  "Zależy od powierzchni pożaru.",
+  "Jej jednostką jest kg/s"], c:[0,2,3] },
+{ id:202, z:3, dz:10, multi:true, q:"Temperatura pożaru wewnętrznego jest to", a:[
+  "Uśredniona po objętości temperatura płomienia",
+  "Uśredniona po objętości temperatura gazów w pomieszczeniu",
+  "Ilość powietrza dopływającego w jednostce czasu do jednostkowej powierzchni pożaru",
+  "Zmienia się w czasie rozwoju pożaru"], c:[1,3] },
+{ id:203, z:3, dz:10, q:"Ilość wytwarzanej pary wodnej z 1 litra wody podanej w warunkach pożarowych jest", a:[
+  "Zawsze taka sama niezależna od temperatury w pomieszczeniu objętym pożarem",
+  "W temperaturze 100*C wynosi 1800l",
+  "Zależy od wielkości pomieszczenia objętego pożarem",
+  "Zależy od temperatury panującej w pomieszczeniu objętym pożarem"], c:[3] },
+{ id:204, z:3, dz:10, q:"Co to jest rozgorzenie", a:[
+  "Zjawisko wentylacji pożarowej",
+  "Nagły wzrost temperatury i objęcie ogniem całego pomieszczenia",
+  "Wybuch chemiczny",
+  "Nagły wyrzut płomieni na zewnątrz pomieszczenia"], c:[1] },
+{ id:205, z:3, dz:10, q:"Czym jest zjawisko wsteczne (backdraft)", a:[
+  "Eksplozja po dopływie tlenu do nagrzanego, zadymionego pomieszczenia",
+  "Ciąg wsteczny powietrza",
+  "Wybuch gazu propan-butan",
+  "Odbicie płomieni od ścian"], c:[0] },
+{ id:206, z:3, dz:10, q:"Co oznacza strefa spalania", a:[
+  "Obszar z największym zadymieniem",
+  "Przestrzeń, w której zachodzi proces spalania",
+  "Całe pomieszczenie objęte pożarem",
+  "Przestrzeń, w której zachodzi hydroliza materiałów palnych"], c:[1] },
+{ id:207, z:3, dz:10, q:"Inwersja warstw pożarowych", a:[
+  "Polega na odwróceniu typowego układu warstw dymu i temperatury w pomieszczeniu",
+  "To obniżenie temperatury gazów, które zmniejsza szansę gwałtownego zapłonu wszystkich materiałów palnych",
+  "Występuje podczas pożarów zewnętrznych",
+  "Nie ma znaczenia dla bezpieczeństwa ratowników"], c:[0] },
+{ id:208, z:3, dz:10, q:"1 litr wody, aby całkowicie odparować, pochłania około:", a:[
+  "2100 kJ",
+  "2160 kJ",
+  "2200 kJ",
+  "2260 kJ"], c:[3],
+  note:"Ciepło parowania wody przy 100°C, bez energii potrzebnej na podgrzanie." },
+{ id:209, z:3, dz:10, q:"Jaka jest granica samozapłonu tlenku węgla, która oznacza, że mieszanka tlenku węgla z powietrzem które osiągnie temperaturę może samoistnie się zapalić bez zewnętrznego źródła zapłonu", a:[
+  "470*C",
+  "510*C",
+  "605*C",
+  "700*C"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:210, z:3, dz:10, multi:true, q:"Liniowa prędkość rozprzestrzeniania się pożaru zależy od", a:[
+  "Rodzaju materiału palnego",
+  "Temperatury początkowej materiału",
+  "Intensywności wymiany gazowej",
+  "Stanu rozdrobnienia materiału"], c:[0,1,2,3] },
+{ id:211, z:3, dz:10, q:"Warunki sprzyjające wystąpieniu zjawiska „ognistego podmuchu” to:", a:[
+  "wysoka zawartość tlenu i obecność CO₂",
+  "obecność CO i niska zawartość tlenu",
+  "niska zawartość tlenu i obecność CO₂",
+  "obecność CO oraz brak bodźca energetycznego"], c:[1],
+  note:"Pełniejszy wariant ze zdjęcia IMG_4691, pyt. 7; niedobór tlenu i obecność palnych gazów sprzyjają backdraftowi." },
+{ id:212, z:3, dz:10, q:"Która z poniższych substancji spala się najczyściej, niemal bezdymnie i bez sadzy, w odpowiednich warunkach tlenowych?", a:[
+  "benzyna bezołowiowa",
+  "olej opałowy",
+  "wodór",
+  "olej napędowy"], c:[2] },
+{ id:213, z:3, dz:10, q:"Spalanie to:", a:[
+  "proces chemiczny polegający na łączeniu się pierwiastków lub związków chemicznych z tlenem",
+  "proces gwałtownego utleniania, któremu towarzyszy wydzielanie energii w postaci ciepła lub światła",
+  "proces zachodzący w wyniku zmian biologicznych lub fizycznych i chemicznych materiałów, przy samonagrzewaniu się materiałów",
+  "proces utleniania, któremu towarzyszy wydzielanie energii w postaci światła"], c:[1] },
+{ id:214, z:3, dz:10, multi:true, q:"Które z poniższych stwierdzeń dotyczących dymu jest prawdziwe?", a:[
+  "gorący dym ma mniejszą gęstość niż zimne powietrze",
+  "dym zawsze unosi się ku górze",
+  "gdy dym się ochładza, jego gęstość rośnie",
+  "dym może stwarzać zagrożenie wybuchowe"], c:[0,2,3] },
+{ id:215, z:3, dz:10, multi:true, q:"Wzrost mocy pożaru w czasie pożaru może skutkować:", a:[
+  "przejściem pożaru do fazy pożaru rozwiniętego",
+  "zmniejszeniem ilości dymu w pomieszczeniu",
+  "ryzykiem wystąpienia rozgorzenia",
+  "podwyższeniem temperatury gazów pożarowych pod sufitem"], c:[0,2,3] },
+{ id:216, z:3, dz:10, q:"Wymiana gazowa w kontekście pożaru oznacza:", a:[
+  "Retencję gazów",
+  "Zmieszanie powietrza z parą wodną",
+  "Przemieszczanie się powietrza i dymu",
+  "Niski poziom dymów pożarowych"], c:[2] },
+{ id:217, z:3, dz:10, q:"Liczba spienienia Ls to:", a:[
+  "iloczyn objętości roztworu i objętości piany",
+  "stosunek objętości piany do objętości roztworu, z którego została wytworzona",
+  "stosunek objętości roztworu do objętości piany"], c:[1] },
+{ id:218, z:3, dz:10, q:"Dominującym mechanizmem gaśniczym wody jest:", a:[
+  "chłodzenie",
+  "izolowanie",
+  "inhibicja"], c:[0] },
+{ id:219, z:3, dz:10, q:"Dominującym mechanizmem gaśniczym proszków jest:", a:[
+  "chłodzenie",
+  "izolowanie",
+  "inhibicja"], c:[2] },
+{ id:220, z:3, dz:10, q:"Piany stosowane są do gaszenia pożarów:", a:[
+  "grupy A, D",
+  "grupy B, C",
+  "grupy A, B"], c:[2] },
+{ id:221, z:3, dz:10, q:"Piana o liczbie spienienia Ls=200 zaliczana jest do piany:", a:[
+  "ciężkiej",
+  "lekkiej",
+  "średniej"], c:[2] },
+{ id:222, z:3, dz:10, q:"Czynnikami niezbędnymi do rozpoczęcia procesu spalania są:", a:[
+  "materiał palny, utleniacz, bodziec energetyczny",
+  "materiał palny, utleniacz, rozgałęzione reakcje łańcuchowe",
+  "materiał palny i bodziec energetyczny o odpowiedniej mocy, rozgałęzione reakcje łańcuchowe",
+  "materiał palny, CO, bodziec energetyczny, rozgałęzione reakcje łańcuchowe"], c:[0] },
+{ id:223, z:3, dz:10, q:"Dolną granicę wybuchowości dla gazów wyraża się w:", a:[
+  "g/(m³·s)",
+  "g/m²",
+  "% i g/m³",
+  "% obj."], c:[2],
+  note:"Stężenie może być wyrażone jako procent objętościowy lub stężenie masowe; dla gazów najczęściej %" },
+{ id:224, z:3, dz:10, q:"Temperatura zapalenia dotyczy spalania:", a:[
+  "gazów",
+  "ciał stałych",
+  "cieczy",
+  "cieczy i ciał stałych"], c:[3],
+  note:"Terminologia szkoleniowa; dla gazów i par używa się także temperatury samozapłonu. Wymaga potwierdzenia w skrypcie." },
+{ id:225, z:3, dz:10, q:"Dla której fazy rozwoju pożaru charakterystyczny jest spadek intensywności spalania?", a:[
+  "swobodny rozwój",
+  "rozgorzenie",
+  "spalanie pełne",
+  "wygasanie"], c:[3] },
+
+/* ZESTAW 3 · TEST 1 · Taktyka gaśnicza i stanowiska */
+{ id:226, z:3, dz:11, q:"Rozmieszczenie stanowisk bojowych na skrzydłach pożaru to", a:[
+  "Szyk okrążający",
+  "Szyk oskrzydlający",
+  "Szyk nacierający",
+  "Szyk frontalny"], c:[1] },
+{ id:227, z:3, dz:11, q:"Rozpoznanie miejsca pożaru w budynku mieszkalnym rozpoczynamy od", a:[
+  "Kondygnacji objętej pożarem",
+  "Kondygnacji pod miejscem pożaru",
+  "Kondygnacji nad miejscem pożaru",
+  "Kondygnacji najwyższej"], c:[0] },
+{ id:228, z:3, dz:11, q:"Kiedy w budynku niskim istnieje zagrożenie rozprzestrzeniania się ognia na strych, należy", a:[
+  "Skierować rotę tylko do pomieszczenia objętego pożarem",
+  "Czekać na samochód z drabiną",
+  "Równolegle rozwinąć linię gaśniczą w obronie na poddasze lub dach",
+  "Użycie szybkiego natarcia to przyspieszy podanie prądu wody w obronie"], c:[2] },
+{ id:229, z:3, dz:11, q:"Ograniczona liczba pomieszczeń w budynkach niskich oznacza", a:[
+  "Brak konieczności ewakuacji",
+  "Szybkie zadymienie całego obiektu",
+  "Niższe ryzyko dla ratowników",
+  "Większą ilość sił i środków zadysponowanych do działań"], c:[1] },
+{ id:230, z:3, dz:11, q:"Jakie są sposoby rozwinięcia linii gaśniczej na 3 kondygnację w budynku mieszkalnym wielorodzinnym", a:[
+  "Wciągnięcie linii po elewacji budynku",
+  "Rozwinięcie linii z kręgu po klatce schodowej",
+  "Rozwinięcie z użyciem kasetonu wężowego po klatce schodowej",
+  "Wszystkie odpowiedzi są poprawne"], c:[3] },
+{ id:231, z:3, dz:11, q:"Gdy budynek posiada jedno wejście, linia gaśnicza powinna być prowadzona", a:[
+  "Przez dach",
+  "Z zachowaniem rezerwy i drożności dla ewakuacji osób postronnych",
+  "Tylko przez okno",
+  "Po ścianie zewnętrznej"], c:[1] },
+{ id:232, z:3, dz:11, q:"W pożarach budynków parterowych często dochodzi do", a:[
+  "Eksplozji",
+  "Rozwoju pożaru przez podbitkę dachową na inne części budynku",
+  "Wybuchu gazów pożarowych",
+  "Zapalenie się przewodów elektrycznych"], c:[1] },
+{ id:233, z:3, dz:11, q:"Ze względu na możliwość manewrowania prądami gaśniczymi stanowiska gaśnicze dzielimy na", a:[
+  "Półstałe, ruchome",
+  "Stałe, pół ruchome",
+  "Stałe, ruchome",
+  "Niższe, wyższe, równe"], c:[2] },
+{ id:234, z:3, dz:11, q:"Pod względem taktycznym teren akcji gaśniczej można podzielić na", a:[
+  "Pozycje wodną, pozycje liniową, pozycję taktyczną",
+  "Pozycje wodną, pozycje liniową, pozycje ogniową",
+  "Pozycje wodną, pozycje liniową, pozycję gaśniczą",
+  "Pozycje wodną, pozycję wężową, pozycję ogniową"], c:[3] },
+{ id:235, z:3, dz:11, multi:true, q:"Elementem pożaru nie jest", a:[
+  "Front pożaru",
+  "Oś pożaru",
+  "Pozycja wężowa",
+  "Środek pożaru"], c:[2,3],
+  note:"Klucz Banaszek C,D; osobny arkusz pyta o element terenu pożaru, a nie o to, co nim nie jest." },
+{ id:236, z:3, dz:11, q:"Podczas prowadzenia działań ratowniczo-gaśniczych w obiektach użyteczności publicznej w pierwszej fazie działań należy", a:[
+  "Nie otwierać ani wyjść ani okien aby nie dopuścić do szybkiego rozwoju pożaru a ludzi ewakuować przy pomocy sprzętu ratowniczego",
+  "Otworzyć tylko drzwi w stronę których będą kierować się ludzi",
+  "Otworzyć wszystkie wyjścia aby ludzie zagrożeni mogli wyjść",
+  "Odłączyć dopływ energii elektrycznej"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:237, z:3, dz:11, q:"Pojęcie lokalizacji pożaru odnosi się do:", a:[
+  "miejsca zgłoszenia pożaru",
+  "powstrzymania rozprzestrzeniania się pożaru",
+  "miejsca, w którym dostrzeżono źródło pożaru",
+  "odnalezienia miejsca powstania pożaru"], c:[1],
+  note:"Lokalizacja oznacza powstrzymanie rozprzestrzeniania się pożaru, nie samo rozpoznanie jego miejsca." },
+{ id:238, z:3, dz:11, q:"Odcinek bojowy jest to:", a:[
+  "ściśle określona część terenu akcji, na której działają wydzielone siły pod wspólnym dowództwem",
+  "część obwodu pożaru, na której można prowadzić skuteczne działania jednym prądem gaśniczym",
+  "część terenu akcji, przez którą biegną linie główne",
+  "część terenu pożaru, przez którą przebiegają linie gaśnicze"], c:[0] },
+{ id:239, z:3, dz:11, q:"Elementem terenu pożaru jest:", a:[
+  "pozycja ogniowa",
+  "oś pożaru",
+  "pozycja wężowa",
+  "środek pożaru"], c:[1] },
+{ id:240, z:3, dz:11, q:"Ze względu na bezpieczeństwo prądownika stanowiska gaśnicze dzielimy na:", a:[
+  "widoczne, odkryte",
+  "widoczne, ukryte",
+  "osłonięte, ukryte",
+  "osłonięte, odkryte"], c:[3] },
+{ id:241, z:3, dz:11, multi:true, q:"Pożary budynków wysokich i wysokościowych charakteryzują się:", a:[
+  "Złożonością ewakuacji (wydłużony czas)",
+  "Utrudnione zaopatrzenie i dostarczanie wody",
+  "Łatwym dostępem na wyższe kondygnacje",
+  "Zaangażowaniem większej ilości sił i środków do działań"], c:[0,1,3] },
+{ id:242, z:3, dz:11, q:"Budynki średniowysokie – są to budynki o wysokości:", a:[
+  "powyżej 12 metrów do 25 metrów",
+  "powyżej 15 metrów do 25 metrów",
+  "powyżej 25 metrów do 55 metrów",
+  "powyżej 20 metrów do 50 metrów"], c:[0] },
+{ id:243, z:3, dz:11, open:true, q:"Które ze stanowisk gaśniczych jest pokazane na obrazku?", model:[
+  "Zaznaczono wariant B; tekst odpowiedzi słabo czytelny."],
+  note:"Zachowano fragment zdjęcia zamiast zgadywać treść wariantów." },
+{ id:244, z:3, dz:11, q:"Miejsce pracy strażaka wyposażonego w linię gaśniczą zakończoną prądownicą, prowadzącego gaszenie pożaru, nazywamy:", a:[
+  "stanowiskiem wyższym",
+  "stanowiskiem wysuniętym",
+  "stanowiskiem gaśniczym"], c:[2] },
+{ id:245, z:3, dz:11, q:"Końcowy etap działań, polegający na ostatecznym ugaszeniu pożaru i wykluczeniu możliwości jego wznowienia, to:", a:[
+  "likwidacja pożaru",
+  "lokalizacja pożaru",
+  "opanowanie pożaru",
+  "„złapanie” pożaru"], c:[0] },
+{ id:246, z:3, dz:11, q:"Do elementów pożaru zaliczamy:", a:[
+  "front pożaru, bok pożaru, tył pożaru, oś pożaru",
+  "front pożaru, tył pożaru, skrzydła pożaru, oś pożaru",
+  "front pożaru, środek pożaru, tył pożaru, skrzydła pożaru",
+  "front pożaru, boki pożaru, tył pożaru, skrzydła pożaru"], c:[1],
+  note:"Wg szkolnej terminologii: front, tył, skrzydła, oś pożaru." },
+{ id:247, z:3, dz:11, q:"Podczas prowadzenia rozpoznania pożaru w obiekcie najważniejszym elementem rozpoznania jest:", a:[
+  "zagrożenie rozgorzeniem pożaru",
+  "zagrożenie życia ludzi",
+  "zagrożenie rozprzestrzenienia się pożaru na sąsiednie pomieszczenia/budynki",
+  "odszukanie źródła pożaru"], c:[1] },
+{ id:248, z:3, dz:11, multi:true, q:"Cechy charakterystyczne pożarów piwnic to:", a:[
+  "ograniczony dostęp powietrza z zewnątrz oraz odpływ gazów spalinowych i dymów",
+  "do piwnic prowadzi zazwyczaj mała liczba wejść",
+  "obciążenie ogniowe jest zazwyczaj małe",
+  "otwory okienne posiadają niewielkie wymiary lub brak ich w ogóle"], c:[0,1,3] },
+{ id:249, z:3, dz:11, q:"Miejsce zlokalizowania zasobów wodnych ustalisz podczas rozpoznania:", a:[
+  "budowlanego",
+  "terenowego",
+  "wodnego",
+  "sytuacji mikroklimatycznej"], c:[2] },
+
+/* ZESTAW 3 · TEST 1 · Prądy gaśnicze, pożary wewnętrzne */
+{ id:250, z:3, dz:12, q:"Jaka jest rola pomocnika roty przy wejściu do pomieszczenia objętego pożarem", a:[
+  "Wyłącznie obserwacja oznak pożaru",
+  "Chłodzenie warstwy podsufitowej",
+  "Otwieranie drzwi",
+  "Tylko sprawdzenie temperatury drzwi"], c:[2] },
+{ id:251, z:3, dz:12, q:"Która cecha pożaru piwnicy najbardziej wpływa na utrudnienie w prowadzeniu działań ratowniczo-gaśniczych", a:[
+  "Mała kubatura pomieszczeń",
+  "Brak urządzeń gaśniczych wewnątrz",
+  "Ograniczona wentylacja i intensywne zadymienie",
+  "Obecność instalacji elektrycznej i gazowej"], c:[2] },
+{ id:252, z:3, dz:12, q:"Jakie są podstawowe rodzaje prądów gaśniczych", a:[
+  "Skupiony i rozproszony",
+  "Niskociśnieniowe i wysokociśnieniowe",
+  "Zwarty, rozproszony, mgłowy",
+  "Długi, krótki, silny"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:253, z:3, dz:12, q:"Dlaczego woda jest bardzo skuteczna przy chłodzeniu gazów pożarowych", a:[
+  "Bo jest ogólnie dostępna",
+  "Bo jest tania",
+  "Bo pochłania duże ilości ciepła",
+  "Bo jest najczęściej stosowana"], c:[2] },
+{ id:254, z:3, dz:12, q:"Które z prądów wodnych ma najmniejsze zużycie wody?", a:[
+  "Prąd mgłowy",
+  "Prąd zwarty",
+  "Prąd rozproszony",
+  "Prąd kroplisty"], c:[0],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:255, z:3, dz:12, q:"Prąd gaśniczy ‘’pulstacyjny’’ to", a:[
+  "Ciągły strumień wody",
+  "Krótkie, przerywane impulsy wody",
+  "Prąd z dyszy pianowej",
+  "Prąd z rotora"], c:[1] },
+{ id:256, z:3, dz:12, q:"Kiedy stosuje się prąd rozproszony", a:[
+  "Tylko na otwartej przestrzeni",
+  "Tylko w gaszeniu płynów palnych",
+  "Tylko przy dużych pożarach",
+  "Najczęściej w pomieszczeniach zamkniętych i zadymionych"], c:[3] },
+{ id:257, z:3, dz:12, q:"Jakie są przykładowe zagrożenia dla strażaka podczas otwierania drzwi do pomieszczenia objętego pożarem", a:[
+  "Zwiększenie zadymienia",
+  "Wzrost ciśnienia",
+  "Wybuch gazów pożarowych",
+  "Zwiększenie widoczności"], c:[2] },
+{ id:258, z:3, dz:12, q:"Co należy zrobić przed otwarciem drzwi do pomieszczenia objętego pożarem", a:[
+  "Tylko polać je wodą w celu sprawdzenia temperatury",
+  "Podać prąd krótki puls nad drzwi",
+  "Włączyć wentylator",
+  "Zamknąć wszystkie okna"], c:[1] },
+{ id:259, z:3, dz:12, q:"W jaki sposób należy przeprowadzić wstępną ocenę zagrożeń przed wejściem do strefy pożaru?", a:[
+  "Przez zapytanie dowódcy",
+  "Przez obserwacje koloru dymu i temperaturze drzwi",
+  "Przez wejście i ocenę wzrokową",
+  "Przez kontakt z poszkodowanym"], c:[1] },
+{ id:260, z:3, dz:12, q:"Przez jakie działania można ograniczyć rozwój pożaru w pomieszczeniach?", a:[
+  "Przez odpowiednie podawanie prądów gaśniczych",
+  "Przez podawanie wody tylko z zewnątrz",
+  "Przez pozostawienie drzwi otwartych",
+  "Przez zastosowanie wentylacji naturalnej"], c:[0] },
+{ id:261, z:3, dz:12, q:"Jakie działania wykonuje się podczas chłodzenia warstwy podsufitowej", a:[
+  "Podawanie prądu zwartego w strefę podsufitowa",
+  "Otwieranie okien",
+  "Krótkie impulsowe podawanie prądu wodnego w strefę podsufitową",
+  "Malowanie w strefę podsufitową"], c:[2] },
+{ id:262, z:3, dz:12, q:"W jaki sposób strażak zabezpiecza się przed oddziaływaniem gazów pożarowych", a:[
+  "Przez noszenie odzieży lekkiej",
+  "Przez zastosowanie prądu zwartego",
+  "Przez użycie aparatu ochrony dróg oddechowych (SODO)",
+  "Przez zmoczenie ubrania wodą"], c:[2] },
+{ id:263, z:3, dz:12, q:"Co to jest pułapka wodna", a:[
+  "Obszar o dużym zadymieniu",
+  "Przestrzeń o dużym zadymieniu",
+  "Warstwa pary wodnej tworząca się w wyniku odparowania wody",
+  "Prąd wody kierowany pod sufit"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:264, z:3, dz:12, q:"Kiedy najczęściej powstaje pułapka wodna", a:[
+  "Przy podawaniu piany",
+  "Przy zbyt intensywnym chłodzeniu gorącej powierzchni",
+  "Podczas wentylacji taktycznej",
+  "Podczas wchodzenia do pomieszczenia"], c:[1],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:265, z:3, dz:12, q:"Dlaczego należy unikać nadmiernego odparowania wody przy chłodzeniu", a:[
+  "Może uszkodzić ściany",
+  "Może pogorszyć widoczność",
+  "Powoduje zwiększenie płomieni",
+  "Uniemżliwia komunikację radiową"], c:[1],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:266, z:3, dz:12, q:"Jakie zagrożenie wiąże się z niekontrolowanym otwieraniem drzwi podczas pożaru", a:[
+  "Nagły wzrost intensywności ognia przez dopływ tlenu",
+  "Zwiększenie wilgotności",
+  "Spadek ciśnienia",
+  "Zanik płomieni"], c:[0] },
+{ id:267, z:3, dz:12, q:"Jaka jest rola przodownika przy wejściu do pomieszczenia objętego pożarem", a:[
+  "Wyłącznie obserwacja oznak pożaru",
+  "Chłodzenie warstw podsufitowej",
+  "Otwieranie drzwi",
+  "Tylko sprawdzenie temperatury drzwi"], c:[1],
+  note:"Klucz Banaszek B, zgodny z podziałem ról z pytań 10 i 58; inny arkusz ma C." },
+{ id:268, z:3, dz:12, q:"Jak rozpoznać, że pomieszczenie jest zagrożone wstecznym ciągiem płomieni?", a:[
+  "Jasny dym i niska temperatura",
+  "Ciemny, gęsty dym i brak płomieni",
+  "Otwarte płomienie przy drzwiach",
+  "Duże otwarte przestrzenie w drzwiach"], c:[1] },
+{ id:269, z:3, dz:12, q:"Czym rózni się krótki puls od długiego", a:[
+  "Zastosowaniem",
+  "Wydajnością",
+  "Ciśnieniem",
+  "Rodzajem prądownicy"], c:[1],
+  note:"Źródło: B; sformułowanie niepełne, pulsy różnią się również czasem i zastosowaniem." },
+{ id:270, z:3, dz:12, q:"Jak strażacy zapobiegają pułapce wodnej", a:[
+  "Obserwują sytuację wewnątrz",
+  "Wycofują się z pomieszczenia",
+  "Ograniczają ilość wody i stosują prądy pulsacyjne",
+  "Stosują zwarte prądy wody"], c:[2] },
+{ id:271, z:3, dz:12, q:"Co jest kluczowe przy działaniach wewnętrznych w pożarach", a:[
+  "Duża ilość sprzętu",
+  "Skuteczna komunikacja i obserwacja",
+  "Otwieranie drzwi",
+  "Ciągłe podawanie prądu wody"], c:[1] },
+{ id:272, z:3, dz:12, q:"Do wypełnienia pomieszczenia w piwnicy objętego pożarem użyjesz piany", a:[
+  "Lekkiej",
+  "Średniej",
+  "Ciężkiej",
+  "Lekkiej, średniej, ciężkiej"], c:[0] },
+{ id:273, z:3, dz:12, q:"Technika polegająca na krótkich strzałach prądem zwartym, wycelowanych w konkretne miejsca, w celu zgaszenia zarzewi ognia lub schłodzenia rozgrzanych paliw poniżej temperatury emisji gazów pożarowych, to:", a:[
+  "Malowania",
+  "Rysowania",
+  "Omiatania",
+  "Ołówkowania"], c:[3] },
+{ id:274, z:3, dz:12, q:"Kamera termowizyjna działa na zasadzie", a:[
+  "Wykorzystania fal radiowych do mierzenia temperatury",
+  "Wykorzystania dźwięku w celu lokalizacji żródła ciepła",
+  "Używa światła ultrafioletowego do analizy temperatury obiektów",
+  "Mierzy promieniowanie podczerwone emitowane przez obiekty"], c:[3] },
+{ id:275, z:3, dz:12, q:"Podczas działań w podziemnym parkingu, po wejściu roty dochodzi do nagłego pogorszenia widoczności i gwałtownego wzrostu temperatury. Co to oznacza i jak powinna zareagować rota?", a:[
+  "to normalny objaw występujący podczas rozwoju pożaru – rota powinna kontynuować działania",
+  "to efekt naturalnego przepływu ciepła – rota powinna zejść niżej i kontynuować działania",
+  "to możliwy sygnał zbliżającego się rozgorzenia – rota powinna wycofać się, chłodząc gazy pożarowe",
+  "to skutek działania wentylacji pożarowej, rota nie powinna opuszczać pomieszczenia bez decyzji dowódcy"], c:[2] },
+{ id:276, z:3, dz:12, q:"Podczas gaszenia pożaru wewnętrznego pomieszczenia podstawowym celem schłodzenia strefy podsufitowej jest:", a:[
+  "rozrzedzenie dymu i poprawa widoczności",
+  "obniżenie temperatury – zapobieżenie zjawisku rozgorzenia",
+  "spowolnienie procesu spalania i uniknięcie tzw. pułapki wodnej",
+  "szybkie ugaszenie ogniska pożaru"], c:[1] },
+{ id:277, z:3, dz:12, q:"Krótki puls to prąd o wydajności:", a:[
+  "100–120 l/min",
+  "100–150 l/min",
+  "100–200 l/min"], c:[1],
+  note:"Wg klucza szkoleniowego; zależy od techniki i prądownicy." },
+{ id:278, z:3, dz:12, q:"Kąt rozproszenia prądu gaśniczego do chłodzenia gazów pożarowych powinien wynosić:", a:[
+  "60°",
+  "50°",
+  "40°"], c:[0] },
+{ id:279, z:3, dz:12, q:"Główną zaletą prądu mgłowego wody jest:", a:[
+  "zdolność do wiązania cząsteczek sadzy",
+  "zdolność do przesiąkania przez materiał palny wynikająca z małych rozmiarów kropel",
+  "zdolność do szybkiego odbierania ciepła, wynikająca z rozwiniętej powierzchni parowania",
+  "zdolność do dużej penetracji strefy spalania"], c:[2] },
+
+/* ZESTAW 3 · TEST 1 · Wentylacja taktyczna */
+{ id:280, z:3, dz:13, q:"Który czynnik techniczny często utrudnia wentylację pożaru piwnicy", a:[
+  "Wysokie okna piwniczne",
+  "Brak lub niewielka liczba otworów wentylacyjnych",
+  "Zbyt duża liczba wyjść",
+  "Niesprawny wentylator na wozie strażackim"], c:[1] },
+{ id:281, z:3, dz:13, q:"Izolowanie przestrzeni przy użyciu np. kurtyny dymowej jest formą działań:", a:[
+  "defensywną, pasywną",
+  "defensywną, aktywną",
+  "ofensywną, aktywną",
+  "ofensywną, pasywną"], c:[0],
+  note:"W Banaszek wariant A zawiera błąd („defensywna, ofensywna”); przyjęto pełniejszy wariant z arkusza taktyki." },
+{ id:282, z:3, dz:13, q:"Wybór właściwej proporcji pomiędzy otworem wlotowym a wylotowym dla uzyskania minimalnych warunków wentylacji nadciśnieniowej wynosi", a:[
+  "1:1",
+  "1:0.5",
+  "1:2",
+  "1:4"], c:[0],
+  note:"Użytkownik potwierdził 1:1 dla arkusza szkoleniowego. Inny arkusz podaje 1:0,5; proporcje w praktyce zależą od konfiguracji i sprzętu. Klucz nie jest uniwersalną regułą." },
+{ id:283, z:3, dz:13, q:"Stosując wentylację nadciśnieniową w piwnicy należy pamiętać o", a:[
+  "Ustawieniu wentylatora w pomieszczeniu leżącym najdalej wejścia od piwnicy",
+  "Zamknięciu okien",
+  "Asekuracji drożnego otworu wentylacyjnego",
+  "Odłączeniu medium"], c:[2] },
+{ id:284, z:3, dz:13, q:"Skrót PPA oznacza:", a:[
+  "technikę gaśniczą",
+  "reset pożaru",
+  "oddymianie",
+  "natarcie nadciśnieniowe"], c:[3],
+  note:"Wariant z fotografii IMG_4646; PPA = Positive Pressure Attack. Arkusz taktyki ma inne warianty." },
+{ id:285, z:3, dz:13, multi:true, q:"Przeciwwskazania do stosowania wentylacji nadciśnieniowej to:", a:[
+  "brak możliwości obejścia obiektu lub obejrzenia wszystkich stron",
+  "silny wiatr od strony ustawienia wentylatora (wlotu)",
+  "nieprzygotowane linie gaśnicze",
+  "poszkodowani lub strażacy między pożarem a wylotem"], c:[0,2,3] },
+{ id:286, z:3, dz:13, q:"Jak nazywa się proces usuwania dymu z pomieszczenia?", a:[
+  "Filtracja",
+  "Rekuperacja",
+  "Oddymianie",
+  "Deflagracja"], c:[2] },
+{ id:287, z:3, dz:13, q:"Jaki jest główny cel oddymiania pomieszczeń?", a:[
+  "Schłodzenie gazów pożarowych",
+  "Umożliwienie ewakuacji i działań ratowniczych",
+  "Zwiększenie ciśnienia wewnątrz budynku",
+  "Ochrona sprzętu przed dymem"], c:[1] },
+{ id:288, z:3, dz:13, q:"Która z metod oddymiania wykorzystuje otwieranie okien i drzwi?", a:[
+  "Oddymianie mechaniczne",
+  "Oddymianie mieszane",
+  "Oddymianie naturalne",
+  "Oddymianie strumieniowe"], c:[2] },
+{ id:289, z:3, dz:13, q:"Co jest podstawowym urządzeniem używanym w oddymianiu mechanicznym?", a:[
+  "Szyber dachowy",
+  "Wentylator",
+  "GPL",
+  "Prądownica wodna"], c:[1] },
+{ id:290, z:3, dz:13, q:"Jak nazywa się metoda polegająca na wdmuchiwaniu powietrza pod ciśnieniem do pomieszczeń?", a:[
+  "Oddymianie naturalne",
+  "Wentylacja nadciśnieniowa",
+  "Wentylacja podciśnieniowa",
+  "Wentylacja hydrauliczna"], c:[1] },
+{ id:291, z:3, dz:13, q:"Symbol PPV oznacza:", a:[
+  "Poziomowe Palenie Wentylatorowe",
+  "Przepływ Powietrza Wewnętrznego",
+  "Positive Pressure Ventilation (wentylacja nadciśnieniowa)",
+  "Pressure Pump Ventilation"], c:[2] },
+{ id:292, z:3, dz:13, q:"Co należy zrobić przed uruchomieniem wentylacji nadciśnieniowej?", a:[
+  "Wyłączyć wszystkie instalacje elektryczne",
+  "Wyznaczyć otwór wylotowy dla dymu",
+  "Otworzyć wszystkie okna",
+  "Schłodzić dach"], c:[1] },
+{ id:293, z:3, dz:13, q:"Co najczęściej tworzy otwór wlotowy w trakcie działań straży pożarnej?", a:[
+  "Okno",
+  "Kapilara",
+  "Drzwi wejściowe",
+  "Wyłaz dachowy"], c:[2] },
+{ id:294, z:3, dz:13, q:"W jakiej sytuacji stosuje się wentylację taktyczną?", a:[
+  "Po zakończeniu gaszenia",
+  "Podczas działań ratowniczo-gaśniczych w celu kontroli dymu",
+  "Wyłącznie w budynkach wysokich",
+  "Tylko podczas pożaru lasu"], c:[1] },
+{ id:295, z:3, dz:13, q:"Który rodzaj wentylacji działa dzięki różnicy temperatur i ciśnień?", a:[
+  "Mechaniczna nadciśnieniowa",
+  "Podciśnieniowa",
+  "Grawitacyjna",
+  "Hydrauliczna"], c:[2] },
+{ id:296, z:3, dz:13, q:"Która wentylacja wykorzystuje naturalny wypór gorących gazów?", a:[
+  "Wentylacja wsteczna",
+  "Wentylacja pionowa grawitacyjna",
+  "Wentylacja hydrauliczna",
+  "Wentylacja mieszana"], c:[1] },
+{ id:297, z:3, dz:13, q:"Co oznacza pojęcie „miejsca pożarowego” w kontekście wentylacji?", a:[
+  "Miejsce ustawienia pomp",
+  "Obszar objęty działaniem ognia i dymu",
+  "Miejsce postoju samochodu",
+  "Strefę bezpieczną ewakuacji"], c:[1] },
+{ id:298, z:3, dz:13, q:"Wentylacja hydrauliczna jest realizowana za pomocą:", a:[
+  "Wentylatorów nadciśnieniowych",
+  "Strumienia wody z prądownicy",
+  "Naturalnych otworów w budynku",
+  "Działka samochodowego"], c:[1] },
+{ id:299, z:3, dz:13, q:"Jak działa wentylacja podciśnieniowa?", a:[
+  "Wypycha powietrze do środka",
+  "Wyciąga dym na zewnątrz poprzez wytworzenie niższego ciśnienia",
+  "Wprowadza gorący dym do najwyższych partii budynku",
+  "Zamyka dopływ powietrza"], c:[1] },
+{ id:300, z:3, dz:13, q:"Który rodzaj wentylacji może pogorszyć warunki w budynku, jeśli jest źle wykonany?", a:[
+  "Grawitacyjna",
+  "Hydrauliczna",
+  "Nadciśnieniowa",
+  "Podciśnieniowa"], c:[2] },
+{ id:301, z:3, dz:13, q:"Jaki jest główny cel wentylacji grawitacyjnej w obiekcie?", a:[
+  "Ochrona instalacji elektrycznej",
+  "Oczyszczanie wody",
+  "Usuwanie dymu i poprawa warunków powietrza pracy",
+  "Podawanie środka pianotwórczego"], c:[2] },
+{ id:302, z:3, dz:13, q:"Co jest typowym skutkiem niewłaściwego wyznaczenia otworu wylotowego?", a:[
+  "Wzrost temperatury",
+  "Zwiększenie wilgotności",
+  "Cofanie dymu do innych pomieszczeń",
+  "Utrudnienie rozpoznania wodnego"], c:[2] },
+{ id:303, z:3, dz:13, multi:true, q:"Wentylację grawitacyjną dzielimy na:", a:[
+  "pionową",
+  "poziomą",
+  "wyciągową"], c:[0,1] },
+{ id:304, z:3, dz:13, q:"Zaletą wentylacji nadciśnieniowej jest:", a:[
+  "obniżenie temperatury wewnątrz pomieszczeń",
+  "wtłoczenie dymu do pustych ukrytych przestrzeni",
+  "kontakt wentylatora z gazami pożarowymi"], c:[0] },
+{ id:305, z:3, dz:13, multi:true, q:"Zastosowanie przenośnej kurtyny dymowej to:", a:[
+  "kontrola nad przepływem gazów pożarowych",
+  "ograniczenie dostępu tlenu do środowiska pożaru",
+  "wymuszenie – zmiana przepływu gazów pożarowych"], c:[0,1,2] },
+{ id:306, z:3, dz:13, q:"Jednoczesne otwarcie wielu okien i/lub drzwi podczas stosowania wentylacji nadciśnieniowej:", a:[
+  "nie wpłynie na polepszenie procesu wentylacji nadciśnieniowej",
+  "poprawi efektywność wentylacji nadciśnieniowej"], c:[0],
+  note:"Klucz ze zdjęcia; liczy się kontrolowany przepływ, nie samo zwiększanie liczby otworów." },
+
+/* ZESTAW 3 · TEST 1 · Instalacje gazowe i fotowoltaiczne */
+{ id:307, z:3, dz:14, q:"Które działanie jest niezalecane przy gaszeniu pożaru PV", a:[
+  "Gaszenie prądem zwartym",
+  "Wyłączenie falownika",
+  "Opieranie drabiny o konstrukcję dachu",
+  "Odcięcie napięcia AC"], c:[2] },
+{ id:308, z:3, dz:14, q:"Które urządzenie redukuje ciśnienie gazu przed dopływem do urządzenia gazowego", a:[
+  "Zawór bezpieczeństwa",
+  "Regulator ciśnienia",
+  "Zawór zwrotny",
+  "Przewód elastyczny"], c:[1] },
+{ id:309, z:3, dz:14, q:"Gaz propan-butan magazynowany jest", a:[
+  "Butlach nadciśnieniowych",
+  "Zbiornikach kriogenicznych",
+  "Zbiornikach ciśnieniowych",
+  "Zbiornikach aluminiowych"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:310, z:3, dz:14, q:"Przewody gazowe w instalacjach wewnętrznych powinny być wykonane z", a:[
+  "Tworzywa sztucznego",
+  "Aluminium",
+  "Miedzi lub stali",
+  "Drewna izolowanego"], c:[2] },
+{ id:311, z:3, dz:14, q:"Zawór odcinający gaz umieszcza się", a:[
+  "Tylko przy liczniku",
+  "Przed każdym urządzeniem gazowym",
+  "Tylko przy głównym wejściu",
+  "Tylko z boku budynku"], c:[1] },
+{ id:312, z:3, dz:14, q:"Gaz propan-butan w stanie ciekłym jest", a:[
+  "Lżejszy od powietrza",
+  "Cięższy od powietrza",
+  "Ma taką samą gęstość co powietrze",
+  "Zawsze wybuchowy"], c:[1] },
+{ id:313, z:3, dz:14, q:"Główny zawór odcinający gaz w instalacji powinien być umieszczony", a:[
+  "Na dachu",
+  "W piwnicy",
+  "Przed licznikiem gazowym",
+  "W łazience"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:314, z:3, dz:14, q:"Który z elementów nie jest częścią instalacji na gaz płynny", a:[
+  "Zbiornik LPG",
+  "Regulator ciśnienia",
+  "Falownik",
+  "Zawór bezpieczeństwa"], c:[2] },
+{ id:315, z:3, dz:14, q:"Instalacja na gaz płynny powinna być wentylowana, ponieważ", a:[
+  "Gaz propan-butan jest bezwonny",
+  "Gaz wypiera tlen z powietrza",
+  "Gaz jest cięższy i gromadzi się przy podłodze",
+  "Gaz może zamarzać"], c:[2] },
+{ id:316, z:3, dz:14, q:"Który materiał najlepiej nadaje się na przewody w domowej instalacji LPG", a:[
+  "Żelazo",
+  "Miedź",
+  "Aluminium",
+  "Ferryt jest",
+  "Panel PV"], c:[1] },
+{ id:317, z:3, dz:14, q:"Głównym elementem przetwarzającym prąd stały na zmienny w instalacji PV", a:[
+  "Falownik",
+  "Regulator napięcia",
+  "Rozdzielnica DC"], c:[0] },
+{ id:318, z:3, dz:14, q:"Z czego zbudowane są ogniwa fotowoltaiczne", a:[
+  "Z miedzi",
+  "Z aluminium",
+  "Z krzemu",
+  "Z grafitu"], c:[2] },
+{ id:319, z:3, dz:14, q:"Jakiego rodzaju prąd wytwarzają panele PV", a:[
+  "Zmienny",
+  "Stały",
+  "Przemienny",
+  "Przerywany"], c:[1] },
+{ id:320, z:3, dz:14, q:"Jakie napięcie mogą osiągać domowe instalacje PV po stronie DC", a:[
+  "Do 24V",
+  "Do 230V",
+  "Do 1000V",
+  "Do 12V"], c:[2] },
+{ id:321, z:3, dz:14, q:"Gdzie najczęściej montuje się falownik", a:[
+  "W piwnicy",
+  "W rozdzielni głównej",
+  "W pobliżu licznika energii",
+  "W ogrodzeniu posesji"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:322, z:3, dz:14, q:"Złącze serwisowe w instalacji PV służy do", a:[
+  "Przeciwdziałania zwarciom",
+  "Szybkiego wyłączenia instalacji",
+  "Zasilania awaryjnego",
+  "Podgrzewania paneli"], c:[1],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:323, z:3, dz:14, q:"Podczas pożaru instalacji PV panele", a:[
+  "Przestają generować prąd automatycznie",
+  "Mogą nadal generować napięcie",
+  "Stają się odporne na wodę",
+  "Wysyłają sygnały do centrali"], c:[1] },
+{ id:324, z:3, dz:14, q:"Zagrożeniem przy pożarze instalacji PV jest", a:[
+  "Niska temperatura pracy",
+  "Duża masa urządzeń",
+  "Stałe napięcie na przewodach DC",
+  "Samogaśnięcie ogniw"], c:[2] },
+{ id:325, z:3, dz:14, q:"W jakiej porze dnia instalacja PV stwarza największe zagrożenie pożarowe", a:[
+  "W nocy",
+  "Podczas opadów",
+  "W dzień przy nasłonecznieniu",
+  "Zimą"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:326, z:3, dz:14, multi:true, q:"Jakie zagrożenia mogą wystąpić podczas gaszenia pożarów instalacji fotowoltaicznych?", a:[
+  "obecność napięcia nawet po wyłączeniu głównego wyłącznika prądu",
+  "możliwość wycieku krzemu z modułów PV",
+  "ryzyko porażenia prądem stałym z paneli",
+  "po wyłączeniu głównego wyłącznika prądu całkowicie eliminujemy ryzyko porażenia prądem elektrycznym DC; połączono."], c:[0,2],
+  note:"Na zdjęciu IMG_4677 pytania prawda/fałsz 14–15 sprawdzają tę samą wiedzę o utrzymującym się napięciu" },
+{ id:327, z:3, dz:14, q:"Skrót AC oznacza:", a:[
+  "prąd stały",
+  "prąd przemienny",
+  "prąd stały i przemienny"], c:[1],
+  note:"Na zdjęciu zaznaczono A; poprawnie AC oznacza prąd przemienny." },
+{ id:328, z:3, dz:14, multi:true, q:"Jakie odległości należy zachować przy podawaniu prądów wody w budynku z instalacją PV (wg arkusza)?", a:[
+  "5 m przy prądzie rozpylonym",
+  "1 m przy prądzie rozpylonym",
+  "5 m przy prądzie zwartym",
+  "1 m przy prądzie zwartym"], c:[1,2],
+  note:"Klucz szkoleniowy (IMG_4677 i wcześniejszy arkusz); odległości zależą od napięcia, prądownicy i procedur." },
+
+/* ZESTAW 3 · TEST 1 · Pożary lasów */
+{ id:329, z:3, dz:15, q:"Podczas pożaru wierzchołkowego w lasach średnia prędkość rozprzestrzeniania się frontu pożaru wynosi", a:[
+  "40-400 m/min",
+  "50-100 m/min",
+  "100-300 m/min",
+  "50-200 m/min"], c:[0] },
+{ id:330, z:3, dz:15, q:"Pożar lasu o powierzchni 12,5ha zakwalifikujesz jako pożar", a:[
+  "Średni",
+  "Mały",
+  "Bardzo duży",
+  "Duży"], c:[3],
+  note:"Potwierdzenie: zasady ewidencjonowania zdarzeń w SWD PSP – pożar lasu powyżej 10 ha do 100 ha włącznie jest duży. Na zdjęciu błędnie zaznaczono „bardzo duży”." },
+
+/* ZESTAW 3 · TEST 1 · Łączność radiowa i znaki gestowe */
+{ id:331, z:3, dz:16, multi:true, q:"Łączność pod względem operacyjnym dzielimy na", a:[
+  "Łączność alarmowania",
+  "Łączność dyspozycyjna",
+  "Łączność dowodzenia",
+  "Łączność współpracy"], c:[0,1,2] },
+{ id:332, z:3, dz:16, q:"Prawa ręka podniesiona w górę oznacza", a:[
+  "Zwiększ obroty, zwiększ ciśnienie, podaj wodę",
+  "Uwaga, zrozumiano, gotowe",
+  "Rota wróć, niebezpieczeństwo, wycofaj się",
+  "Wolniej, zmniejsz obroty, zmniejsz ciśnienie"], c:[1] },
+{ id:333, z:3, dz:16, q:"Kryptonim okólnikowy KARAT oznacza", a:[
+  "Stanowisko wodne",
+  "Dowódcę zastępu lub sekcji, odcinka bojowego",
+  "Kierujący działaniem ratowniczym",
+  "Rejon koncentracji / punkt przyjęcia sił i środków"], c:[2] },
+{ id:334, z:3, dz:16, q:"Kryptonim okólnikowy REDUTA oznacza", a:[
+  "Stanowisko wodne",
+  "Dowódcę zastępu lub sekcji, odcinka bojowego",
+  "Kierujący działaniem ratowniczym",
+  "Rejon koncentracji / punkt przyjęcia sił i środków"], c:[3] },
+{ id:335, z:3, dz:16, q:"Sieć Krajowej Sieci Współdziałania i Alarmowania to", a:[
+  "KSWiA",
+  "KSWA",
+  "KSW",
+  "KWiA"], c:[2],
+  note:"KSW – Krajowa Sieć Współdziałania i Alarmowania; zgodne z materiałami PSP." },
+{ id:336, z:3, dz:16, q:"Wydane zaświadczenie dotyczące przeszkolenia podstawowego w zakresie łączności radiowej zachowuje ważność przez okres", a:[
+  "3 lata",
+  "4 lata",
+  "5 lat",
+  "1 rok"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:337, z:3, dz:16, q:"Kryptonim okólnikowy stanowiska ratowniczego zastępu lub sekcji to", a:[
+  "REDUTA",
+  "GRANIT",
+  "GEJZER",
+  "STOPER"], c:[3],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:338, z:3, dz:16, q:"Poprawny sposób nawiązania łączności w sieciach radiowych PSP to użycie zwrotu", a:[
+  "WARSZAWA 998 ZGŁOŚ SIĘ DLA WF 303-21 ODBIÓR",
+  "WARSZWA 998 ZGŁOŚ SIĘ – TU WF 303-21 ODBIÓR",
+  "WARSZAWA 998 TU WF 303-21 ODBIÓR",
+  "WARSZAWA 998 DLA WF 303-21 ODBIÓR"], c:[2] },
+{ id:339, z:3, dz:16, q:"Indeks literowy kryptonimu dla KG PSP to", a:[
+  "PF",
+  "AF",
+  "MF",
+  "WF"], c:[1],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:340, z:3, dz:16, q:"Znak gestowy przedstawiający ratownika z podniesioną w górę prawą rękę opuszczając ją w dół przed sobą oznacza", a:[
+  "Prędzej, zwiększ obroty, woda naprzód",
+  "Wykonać, spraw, odjazd, woda naprzód",
+  "Wolniej, zmniejsz obroty, woda naprzód",
+  "Niebezpieczeństwo, roty wróć, woda naprzód"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:341, z:3, dz:16, q:"‘’DARIA’’ to kryptonim oznaczający", a:[
+  "Stanowisko przy zaworze nasady tłocznej",
+  "Stanowisko ratownicze",
+  "Dowódcę zastępu, sekcji lub odcinka bojowego podczas działań",
+  "Stanowisko rozdzielacza"], c:[2],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:342, z:3, dz:16, q:"Skrót ‘’KSWL” oznacza", a:[
+  "Krajowa Sieć współdziałania i Alarmowania",
+  "Krajowa Sieć współdziałania ze statkami powietrznymi",
+  "Krajowa Sieć Współdziałania z Wojskami Lądowymi",
+  "Krajowa Sieć Współdziałania Logistycznego"], c:[1] },
+{ id:343, z:3, dz:16, q:"Na jakim kanale prowadzimy łączność radiową z LPR", a:[
+  "Kanał U02",
+  "Kanał B040",
+  "Kanał B028",
+  "Kanał KRG04"], c:[0],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:344, z:3, dz:16, q:"Okólnik GEJZER oznacza", a:[
+  "Punkt przyjęcia sił i środków",
+  "Stanowisko wodne",
+  "Kryptonim KDR",
+  "Nakaz alarmowego opuszczenia miejsca działań"], c:[3],
+  note:"Potwierdzone w materiałach KG PSP: GEJZER to nakaz alarmowego opuszczenia strefy zagrożonej." },
+{ id:345, z:3, dz:16, q:"Który z poniżej wymienionych kryptonimów należy do OSP z KSRG", a:[
+  "DF 587-88",
+  "FF 588 – 91",
+  "SF 220 – 93",
+  "GF 589 – 87"], c:[3],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:346, z:3, dz:16, q:"Do łączności pomiędzy członkami SGR w trakcie przelotu statku powietrznego przeznaczony jest kanał", a:[
+  "Kanał KSWL U02",
+  "Kanał PSWL U06",
+  "Kanał B 028",
+  "Kanał B 040"], c:[1],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:347, z:3, dz:16, q:"Zwrot ‘’BEZ ODBIORU” stosuje się", a:[
+  "Zawsze jako informację całkowitego zakończenia łączności w sieci radiowej",
+  "Po zakończeniu prowadzenia działań ratowniczych",
+  "W celu wstrzymania korespondencji żeby był czas na uzupełnienie karty manipulacyjnej",
+  "Gdy pojazd udaje się do innego powiatu"], c:[0],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:348, z:3, dz:16, q:"Prawidłowo prowadzona korespondencja radiowa to", a:[
+  "REDUTA, TU ZF 330-11, SPOTKANIE W OMEGA, ODBIÓR",
+  "OMEGA, TU ZF 330-11, SPOTKANIE W REDUTA, ODBIÓR",
+  "Radom B004, tu AF 330-11, ZGŁASZAM POWRÓT, ODBIÓR",
+  "SK, TU, AF 331-11, ODBIÓR"], c:[1],
+  note:"Klucz źródłowy; wymaga potwierdzenia w materiale szkoleniowym lub aktualnej instrukcji." },
+{ id:349, z:3, dz:16, q:"Kto przydziela kanały ratowniczo-gaśnicze?", a:[
+  "SKKP/KM",
+  "SKKW",
+  "KDR",
+  "oficer operacyjny wyznaczony przez komendanta powiatowego/miejskiego"], c:[0],
+  note:"Według klucza szkoleniowego; sprawdzić aktualną organizację łączności." },
+{ id:350, z:3, dz:16, q:"Łączność przeznaczoną do porozumiewania się dowódców poszczególnych odcinków bojowych w celu skoordynowania działań należy zorganizować:", a:[
+  "na kanale dowodzenia i współdziałania (KDW)",
+  "na kanale ogólnopolskim KSW",
+  "na kanale powiatowym (PR)",
+  "na kanale wojewódzkim (PW)"], c:[0] },
+
+/* ZESTAW 3 · TEST 1 · Bezpieczeństwo, organizacja działań i dojazd */
+{ id:351, z:3, dz:17, q:"Pojazd pożarniczy dysponowany do akcji ratowniczej jako pierwszy lub samodzielny ma mieć obsadę:", a:[
+  "Nie jest ona określona żadnymi przepisami.",
+  "Regulują ją Rozporządzenie MSWIA z dnia 31 sierpnia 2021r. w sprawie szczegółowych warunków bezpieczeństwa i higieny służby w PSP.",
+  "Zapewniająca bezpieczne podjęcie czynności ratowniczych.",
+  "Pełną obsadę samochodu."], c:[2],
+  note:"Przepis BHP wymaga obsady zapewniającej bezpieczne podjęcie czynności ratowniczych; B wskazuje podstawę prawną, a nie rodzaj obsady." },
+{ id:352, z:3, dz:17, multi:true, q:"Obowiązkiem posterunku pogorzeliska jest", a:[
+  "Dogaszanie zgliszcz za pomocą sprzętu i środków pozostawionych do dyspozycji posterunku.",
+  "Dozorowanie pogorzeliska",
+  "Ustalenie przyczyn zdarzenia",
+  "Utrzymanie łączności z właściwym stanowiskiem kierowania"], c:[0,1,3] },
+{ id:353, z:3, dz:17, multi:true, q:"Podczas ustawiania pojazdu gaśniczego na miejscu akcji uwzględnia się", a:[
+  "Kierunek wiatru",
+  "Zapewnienie możliwości ewakuacji pojazdu",
+  "Jak najbliższy i szybki dostęp ratowników do obiektu palącego bez względu na inne zagrożenia",
+  "Przejezdność dla innych służb"], c:[0,1,3] },
+{ id:354, z:3, dz:17, open:true, q:"Kiedy się rozpoczyna kierowanie działaniami ratowniczymi?", model:[
+  "Z chwilą przybycia pierwszych sił i środków podmiotów KSRG oraz stwierdzenia po rozpoznaniu zasadności podjęcia działań ratowniczych (wg arkusza)."],
+  note:"Sprawdzono w rozporządzeniu KSRG z 24.06.2026 r., Dz.U. 2026 poz. 872." },
+{ id:355, z:3, dz:17, open:true, q:"Kto może przejąć kierowanie działaniami ratowniczymi na poziomie interwencyjnym?", model:[
+  "Hierarchia wg arkusza: strażak ratownik OSP; komendant gminny ochrony przeciwpożarowej będący strażakiem ratownikiem OSP; strażak JOP; dowódca zastępu PSP; dowódca sekcji PSP; zastępca dowódcy zmiany PSP; dowódca zmiany PSP; zastępca dowódcy JRG PSP; dowódca JRG PSP.",
+  "Ponadto osoby uprawnione na podstawie właściwego rozporządzenia KSRG."],
+  note:"Pytanie z wcześniejszego arkusza. Aktualna hierarchia: § 24 rozporządzenia KSRG z 24.06.2026 r., Dz.U. 2026 poz. 872; odpowiedź skrótowa." },
+{ id:356, z:3, dz:17, q:"Kiedy kierowca pojazdu gaśniczego może nie stosować się do znaków drogowych?", a:[
+  "Zawsze",
+  "Gdy ruch na drodze jest mały",
+  "Gdy pojazd jedzie do działań",
+  "Gdy włączone są sygnały świetlne i dźwiękowe oraz zachowa szczególną ostrożność"], c:[3] },
+{ id:357, z:3, dz:17, q:"Co należy do obowiązków zastępu pojazdu uprzywilejowanego podczas jazdy alarmowej?", a:[
+  "Całkowite wyłączenie świateł mijania",
+  "Jazda środkiem drogi",
+  "Utrzymywanie stałej łączności ze stanowiskiem kierowania",
+  "Zamykanie wszystkich szyb"], c:[2] },
+{ id:358, z:3, dz:17, q:"Które z poniższych może być utrudnieniem w dojeździe do miejsca zdarzenia?", a:[
+  "Sygnalizacja świetlna na skrzyżowaniu",
+  "Wąskie drogi lub zastawiona ulica",
+  "Dobrze oznakowane skrzyżowanie",
+  "Sygnalizacja świetlna w trybie żółtym pulsacyjnym"], c:[1] },
+{ id:359, z:3, dz:17, q:"Co może spowolnić dojazd zastępu do akcji?", a:[
+  "Jazda drogą ekspresową",
+  "Zator drogowy lub nieprawidłowe zachowanie innych kierowców",
+  "Pogoda słoneczna",
+  "Dobra widoczność na drodze"], c:[1] },
+{ id:360, z:3, dz:17, q:"Jaki jest podstawowy cel właściwego ustawienia samochodu pożarniczego na miejscu działań?", a:[
+  "Blokowanie ruchu cywilnego",
+  "Zmniejszenie zużycia paliwa",
+  "Zapewnienie dostępu do sprzętu i bezpieczeństwa załogi",
+  "Zabezpieczenie terenu przed opadami"], c:[2] },
+{ id:361, z:3, dz:17, q:"Jak należy ustawić samochód pożarniczy przy pożarze budynku?", a:[
+  "Bezpośrednio pod elewacją",
+  "Jak najdalej od hydrantu",
+  "W bezpiecznej odległości, z zachowaniem możliwości szybkiego odwrotu",
+  "Zawsze tyłem do ognia"], c:[2] },
+{ id:362, z:3, dz:17, q:"Jak ustawia się pojazd, gdy istnieje ryzyko wybuchu lub zawalenia?", a:[
+  "W linii prostej przed obiektem",
+  "W miejscu najmniej dostępnym",
+  "Poza strefą zagrożenia, pod kątem umożliwiającym szybkie odjechanie",
+  "Jak najbliżej zdarzenia"], c:[2] },
+{ id:363, z:3, dz:17, q:"Co powinien zrobić kierowca po dotarciu na miejsce działań?", a:[
+  "Zgasić sygnały i od razu opuścić kabinę",
+  "Samodzielnie wejść do strefy zagrożenia",
+  "Zabezpieczyć pojazd, włączyć hamulec, oświetlenie w porze nocnej",
+  "Zamknąć wszystkie dostępne drzwi sprzętowe"], c:[2] },
+{ id:364, z:3, dz:17, q:"Jakie ustawienie samochodu jest korzystne przy pożarze lasu?", a:[
+  "W poprzek drogi",
+  "Na poboczu trawnika",
+  "Przodem w kierunku wyjazdu, aby szybko zmienić pozycję",
+  "Jak najbliżej źródła ognia, by skrócić linie gaśnicze"], c:[2] },
+{ id:365, z:3, dz:17, multi:true, q:"Kierowca pojazdu uprzywilejowanego w określonych przypadkach, z zachowaniem szczególnej ostrożności, może:", a:[
+  "przekroczyć ograniczenie prędkości",
+  "wyprzedzać mimo znaków zakazu",
+  "przejeżdżać przez skrzyżowania na czerwonym lub żółtym świetle",
+  "parkować w niedozwolonych miejscach"], c:[0,1,2,3],
+  note:"Wyłącznie przy spełnieniu warunków art. 53 ust. 2 Prawa o ruchu drogowym." },
+{ id:366, z:3, dz:17, multi:true, q:"Załoga pojazdu przemieszcza się pojazdem pożarniczym w hełmach oraz ubraniu specjalnym z wyjątkiem:", a:[
+  "jazdy alarmowej do rejonu koncentracji lub punktu przyjęcia sił i środków",
+  "jazdy alarmowej grupy operacyjnej lub innych osób funkcyjnych na szczeblu taktycznym i strategicznym",
+  "jazdy niealarmowej związanej z powrotem z akcji ratowniczej",
+  "jazdy niealarmowej związanej ze szkoleniem lub wykonywaniem czynności służbowych i powrotem z nich"], c:[0,1,2,3],
+  note:"Potwierdzono: § 62 rozporządzenia BHP PSP (Dz.U. 2021 poz. 1681). Wszystkie cztery wyjątki." },
+{ id:367, z:3, dz:17, q:"Decyzję o wyjeździe z garażu pojazdu pożarniczego do akcji po ogłoszeniu alarmu podejmuje:", a:[
+  "ratownik-kierowca",
+  "dyspozytor",
+  "dowódca",
+  "przodownik roty I"], c:[2] },
+{ id:368, z:3, dz:17, q:"Podczas jazdy do zdarzenia nie wolno:", a:[
+  "otwierać drzwi",
+  "rozmawiać z dowódcą",
+  "uchylać okna",
+  "korzystać z mapy"], c:[0] },
+{ id:369, z:3, dz:17, q:"Czy samochód pożarniczy jadący do zdarzenia bez sprawnego sygnału dźwiękowego jest traktowany jako uprzywilejowany w ruchu?", a:[
+  "zawsze",
+  "w wyjątkowych przypadkach",
+  "tak, jeśli uszkodzenie sygnału nastąpiło podczas jazdy do zdarzenia",
+  "nie jest traktowany jako pojazd uprzywilejowany"], c:[3],
+  note:"Dotyczy pojazdu jadącego, nie zatrzymanego. Podstawa weryfikacji i uwagi Materiał oparty na dotychczasowym arkuszu oraz 30 dodatkowych zdjęciach IMG_4666–4695. Porównano treść pytań, nie tylko litery odpowiedzi. Zdjęcia z niepełnymi, rozmytymi fragmentami (m.in. górny fragment IMG_4667 i końcówka IMG_4683) nie pozwalają odtworzyć pełnej treści każdego pytania. Nie uzupełniano ich zgadywaniem. Wybrane źródła sprawdzające: KSRG: Dz.U. 2026 poz. 872, https://eli.gov.pl/eli/DU/2026/872/ogl/pol BHP PSP: Dz.U. 2021 poz. 1681, https://eli.gov.pl/api/acts/DU/2021/1681/text.html Kierowanie ruchem: Dz.U. 2023 poz. 1101, https://eli.gov.pl/api/acts/DU/2023/1101/text.html KG PSP – zasady organizacji ratownictwa: https://www.gov.pl/web/kgpsp/zasady-ksrg KG PSP – ceremoniał pożarniczy: https://www.gov.pl/web/kgpsp/ceremonial-pozarniczy" },
+
+/* ZESTAW 3 · TEST 2 · Ratownictwo techniczne i drogowe */
+{ id:370, z:3, dz:18, q:"Podczas stabilizacji samochodu ciężarowego nie ma konieczności stabilizowania:", a:[
+  "kabiny pojazdu",
+  "podwozia – od ruchów pionowych",
+  "całego pojazdu od przetaczania",
+  "ze względu na dużą masę i automatyczne hamulce taki pojazd nie wymaga stabilizacji"], c:[1] },
+{ id:371, z:3, dz:18, multi:true, q:"Co między innymi określa tryb (rodzaj) ewakuacji natychmiastowej osoby uwięzionej w zakleszczonym pojeździe samochodowym:", a:[
+  "stan świadomości poszkodowanego (przytomny – nieprzytomny)",
+  "występowanie oddechów paradoksalnych",
+  "wystąpienie zagrożenia od czynników zewnętrznych",
+  "objawy wstrząsu hipowolemicznego"], c:[0,2] },
+{ id:372, z:3, dz:18, multi:true, q:"Który z wymienionych systemów bezpieczeństwa jest czynny:", a:[
+  "sprawne amortyzatory",
+  "poduszka kierowcy",
+  "ABS",
+  "napinacz pasów"], c:[0,2] },
+{ id:373, z:3, dz:18, q:"Która szyba w samochodzie osobowym jest klejona?", a:[
+  "przednia",
+  "boczna",
+  "szyberdach"], c:[0] },
+{ id:374, z:3, dz:18, q:"Samochód osobowy kompaktowy to konstrukcja:", a:[
+  "szkieletowa",
+  "ramowa",
+  "skorupowa."], c:[2] },
+{ id:375, z:3, dz:18, q:"Słupek środkowy w pojeździe jest opisywany jako:", a:[
+  "A",
+  "B",
+  "C niespójne."], c:[1] },
+{ id:376, z:3, dz:18, q:"Technika „trzecich drzwi” polega na:", a:[
+  "otwarci trzecich drzwi za kierowcą",
+  "usunięciu troje drzwi z pojazdu",
+  "wycięciu boku pojazdu w samochodzie trzydrzwiowym"], c:[2],
+  note:"W źródle C jest błędnie zaznaczone; standardowy słupek środkowy to B. Rysunki szkoleniowe bywają" },
+{ id:377, z:3, dz:18, multi:true, q:"W technikach cięcia nie należy:", a:[
+  "ciąć zawiasów",
+  "ciąć kolumny kierownicy",
+  "ciąć elementów w pobliżu ładunków pirotechnicznych"], c:[1,2],
+  note:"Nie przecinać kolumny kierowniczej ani elementów przy ładunkach pirotechnicznych; arkusz jednokrotnego wyboru ma niepełny klucz B. Zawsze stosować kartę ratowniczą pojazdu." },
+{ id:378, z:3, dz:18, open:true, q:"Przypisz oznaczenia słupków pojazdu (A, B, C, D) na rysunku.", model:[
+  "Rysunek szkoleniowy ma niejednoznaczne oznaczenia; standardowo słupki nadwozia od przodu to A, B, C, D (jeśli występuje).",
+  "Do weryfikacji z instruktorem."],
+  note:"Schemat zachowano ze zdjęcia IMG_4653; oznaczenia w źródłowym PDF drogowym są nietypowe." },
+{ id:379, z:3, dz:18, multi:true, q:"Który z wymienionych systemów bezpieczeństwa jest bierny?", a:[
+  "poduszka kierowcy",
+  "napinacz pasów",
+  "ABS",
+  "sprawne amortyzatory"], c:[0,1] },
+{ id:380, z:3, dz:18, q:"Maksymalna wysokość podpory bezgwoździowej (wg arkusza) to:", a:[
+  "1 m",
+  "0,5 m",
+  "2 m",
+  "zależnie od producenta"], c:[0],
+  note:"Klucz szkoleniowy; w praktyce obowiązują parametry zastosowanego systemu stabilizacji." },
+{ id:381, z:3, dz:18, q:"W minimum ilu punktach podparcia stabilizujemy samochód, który brał udział w kolizji?", a:[
+  "2",
+  "3",
+  "4",
+  "nie ma takiej konieczności"], c:[1],
+  note:"Minimum wg klucza; zależnie od położenia pojazdu i procedury." },
+
+/* ZESTAW 3 · TEST 2 · Ratownictwo wodne i powodzie */
+{ id:382, z:3, dz:19, q:"W czasie powodzi na obszarze dwóch powiatów działania w ramach KSRG koordynuje:", a:[
+  "Komendant Wojewódzki PSP",
+  "Szef zarządzania kryzysowego",
+  "Starosta",
+  "Wojewoda"], c:[3],
+  note:"Potwierdzenie: art. 14 ust. 3 ustawy o ochronie przeciwpożarowej – na obszarze województwa koordynuje wojewoda. Arkusz zbiorczy błędnie wskazuje A." },
+{ id:383, z:3, dz:19, open:true, q:"Podaj trzy typy powodzi występujących na rzekach w Polsce.", model:[
+  "Powódź opadowa, roztopowa i zatorowa (wg arkusza; także sztormowa/cofkowa)."] },
+{ id:384, z:3, dz:19, q:"Kto koordynuje działania w ramach KSRG w czasie powodzi na obszarze powiatu?", a:[
+  "Komendant Powiatowy PSP",
+  "Szef zarządzania kryzysowego",
+  "Starosta",
+  "Wójt"], c:[2],
+  note:"Art. 14 ust. 3 ustawy o ochronie przeciwpożarowej – na obszarze powiatu koordynuje starosta." },
+{ id:385, z:3, dz:19, q:"Ciężar worka napełnionego piaskiem powinien wynosić:", a:[
+  "do 30 kg",
+  "do 60 kg",
+  "nie ma znaczenia",
+  "20 kg"], c:[0],
+  note:"Według klucza szkoleniowego." },
+{ id:386, z:3, dz:19, q:"Ile jest stopni hipotermii?", a:[
+  "2",
+  "3",
+  "4"], c:[1],
+  note:"Wg arkusza: łagodna, umiarkowana, ciężka; inne systemy, np. szwajcarski, wyróżniają 4 stopnie." },
+{ id:387, z:3, dz:19, q:"Ile jest faz tonięcia według tego arkusza?", a:[
+  "2",
+  "3",
+  "4"], c:[2],
+  note:"Klucz szkoleniowy; opisy faz różnią się zależnie od klasyfikacji." },
+{ id:388, z:3, dz:19, q:"W pierwszej fazie hipotermii jednym z objawów będzie:", a:[
+  "tachykardia",
+  "znaczny spadek tętna",
+  "sztywność mięśni"], c:[0] },
+{ id:389, z:3, dz:19, q:"Gęstość lodu w porównaniu do wody jest:", a:[
+  "taka sama",
+  "większa",
+  "mniejsza"], c:[2] },
+{ id:390, z:3, dz:19, q:"Oddech oraz tętno u osoby wychłodzonej sprawdzamy przez:", a:[
+  "10 sekund",
+  "30 sekund",
+  "60 sekund"], c:[2],
+  note:"W ciężkiej hipotermii oznak życia można poszukiwać do 60 sekund; zgodnie z procedurami ratowniczymi." },
+{ id:391, z:3, dz:19, q:"Do podstawowych skoków w ratownictwie wodnym możemy zaliczyć:", a:[
+  "skok ślizgowy",
+  "skok na bombę",
+  "skok na główkę"], c:[0] },
+{ id:392, z:3, dz:19, q:"Podręczny sprzęt stosowany w ratownictwie wodnym to:", a:[
+  "sanie lodowe",
+  "pas typu szczupak",
+  "boja SP"], c:[2] },
+{ id:393, z:3, dz:19, q:"Do sprzętu ABC w ratownictwie wodnym zaliczamy:", a:[
+  "fajkę",
+  "kolce",
+  "rzutkę"], c:[0],
+  note:"ABC: maska, fajka, płetwy." },
+{ id:394, z:3, dz:19, q:"Jeden z punktów zasady 5D mówi:", a:[
+  "dopatrz",
+  "donurkuj",
+  "dosięgnij"], c:[2] },
+
+/* ZESTAW 3 · TEST 2 · Ratownictwo wysokościowe */
+{ id:395, z:3, dz:20, q:"Liny stosowane w ratownictwie wysokościowym to:", a:[
+  "liny statyczne",
+  "liny dynamiczne",
+  "liny nierozciągliwe",
+  "liny półdynamiczne"], c:[0] },
+{ id:396, z:3, dz:20, multi:true, q:"Układ z dwóch zbloczy linowych i liny opisany 4:1 będzie powodował:", a:[
+  "dzielenie siły użytkownika czterokrotnie",
+  "zwiększenie siły o dwa razy",
+  "zwolnienie układu o cztery razy",
+  "możliwość podniesienia większego ciężaru przy pomocy mniejszej siły"], c:[0,2,3],
+  note:"Przełożenie idealne 4:1; klucz ACD. W praktyce straty tarcia zmniejszają zysk." },
+{ id:397, z:3, dz:20, multi:true, q:"Które węzły obowiązują w zakresie podstawowym ratownictwa wysokościowego:", a:[
+  "węzeł flagowy",
+  "węzeł półwyblinka",
+  "węzeł ratowniczy",
+  "węzeł ósemka"], c:[0,1,3] },
+{ id:398, z:3, dz:20, q:"Zadania realizowane w ramach ratownictwa wysokościowego w zakresie podstawowym nie obejmują:", a:[
+  "opuszczania z asekuracją",
+  "szybkiego zjazdu po bocznicach drabiny z asekuracją",
+  "zjazdu z asekuracją"], c:[1] },
+{ id:399, z:3, dz:20, q:"W zakresie podstawowym opuszczanie, wyciąganie oraz zjazd wykonywane są techniką:", a:[
+  "jednej liny",
+  "dwóch lin",
+  "jednej liny w przełożeniu 1/4 bez potrzeby asekuracji"], c:[1] },
+{ id:400, z:3, dz:20, q:"Punkty asekuracyjne w uprzęży bezpieczeństwa (szelkach) zgodnej z PN-EN 361 (A) rozmieszczone są:", a:[
+  "na pasie biodrowym, jeden z przodu i dwa boczne",
+  "na wysokości mostka jeden z przodu i z tyłu",
+  "na pasie biodrowym dwa z boku"], c:[1],
+  note:"Punkty powstrzymywania spadania; zgodnie z oznaczeniem A i instrukcją uprzęży." },
+{ id:401, z:3, dz:20, q:"Węzeł skrajny tatrzański służący do budowy stanowiska może być obciążony:", a:[
+  "w kilku kierunkach jednocześnie",
+  "tylko w jednym kierunku",
+  "w dwóch kierunkach po przekątnej"], c:[1],
+  note:"Klucz szkoleniowy; nie zastępuje instrukcji technik linowych." },
+{ id:402, z:3, dz:20, q:"Czynności ratownicze w zakresie podstawowym ratownictwa wysokościowego nie obejmują:", a:[
+  "zabezpieczenia poszkodowanego przed upadkiem z wykorzystaniem liny, taśmy do asekuracji i uprzęży ewakuacyjnej",
+  "samodzielnego ratowania życia, zdrowia i mienia za pomocą technik linowych i sprzętu specjalistycznego, w tym z wykorzystaniem śmigłowca",
+  "współdziałania z innymi podmiotami współpracującymi z KSRG"], c:[1] },
+{ id:403, z:3, dz:20, q:"Węzeł wykorzystywany w ratownictwie wysokościowym w zakresie podstawowym, służący do zjazdu, to:", a:[
+  "wyblinka",
+  "półwyblinka",
+  "flagowy"], c:[1],
+  note:"Węzeł półwyblinka służy do asekuracji/zjazdu w ramach właściwej techniki; nie samodzielna instrukcja." },
+{ id:404, z:3, dz:20, q:"Skrót BPPM w ratownictwie wysokościowym w zakresie podstawowym oznacza:", a:[
+  "bezpieczny punkt przypięcia poprawnego mocowania",
+  "bezpieczny przypuszczalny punkt możliwy",
+  "bezwzględnie pewny punkt mocowania"], c:[2] },
+{ id:405, z:3, dz:20, q:"Węzeł kotwiący stosowany w ratownictwie wysokościowym w zakresie podstawowym to:", a:[
+  "skrajny tatrzański",
+  "półwyblinka",
+  "kluczka"], c:[0] },
+{ id:406, z:3, dz:20, q:"Jakie węzły umożliwiają bezpieczny zjazd z wysokości według arkusza?", a:[
+  "półwyblinka i wyblinka",
+  "półwyblinka i flagowy",
+  "wyblinka i flagowy",
+  "wszystkie odpowiedzi"], c:[1],
+  note:"Klucz zakreślony na zdjęciu; flagowy służy do blokowania półwyblinki. Nie jest samodzielnym węzłem zjazdowym." },
+
+/* ZESTAW 3 · TEST 2 · Pojazdy elektryczne, hybrydowe i alternatywne */
+{ id:407, z:3, dz:21, q:"Jaką czynność powinniśmy zrobić jako pierwszą podczas dezaktywacji pojazdu o napędzie elektrycznym/hybrydowym:", a:[
+  "zaklinować koła pojazdu",
+  "wyłączyć zapłon",
+  "rozłączyć system wysokiego napięcia",
+  "zbić szyby"], c:[0] },
+{ id:408, z:3, dz:21, q:"Jakie zadanie w układzie napędowym samochodu elektrycznego pełni kondensator:", a:[
+  "zmienia prąd AC na DC",
+  "awaryjnie zasila silnik elektryczny",
+  "magazynuje energię elektryczną, aby w razie dużego zapotrzebowania przekazać ją do silnika napędowego",
+  "uruchamia systemy bezpieczeństwa SRS"], c:[2] },
+{ id:409, z:3, dz:21, q:"Który zacisk (klemę) akumulatora 12 V odłączamy w pierwszej kolejności:", a:[
+  "zacisk ujemny",
+  "zacisk dodatni",
+  "oba jednocześnie",
+  "bez znaczenia"], c:[0] },
+{ id:410, z:3, dz:21, multi:true, q:"Czym charakteryzują się pojazdy o napędzie wodorowym:", a:[
+  "posiadają akumulator trakcyjny, jak w samochodzie elektrycznym",
+  "posiadają alternatywny układ spalinowy – zastępczy dla wodorowego",
+  "posiadają pomarańczowe przewody wysokiego napięcia pod maską",
+  "napęd pochodzi z silników elektrycznych"], c:[0,2,3] },
+{ id:411, z:3, dz:21, multi:true, q:"W zbiornikach samochodowych zasilanych gazem LPG stosuje się systemy zabezpieczające w postaci:", a:[
+  "kontrolowania poziomu napełnienia zbiornika do 80%",
+  "kontrolowania poziomu napełnienia zbiornika do 85%",
+  "trzech zaworów bezpieczeństwa w układzie wielozaworowym",
+  "czterech zaworów bezpieczeństwa w układzie wielozaworowym"], c:[0,2],
+  note:"Wg zdjęcia A, PDF A,C. Limit napełnienia 80% jest właściwy; liczba zaworów zależy od konstrukcji." },
+{ id:412, z:3, dz:21, multi:true, q:"Wyłączenie zapłonu w pojeździe wyłącza natychmiast:", a:[
+  "systemy SRS",
+  "elektrozawory zasilania gazem",
+  "przekaźniki akumulatorów trakcyjnych w pojeździe elektrycznym",
+  "wszystkie systemy „komfortu”"], c:[1,2] },
+{ id:413, z:3, dz:21, q:"Gaz CNG jest:", a:[
+  "Cięższy od powietrza",
+  "Lżejszy od powietrza",
+  "Ma taką samą gęstość, co powietrze."], c:[1] },
+{ id:414, z:3, dz:21, q:"Czym charakteryzują się pojazdy o napędzie hybrydowym:", a:[
+  "Posiadają żółte przewody pod maską",
+  "Posiadają pomarańczowe przewody pod maską",
+  "Posiadają zielone tablice."], c:[1] },
+{ id:415, z:3, dz:21, open:true, q:"Podaj trzy etapy odłączenia napięcia w pojeździe hybrydowym.", model:[
+  "Wg źródła: wyłączenie zapłonu; odłączenie akumulatora 12 V; rozłączenie HV.",
+  "Drugi arkusz podaje inną kolejność.",
+  "Zawsze stosować kartę ratowniczą pojazdu."] },
+{ id:416, z:3, dz:21, multi:true, q:"Czym charakteryzują się pojazdy o napędzie LPG?", a:[
+  "żółte przewody pod maską i podwoziem",
+  "zbiornik na gaz w fazie ciekłej",
+  "typowe tablice rejestracyjne",
+  "napęd z silnika spalinowego"], c:[1,2,3] },
+{ id:417, z:3, dz:21, multi:true, q:"Wyłączenie zapłonu w pojeździe NIE wyłącza natychmiast:", a:[
+  "systemów SRS",
+  "elektrozaworów zasilania gazem",
+  "wysokiego napięcia w pojeździe elektrycznym",
+  "podświetlania kabiny"], c:[0,3],
+  note:"Wg zdjęcia; zależy od konstrukcji pojazdu i karty ratowniczej." },
+
+/* ZESTAW 3 · TEST 2 · Ceremoniał, służba wewnętrzna i umundurowanie */
+{ id:418, z:3, dz:22, q:"Strażak nie oddaje honoru przełożonemu w czasie:", a:[
+  "Przejścia przez jezdnię",
+  "Przemarszu placem wewnętrznym komendy",
+  "Składania meldunku"], c:[0] },
+{ id:419, z:3, dz:22, q:"Czy każda komenda Powiatowa / Miejska PSP posiada swój sztandar?", a:[
+  "Nie",
+  "Tak",
+  "Posiada tylko wtedy, gdy została powołana po 1995 r."], c:[0],
+  note:"Nie każda komenda musi posiadać sztandar; nadanie sztandaru odbywa się w odrębnym trybie. Poprzedni klucz B nie jest regułą prawną." },
+{ id:420, z:3, dz:22, q:"Jakie wyróżniamy rodzaje sznurów galowych?", a:[
+  "Generała, oficera, aspiranta i podoficera",
+  "Nadbrygadiera, kapitana, aspiranta i ogniomistrza",
+  "Wyjściowy i służbowy"], c:[0] },
+{ id:421, z:3, dz:22, q:"Co przedstawia haft na zimowej czapce?", a:[
+  "Orła pożarniczego",
+  "Logo związku",
+  "Logo PSP"], c:[0] },
+{ id:422, z:3, dz:22, q:"Kiedy strażak nosi mundur służbowy?", a:[
+  "Podczas wyjazdu na urlop",
+  "Podczas pełnienia służby",
+  "Podczas prowadzenia akcji ratowniczo-gaśniczej"], c:[1] },
+{ id:423, z:3, dz:22, q:"Jaki dokument reguluje umundurowanie strażaka?", a:[
+  "Rozporządzenie Ministra Spraw Wewnętrznych i Administracji z dnia 30 listopada 2005 r. w sprawie umundurowania strażaków Państwowej Straży Pożarnej",
+  "Konstytucja Rzeczypospolitej Polskiej",
+  "Rozporządzenie Ministra Spraw Wewnętrznych i Administracji z dnia 29 września 2021 r. w sprawie umundurowania strażaków Państwowej Straży Pożarnej"], c:[2] },
+{ id:424, z:3, dz:22, q:"Podczas uroczystej zbiórki nie należy:", a:[
+  "Wprowadzać honorowego pocztu sztandarowego",
+  "Wprowadzać kompanię reprezentacyjnej PSP",
+  "Składać meldunku przełożonemu"], c:[1],
+  note:"Kompania reprezentacyjna nie bierze udziału w zwykłej uroczystej zbiórce; por. Ceremoniał pożarniczy PSP (KG PSP)." },
+{ id:425, z:3, dz:22, q:"Ile korpusów służbowych wyróżniamy w PSP?", a:[
+  "3",
+  "4",
+  "5"], c:[1] },
+
+/* ZESTAW 3 · TEST 2 · Ratownictwo kolejowe i tramwajowe */
+{ id:426, z:3, dz:23, q:"Podstacja między innymi odpowiada za przekształcenie napięcia sieciowego na prąd:", a:[
+  "stały",
+  "przemienny",
+  "prosty",
+  "zmienny"], c:[0] },
+{ id:427, z:3, dz:23, q:"Jeżeli dostęp do wnętrza wagonu pasażerskiego przez drzwi lub okna jest niemożliwy, należy wycinać otwory w poszyciu wagonu w miejscach:", a:[
+  "dowolnych",
+  "tylko specjalnie znakowanych",
+  "pod oknami na ich szerokości",
+  "w okolicy dachu wagonu"], c:[2] },
+{ id:428, z:3, dz:23, q:"Sieć trakcyjna do tramwajów miejskich jest zasilana energią elektryczną o napięciu:", a:[
+  "3000 V prądu stałego",
+  "650 V prądu przemiennego",
+  "3000 V prądu przemiennego",
+  "650 V prądu stałego"], c:[3] },
+{ id:429, z:3, dz:23, q:"Awaryjne uszynienie kolejowej sieci trakcyjnej polega na:", a:[
+  "połączeniu metalową linką między sobą obu szyn",
+  "połączeniu metalową linką przewodu jezdnego z jedną szyną",
+  "połączeniu metalową linką słupa trakcyjnego z przewodem jezdnym."], c:[1] },
+{ id:430, z:3, dz:23, q:"Sieć trakcyjna do pojazdów trakcyjnych jest zasilana energią elektryczną o napięciu:", a:[
+  "3.000 V prądu stałego",
+  "380 V prądu przemiennego",
+  "3 kV prądu zmiennego"], c:[0] },
+{ id:431, z:3, dz:23, q:"Sieć trakcyjna jest to:", a:[
+  "linia elektryczna odprowadzająca od punktów powrotnych na sieci szynowej do podstacji trakcyjnej",
+  "linia energetyczna przeznaczona do zasilania pojazdów trakcyjnych w energię elektryczną",
+  "linia energetyczna zasilająca podstacje trakcyjne"], c:[1] },
+{ id:432, z:3, dz:23, q:"Uszynienie ma na celu:", a:[
+  "wyrównanie potencjałów sieci prądu stałego i zmiennego dla sprowadzenia do ziemi ładunku szczątkowego",
+  "wyrównanie potencjałów sieci trakcyjnej i powrotnej dla sprowadzenia do ziemi ładunku szczątkowego",
+  "wyrównanie potencjałów sieci jezdnej i powrotnej dla sprowadzenia do ziemi ładunku szczątkowego"], c:[2] },
+{ id:433, z:3, dz:23, q:"Pojazdem trakcyjnym nazywamy:", a:[
+  "skład (zestaw wagonów) sprzęgniętych w jedną całość",
+  "pojazd z własnym źródłem napędu, przystosowany do jazdy po szynach i ciągnięcia wagonów",
+  "pojazd bez własnego źródła napędu, służący do przewozu osób lub ładunków i przystosowany do poruszania się po szynach."], c:[1] },
+{ id:434, z:3, dz:23, q:"W skład podwozia wagonu wchodzą następujące układy:", a:[
+  "biegowy, hamulcowy, zestaw kołowy",
+  "biegowy, hamulcowy, cięgłowo - zderzny, ostoja wagonu",
+  "zestaw kołowy, zderzny, ostoja wagonu"], c:[1] },
+{ id:435, z:3, dz:23, q:"Ostoja wagonu:", a:[
+  "jest elementem nadwozia wagonu, łączy układ biegowy z podwoziem",
+  "jest elementem podwozia wagonu, łączy układ biegowy z nadwoziem",
+  "łączy układy podwozia z nadwoziem"], c:[1] },
+{ id:436, z:3, dz:23, q:"Minimalna bezpieczna odległość od zerwanej linii trakcyjnej zasilającej pojazdy szynowe wynosi:", a:[
+  "5 m",
+  "15 m",
+  "10 m"], c:[2] },
+{ id:437, z:3, dz:23, q:"Miejsce podparcia pudła wagonu tramwajowego oznaczone jest symbolem w kształcie:", a:[
+  "strzałki",
+  "koła",
+  "trójkąta"], c:[2] },
+{ id:438, z:3, dz:23, q:"Wysokość nominalna przewodów elektrycznych trakcji kolejowej, licząc od główki szyny wynosi:", a:[
+  "6,55 m",
+  "4,2 m",
+  "5,25 m"], c:[2] },
+{ id:439, z:3, dz:23, q:"Hamulec postojowy w tramwajach:", a:[
+  "włącza się automatycznie poniżej 5 km/h",
+  "włącza się automatycznie przy 10 km/h",
+  "włącza się automatycznie powyżej 5 km/h"], c:[0] },
+{ id:440, z:3, dz:23, multi:true, q:"Podczas rozpoznania pożaru w transporcie szynowym towarowym KDR musi zwrócić uwagę na:", a:[
+  "rodzaj przewożonego ładunku",
+  "możliwości rozwinięcia bojowego",
+  "zagrożenie dla dalszej części składu i najbliższego otoczenia",
+  "temperaturę i wilgotność powietrza"], c:[0,1,2] },
+
+/* ZESTAW 3 · TEST 2 · Windy */
+{ id:441, z:3, dz:24, q:"Która kolejność postępowania jest prawidłowa podczas ewakuacji poszkodowanych z dźwigów osobowych:", a:[
+  "wyłączenie napięcia windy, ewakuacja, otwarcie drzwi, sprowadzenie windy na przystanek",
+  "wyłączenie napięcia windy, otwarcie drzwi, sprowadzenie windy na przystanek, ewakuacja",
+  "wyłączenie napięcia windy, sprowadzenie windy na przystanek, otwarcie drzwi, ewakuacja",
+  "zawsze należy czekać na pogotowie windowe"], c:[2] },
+{ id:442, z:3, dz:24, q:"Masa przeciwwagi w windzie jest równa:", a:[
+  "masie windy",
+  "masie windy plus połowie dopuszczalnego udźwigu",
+  "dopuszczalnemu udźwigowi",
+  "zależy od producenta"], c:[1] },
+{ id:443, z:3, dz:24, open:true, q:"Wymień dwa rodzaje napędów wind.", model:[
+  "Elektryczny (linowy) i hydrauliczny (wg arkusza)."] },
+
+/* ZESTAW 3 · TEST 2 · Owady błonkoskrzydłe */
+{ id:444, z:3, dz:25, q:"W jakiej minimalnej odległości należy ustawić pojazd ratowniczy po dojeździe do roju błonkoskrzydłych (szerszeni)?", a:[
+  "10 m",
+  "20 m",
+  "30 m",
+  "nie dotyczy drabin mechanicznych"], c:[1] },
+{ id:445, z:3, dz:25, q:"Z minimum ilu ratowników powinna składać się rota usuwająca rój owadów?", a:[
+  "2",
+  "3",
+  "4"], c:[0] },
+{ id:446, z:3, dz:25, q:"Po użądleniu ratownika należy niezwłocznie:", a:[
+  "udać się do szpitala",
+  "usunąć żądło i jad owada",
+  "wykonać zimny kompres na ranę"], c:[1],
+  note:"Wg klucza. Szerszeń zwykle nie zostawia żądła; nie wyciskać jadu; przy objawach anafilaksji stosować procedurę medyczną." },
+{ id:447, z:3, dz:25, q:"Podczas usuwania roju szerszeni drabinę mechaniczną należy ustawić:", a:[
+  "według zaleceń operatora",
+  "ściśle według określonych bezpiecznych odległości",
+  "bezpośrednio pod miejscem lokalizacji gniazda"], c:[0] },
+
+/* ZESTAW 3 · TEST 2 · Grupy specjalistyczne i KSRG */
+{ id:448, z:3, dz:26, q:"Szczegółowy zakres obowiązków grup ratownictwa specjalistycznego określają zatwierdzone przez Komendanta Głównego PSP:", a:[
+  "standardowe zasady postępowania...",
+  "zasady organizacji ratownictwa...",
+  "zarządzenia w sprawie organizacji ratownictwa...",
+  "wytyczne KG PSP"], c:[1] },
+{ id:449, z:3, dz:26, q:"Kto nadzoruje na poziomie centralnym KSRG?", a:[
+  "Minister Spraw Wewnętrznych i Administracji",
+  "Komendant Główny PSP",
+  "Premier",
+  "Wojewoda"], c:[0],
+  note:"Art. 14 ustawy o ochronie przeciwpożarowej: nadzór nad KSRG pełni minister właściwy do spraw wewnętrznych. KG PSP koordynuje funkcjonowanie na obszarze kraju. Na zdjęciu błędnie podkreślono B." },
+{ id:450, z:3, dz:26, q:"Zdarzenie wynikające z rozwoju cywilizacyjnego i naturalnych praw przyrody, niebędące pożarem ani klęską żywiołową, stanowiące zagrożenie dla życia, zdrowia, mienia lub środowiska, którego usunięcie nie wymaga nadzwyczajnych środków, to:", a:[
+  "walka z innymi klęskami żywiołowymi",
+  "inne miejscowe zagrożenie",
+  "specjalistyczne czynności ratownicze",
+  "działania ratownicze"], c:[1] },
+{ id:451, z:3, dz:26, q:"Ile grup SGRChem-Ekol występuje na Mazowszu?", a:[
+  "5",
+  "6",
+  "7",
+  "8"], c:[1],
+  note:"6 wg arkusza szkoleniowego; liczba grup może zmieniać się w czasie, nie potwierdzono jej aktualności." },
+{ id:452, z:3, dz:26, q:"Wojewódzki odwód operacyjny to:", a:[
+  "siły i środki wyznaczone z poziomu całego kraju",
+  "siły i środki wydzielone z poziomów powiatowych",
+  "siły i środki wydzielone do pomocy z innych służb współdziałających",
+  "wyznaczona kadra oficerska z poziomu wojewódzkiego"], c:[1] },
+{ id:453, z:3, dz:26, q:"Osobą, która może udzielać informacji w imieniu komendanta powiatowego/miejskiego PSP, jest:", a:[
+  "szef sztabu",
+  "oficer prasowy",
+  "strażak prasowy",
+  "komunikator wiodący"], c:[1] },
+{ id:454, z:3, dz:26, q:"Kto w Polsce odpowiada za organizację ochrony przeciwpożarowej?", a:[
+  "Minister Spraw Wewnętrznych i Administracji",
+  "Komendant Główny Policji",
+  "Minister Obrony Narodowej"], c:[0] },
+{ id:455, z:3, dz:26, q:"W którym roku, na mocy ustawy o ochronie przeciwpożarowej, powołano KSRG?", a:[
+  "1991",
+  "1995",
+  "1999"], c:[1],
+  note:"Ustawa z 1991 r.; system rozpoczął funkcjonowanie w 1995 r." },
+{ id:456, z:3, dz:26, q:"Na jakich poziomach zorganizowany jest KSRG, aby zapewnić jego ciągłość działania?", a:[
+  "powiatowym, wojewódzkim, centralnym/kraju",
+  "sołeckim, gminnym, międzymiastowym",
+  "wojewódzkim, transgranicznym, międzynarodowym"], c:[0] },
+{ id:457, z:3, dz:26, q:"System KSRG skupia ponadto inspekcje, instytucje i podmioty, które dobrowolnie zgodziły się współdziałać w akcjach ratowniczych, czyli:", a:[
+  "Policję, ZHP, WOPR, TOPR",
+  "Akademickie Stowarzyszenie Wód Geotermalnych, Gminne Ośrodki Pomocy",
+  "Koło Pszczelarskie, Miejską Bibliotekę Publiczną, Koło Entuzjastów Indian Południowoamerykańskich"], c:[0] },
+
+/* ZESTAW 3 · TEST 2 · Teren akcji ratowniczej */
+{ id:458, z:3, dz:27, q:"W jakiej minimalnej odległości należy ustawić znaki ostrzegawcze przed pojazdem ratowniczym na drodze z dozwoloną prędkością do 50 km/h?", a:[
+  "30–50 m",
+  "10 m",
+  "50–100 m",
+  "tuż za pojazdem"], c:[3] },
+{ id:459, z:3, dz:27, q:"Zdarzenie, w którym liczba poszkodowanych – czerwonych jest większa niż jeden, ale nie przekracza liczby ratowników, to:", a:[
+  "zdarzenie mnogie",
+  "zdarzenie masowe",
+  "mieszane",
+  "zdarzenie pojedyncze"], c:[0] },
+{ id:460, z:3, dz:27, q:"Czy podczas kierowania ruchem strażak może poruszać się po skrzyżowaniu:", a:[
+  "tak, może poruszać się po skrzyżowaniu w sposób nieograniczony",
+  "tak, nie zmieniając jednak pozycji ciała w stosunku do obowiązującego w danym czasie kierunku ruchu",
+  "nie, nie może poruszać się po skrzyżowaniu w sposób nieograniczony",
+  "tylko policja drogowa może poruszać się po skrzyżowaniu w czasie kierowania ruchem"], c:[1] },
+{ id:461, z:3, dz:27, multi:true, q:"Na drogach podczas działań RT w pojeździe ratowniczym należy:", a:[
+  "mieć włączone jedynie światła mijania",
+  "mieć włączone światła mijania i sygnalizację świetlną",
+  "mieć włączone światła mijania, sygnalizację świetlną i sygnalizację dźwiękową",
+  "zabezpieczyć pojazd i strefę działań stożkami i znakami ostrzegawczymi"], c:[1,3] },
+{ id:462, z:3, dz:27, q:"Sygnał akustyczny – modulowany dźwięk syreny w okresie trzech minut świadczy o:", a:[
+  "Ogłoszeniu alarmu",
+  "Odwołaniu alarmu",
+  "Przygotowaniu do nadania właściwego sygnału"], c:[0] },
+{ id:463, z:3, dz:27, q:"Która kolejność postępowania jest prawidłowa?", a:[
+  "dojazd, rozpoznanie, zabezpieczenie, ewakuacja",
+  "dojazd, zabezpieczenie, rozpoznanie, ewakuacja",
+  "dojazd, rozpoznanie, ewakuacja, zabezpieczenie"], c:[0] },
+{ id:464, z:3, dz:27, q:"W jakiej odległości od pojazdu należy ustawić znaki ostrzegawcze na drodze z ograniczeniem prędkości do 90 km/h?", a:[
+  "50 m",
+  "30-50 m",
+  "50-100 m"], c:[1] },
+{ id:465, z:3, dz:27, open:true, q:"Podaj zalecaną minimalną odległość pojazdu ratowniczego od uszkodzonego pojazdu, z którego ewakuowana jest osoba poszkodowana (bez dodatkowych zagrożeń).", model:[
+  "10 m (wg arkusza)."] },
+{ id:466, z:3, dz:27, q:"Zdarzenie, w którym liczba poszkodowanych – czerwonych przekracza liczbę ratowników to:", a:[
+  "Zdarzenie mnogie",
+  "Zdarzenie masowe",
+  "Zdarzenie pojedyncze."], c:[1] },
+{ id:467, z:3, dz:27, q:"Jakim sprzętem należy wyznaczać strefę w kontakcie z osobami postronnymi?", a:[
+  "Pachołki",
+  "Znaki",
+  "Taśma."], c:[2] },
+{ id:468, z:3, dz:27, q:"Która z poniższych stref akcji ratowniczej nazywana jest „strefą czerwoną”?", a:[
+  "Strefa o promieniu 5 m wokół pojazdów wypadkowych, gdzie prowadzone są działania ratownicze",
+  "Strefa o promieniu 10 m wokół pojazdów wypadkowych, gdzie znajduje się pole sprzętowe",
+  "Strefa o promieniu 20 m wokół pojazdów wypadkowych, gdzie znajduje się pojazd pożarniczy."], c:[0] },
+{ id:469, z:3, dz:27, q:"KDR nie może:", a:[
+  "wstrzymać ruchu lądowego",
+  "wstrzymać ruchu powietrznego",
+  "przejąć mienia"], c:[1] },
+{ id:470, z:3, dz:27, multi:true, q:"Podział terenu na strefy działań i ustawienia pojazdu: odległości od uszkodzonego pojazdu to:", a:[
+  "5 m, 10 m",
+  "10 m, 15 m",
+  "minimum 10 m",
+  "nie stosujemy tej zasady przy zdarzeniach z transportem materiałów wybuchowych"], c:[0,2,3],
+  note:"Wg podkreśleń na zdjęciu A,C,D; pytanie wielokrotne." },
+{ id:471, z:3, dz:27, q:"Kierowaniu interwencyjnemu podlegają siły nieprzekraczające wielkością:", a:[
+  "plutonu",
+  "kompanii",
+  "batalionu",
+  "sekcji"], c:[1],
+  note:"Dz.U. 2026 poz. 872, § 23." },
+{ id:472, z:3, dz:27, q:"Której z poniższych osób KDR nie może przekazać terenu, obiektu lub mienia objętego działaniem ratowniczym?", a:[
+  "zarządcy",
+  "użytkownikowi",
+  "osobie postronnej",
+  "Policji"], c:[2] },
+{ id:473, z:3, dz:27, q:"Kierujący działaniami ratowniczymi na poziomie interwencyjnym:", a:[
+  "może powołać sztab",
+  "nie może powołać sztabu, gdyż siły i środki są zbyt małe",
+  "jest zobowiązany powołać sztab",
+  "może powołać sztab tylko na poziomie taktycznym i strategicznym"], c:[0],
+  note:"Dz.U. 2026 poz. 872, § 29." },
+{ id:474, z:3, dz:27, q:"Ewakuacja to:", a:[
+  "zorganizowane działania mające na celu wyprowadzenie ludzi, zwierząt lub mienia ruchomego ze strefy zagrożonej, podejmowane po otrzymaniu sygnału o zagrożeniu",
+  "forma działań polegająca na niesieniu pomocy w sytuacjach bezpośredniego zagrożenia życia i zdrowia ludzi, zwierząt oraz zagrożonego mienia",
+  "zorganizowane i ciągłe działanie prowadzące do uzyskania informacji co do zagrożenia ludzi, zwierząt oraz mienia",
+  "zebranie informacji dotyczących liczby osób, które powinny być ewakuowane"], c:[0] },
+{ id:475, z:3, dz:27, q:"Kierowanie interwencyjne realizowane jest:", a:[
+  "w strefie działań",
+  "na granicy strefy działań",
+  "poza strefą działań"], c:[0],
+  note:"Aktualnie: w strefie zagrożenia lub w strefie działań ratowniczych (§ 23)." },
+{ id:476, z:3, dz:27, q:"Kto jest zobowiązany przejąć kierowanie interwencyjne spośród wymienionych?", a:[
+  "dowódca JRG",
+  "komendant powiatowy",
+  "komendant miejski"], c:[0],
+  note:"Zgodnie z hierarchią § 24; pytanie dotyczy wymienionych osób." },
+{ id:477, z:3, dz:27, q:"Kierowanie interwencyjne polega w szczególności na:", a:[
+  "ocenie zagrożenia przez ustalenie jego charakteru i prognozowanie rozwoju",
+  "wyznaczeniu miejsca kierowania działaniami ratowniczymi",
+  "ustaleniu rodzaju zagrożeń oraz wyznaczeniu strefy zagrożenia"], c:[2],
+  note:"Dz.U. 2026 poz. 872, § 27." },
+{ id:478, z:3, dz:27, q:"KDR w czasie przejęcia mienia w użytkowanie nie wymaga:", a:[
+  "pokwitowania",
+  "wylegitymowania się funkcjonariusza",
+  "określenia czasu, na jaki będzie przejęty sprzęt"], c:[2],
+  note:"Klucz z arkusza; pytanie dotyczy formalności przejęcia." },
+{ id:479, z:3, dz:27, q:"Jednym ze sposobów ewakuacji osób z dysfunkcją narządów ruchu przez jednego ratownika jest:", a:[
+  "chwyt kończynowy",
+  "chwyt kołyskowy",
+  "chwyt huśtawkowy",
+  "transport za pomocą noszy"], c:[1] },
+{ id:480, z:3, dz:27, q:"Z którego dnia i roku jest rozporządzenie MSWiA w sprawie kierowania ruchem drogowym?", a:[
+  "24 sierpnia 1991 r.",
+  "6 lipca 2010 r.",
+  "10 października 2008 r."], c:[1],
+  note:"Tekst jednolity Dz.U. 2023 poz. 1101." },
+{ id:481, z:3, dz:27, q:"Kto nie może kierować ruchem podczas działań ratowniczych?", a:[
+  "policjant",
+  "strażak",
+  "pracownik budowlany bez uprawnień"], c:[2] },
+{ id:482, z:3, dz:27, q:"Jaką komendę przedstawia policjant z ręką uniesioną w górę na obrazku?", a:[
+  "uwaga (przed wykonaniem zmiany ruchu)",
+  "pojazdy w lewej strony mogą jechać",
+  "pojazdy mogą jechać w prawo"], c:[0] },
+{ id:483, z:3, dz:27, q:"Kto może wydać uprawnienia do kierowania ruchem?", a:[
+  "urząd miasta",
+  "funkcjonariusz Policji",
+  "Wojewódzki Ośrodek Ruchu Drogowego"], c:[2],
+  note:"Dotyczy szkolenia i zaświadczeń dla grup, które ich wymagają." },
+{ id:484, z:3, dz:27, q:"Jeżeli do skrzyżowania zbliża się pojazd uprzywilejowany, kierujący ruchem powinien:", a:[
+  "zejść ze skrzyżowania",
+  "unieść rękę do góry",
+  "zapewnić mu bezpieczny przejazd przez zatrzymanie całego ruchu pojazdów i pieszych"], c:[2] },
+{ id:485, z:3, dz:27, q:"Kierujący ruchem powinien wejść na skrzyżowanie w taki sposób, aby:", a:[
+  "być widocznym dla wszystkich uczestników ruchu, nie zakłócając ruchu pojazdów i pieszych",
+  "być widocznym dla wszystkich uczestników ruchu, wprowadzając jednocześnie zmiany poruszania się pojazdów",
+  "nie być widocznym dla wszystkich uczestników ruchu, nie zakłócając ruchu pojazdów i pieszych"], c:[0] },
+{ id:486, z:3, dz:27, q:"Dłoń podniesiona powyżej głowy kierującego ruchem, stojącego przodem do kierunku ruchu, oznacza:", a:[
+  "odpowiednio czerwone światło",
+  "odpowiednio żółte światło",
+  "odpowiednio czerwone i żółte światło"], c:[2],
+  note:"Dla kierunku, dla którego ruch był zamknięty – zapowiedź zezwolenia; odpowiednik czerwonego i żółtego." },
+{ id:487, z:3, dz:27, q:"Czy linia barków wskazuje otwarty kierunek ruchu?", a:[
+  "nie",
+  "tak",
+  "tak, ale musi wystąpić ruch „upewniający” kierującego ruchem"], c:[1] },
+{ id:488, z:3, dz:27, q:"Czy strażak PSP może zatrzymać pojazd do kontroli w celu wylegitymowania kierującego?", a:[
+  "tak",
+  "nie",
+  "tylko w obrębie prowadzonych działań"], c:[1],
+  note:"Uprawnienie do kierowania ruchem nie jest uprawnieniem do kontroli drogowej." },
+{ id:489, z:3, dz:27, q:"Czy strażak jest zobowiązany do posiadania tarczy ostrzegawczej w celu kierowania ruchem drogowym?", a:[
+  "nie",
+  "tak",
+  "nie, bo ma odblaski na rękawicach"], c:[1],
+  note:"Według § 4 ust. 1 rozporządzenia w sprawie kierowania ruchem (Dz.U. 2023 poz. 1101) tarcza jest elementem wyposażenia do dawania sygnałów; w warunkach niedostatecznej widoczności może być zastąpiona odpowiednią latarką. Pytanie uproszczone." },
+{ id:490, z:3, dz:27, q:"Strażak ubrany w spodnie i buty koszarowe, koszulę służbową oraz czapkę służbową letnią może kierować ruchem na miejscu zdarzenia?", a:[
+  "tak, ale musi mieć gwizdek",
+  "tak, musi być widoczny oraz jest zobowiązany do posiadania tarczy ostrzegawczej",
+  "nie"], c:[2],
+  note:"Potwierdzono: § 7 ust. 4 rozporządzenia w sprawie kierowania ruchem drogowym, Dz.U. 2023 poz. 1101 – wymagane ubranie specjalne." },
+{ id:491, z:3, dz:27, q:"Kierujący ruchem wyciąga poziomo obie ręce w bok na wysokość barków, prawą ręką wykonuje ruch łukiem przed sobą, lewą zgina w łokciu i kieruje za siebie, po czym obie ręce opuszcza. Co to oznacza?", a:[
+  "nie ma takiego znaku",
+  "jest taki znak, lecz nie wolno go wykonywać w PSP",
+  "jest to ruch ponaglający"], c:[2],
+  note:"Opis skrócony dla czytelności." },
+{ id:492, z:3, dz:27, q:"Czy kierujący autobusem szkolnym w miejscach postoju związanych z wsiadaniem lub wysiadaniem dzieci może kierować ruchem?", a:[
+  "tak",
+  "nie",
+  "nie, ponieważ nie jest funkcjonariuszem"], c:[0],
+  note:"Przy spełnieniu wymaganych warunków i uprawnień." },
+
+/* ZESTAW 3 · TEST 2 · Ratownictwo chemiczne, ekologiczne, ADR i pomiary */
+{ id:493, z:3, dz:28, q:"Określenie kształtu zbiornika słowem „kuferkowy” odnosi się do:", a:[
+  "zbiornika wolnostojącego z substancją niebezpieczną",
+  "rodzaju cysterny paliwowej",
+  "dużego pojemnika do przewozu luzem",
+  "kanistra"], c:[1] },
+{ id:494, z:3, dz:28, q:"W dokumentacji przewozowej towarów niebezpiecznych nie wymaga się:", a:[
+  "karty charakterystyki substancji",
+  "instrukcji pisemnej",
+  "na terenie kraju listu przewozowego",
+  "w przypadku wyjazdu samochodu zgodnego z ADR z Polski do Holandii sporządzenia dokumentacji w języku urzędowym ADR, np. francuskim"], c:[0],
+  note:"W arkuszu zbiorczym i na zdjęciu A; w PDF ADR (4) D. A – karta charakterystyki nie jest standardowym dokumentem przewozowym ADR. D także sformułowano nieprecyzyjnie." },
+{ id:495, z:3, dz:28, q:"Pojęcie absorpcja dotyczy:", a:[
+  "objętościowego pochłaniania substancji",
+  "powierzchniowego pochłaniania substancji",
+  "objętościowej i powierzchniowej kondensacji substancji",
+  "sublimacji substancji"], c:[0] },
+{ id:496, z:3, dz:28, q:"Sprzęt dozymetryczny służący do pomiaru dawki po włączeniu i ustabilizowaniu powinien wskazywać moc dawki:", a:[
+  "0 μSv/h",
+  "0,05–0,13 μSv/h",
+  "do 100 μSv/h",
+  "0,05–0,13 mSv/h"], c:[1] },
+{ id:497, z:3, dz:28, q:"Które promieniowanie ma najkrótszy zasięg:", a:[
+  "alfa",
+  "beta",
+  "gamma",
+  "rentgenowskie"], c:[0] },
+{ id:498, z:3, dz:28, q:"Nr zagrożenia 30 na pomarańczowej tablicy pojazdu oznacza:", a:[
+  "ciecz łatwopalną, np. benzynę",
+  "ciecz łatwopalną, np. olej napędowy",
+  "gaz palny",
+  "materiał niebezpieczny – należy wyznaczyć strefę awaryjną i kontrolowaną"], c:[1],
+  note:"Nr 30 oznacza ciecz zapalną w rozumieniu ADR; przykład oleju napędowego odpowiada szkolnemu kluczowi." },
+{ id:499, z:3, dz:28, multi:true, q:"Pokrycie rozlewu substancji ropopochodnych pianą gaśniczą ma na celu:", a:[
+  "obniżenie procesu parowania lotnych związków mogących spowodować pożar",
+  "absorpcję substancji ropopochodnej",
+  "ograniczenie dostępu tlenu",
+  "zmniejszenie ryzyka powstania zapłonu mieszaniny paliwowo-powietrznej"], c:[0,2,3] },
+{ id:500, z:3, dz:28, q:"Straż Pożarna podczas transportu materiałów niebezpiecznych poza działaniami ratowniczymi:", a:[
+  "podlega przepisom ADR",
+  "nie podlega przepisom ADR",
+  "podlega częściowym przepisom ADR",
+  "straż pożarna może przewozić niektóre materiały niebezpieczne w takich ilościach, aby nie podlegały przepisom ADR"], c:[0] },
+{ id:501, z:3, dz:28, multi:true, q:"Co oznacza piktogram CLP GHS08 (sylwetka człowieka z gwiazdą na klatce piersiowej)?", a:[
+  "produkt poważnie zagrażający zdrowiu",
+  "produkt działający drażniąco na skórę",
+  "produkt o działaniu mutagennym",
+  "produkt o działaniu rakotwórczym"], c:[0,2,3] },
+{ id:502, z:3, dz:28, q:"Co oznacza skrót DPPL?", a:[
+  "Zbiornik z substancją niebezpieczną",
+  "Rodzaj cysterny",
+  "Duży pojemnik do przewozu luzem",
+  "Materiał, z którego wykonano sztywną zaporę pompową"], c:[2] },
+{ id:503, z:3, dz:28, q:"Co oznacza znak ADR LQ (kwadrat ustawiony na wierzchołku, czarne górne i dolne pole)?", a:[
+  "Jest stosowany tylko na DPPL-ach",
+  "Oznacza przewóz towarów niebezpiecznych w ilościach ograniczonych",
+  "Oznacza towar klasy 1.4",
+  "Stosuje się jako nalepkę określającą drugą klasę niebezpieczeństwa dla materiału"], c:[1],
+  note:"W zdjęciu występuje osobny znak klasy 3; zachowano dwa różne pytania o symbole." },
+{ id:504, z:3, dz:28, q:"Straż Pożarna podczas prowadzenia działań ratunkowych polegających na transporcie towarów niebezpiecznych:", a:[
+  "Podlega przepisom ADR",
+  "Nie podlega przepisom ADR",
+  "Podlega częściowym przepisom ADR",
+  "Straż pożarna nie przewozi materiałów w takich ilościach aby podlegały przepisom ADR"], c:[1] },
+{ id:505, z:3, dz:28, q:"Co oznaczają czerwone nalepki ADR z płomieniem i cyfrą 3?", a:[
+  "Ciecz palną (materiał ciekły zapalny klasy 3)",
+  "Gaz łatwopalny",
+  "Materiał ciekły",
+  "W cysternie / systemie: olej napędowy i benzynę"], c:[0] },
+{ id:506, z:3, dz:28, q:"Pojazd cysterna przewożący jedną substancję niebezpieczną np. benzynę, powinien być oznaczony pomarańczowymi tablicami z nr UN:", a:[
+  "Z przodu i z tyłu pojazdu",
+  "Z przodu pojazdu",
+  "Z tyłu pojazdu",
+  "Z przodu, z tyłu i z boku na każdej grodzi"], c:[0] },
+{ id:507, z:3, dz:28, q:"Pojazd cysterna przewożący dwie różne ciecze palne oznacza się z przodu i z tyłu pojazdu:", a:[
+  "Pomarańczowymi tablicami bez numeru UN",
+  "Pomarańczowymi tablicami z numerem UN",
+  "Nie wymaga się pomarańczowych tablic",
+  "Zabrania się przewożenia dwóch różnych cieczy palnych"], c:[0] },
+{ id:508, z:3, dz:28, q:"Nr zagrożenia 33 na pomarańczowej tablicy pojazdu oznacza:", a:[
+  "Ciecz łatwopalną (materiał ciekły bardzo łatwo zapalny)",
+  "Ciecz palną",
+  "Gaz palny",
+  "Materiał niebezpieczny należy wyznaczyć strefę awaryjną i kontrolowaną"], c:[0] },
+{ id:509, z:3, dz:28, q:"W przypadku transportu międzynarodowego towarów niebezpiecznych dokumenty powinny być sporządzone w językach:", a:[
+  "Urzędowym ADR i urzędowym nadawcy (tylko w języku nadawcy jeżeli jest taki sam jak język urzędowy ADR)",
+  "W języku odbiorcy",
+  "W języku przewoźnika"], c:[0] },
+{ id:510, z:3, dz:28, q:"Urządzenia pomiarowe wskazują 1,9 % zawartości tlenu w powietrzu. W takiej sytuacji powinno używać się sprzętu:", a:[
+  "Filtropochłaniającego",
+  "Filtropochłaniającego oraz miernika aby kontrolować ilość tlenu powyżej 1,7% zawartości tlenu",
+  "Ochrony dróg oddechowych (izolującego sprzętu ochrony układu oddechowego – aparatów powietrznych)"], c:[2],
+  note:"W tak silnie niedotlenionej atmosferze nie stosuje się sprzętu filtrującego; konieczny sprzęt izolujący i procedury właściwe dla działań PSP." },
+{ id:511, z:3, dz:28, q:"Co oznacza piktogram CLP GHS03 (płomień nad okręgiem)?", a:[
+  "Materiał palny",
+  "Materiał utleniający",
+  "Materiał wybuchowy"], c:[1] },
+{ id:512, z:3, dz:28, q:"Podział towarów niebezpiecznych na klasy wg przepisów o transporcie drogowym określa:", a:[
+  "RID",
+  "ADR",
+  "Kodeks Ruchu Drogowego"], c:[1] },
+{ id:513, z:3, dz:28, q:"Terminem substancje samoreaktywne określamy:", a:[
+  "Nadtlenki organiczne",
+  "Materiały utleniające podtrzymujące palenie",
+  "Materiały podatne na samorzutny rozkład"], c:[2] },
+{ id:514, z:3, dz:28, q:"Źródłem promieniowania jonizującego mogą być przede wszystkim:", a:[
+  "Urządzenia medyczne do dezynfekcji",
+  "Substancje toksyczne i wybuchowe",
+  "Materiały promieniotwórcze"], c:[2] },
+{ id:515, z:3, dz:28, q:"Dekontaminacja ubrania gazoszczelnego to:", a:[
+  "Zabiegi mające na celu usunięcie z powierzchni lub struktury wewnętrznej materiału związków chemicznych",
+  "Usunięcie nieszczelności w ubraniu gazoszczelnym",
+  "Odkażenie ratownika w stopniu umożliwiającym mu bezpieczne wyjście do II strefy"], c:[0] },
+{ id:516, z:3, dz:28, q:"Dekontaminację wstępną sprzętu użytego podczas akcji ratownictwa chemicznego wykonujemy:", a:[
+  "Po przyjeździe do jednostki",
+  "Na miejscu prowadzonych działań",
+  "Częściowo na miejscu prowadzonych działań, częściowo po przyjeździe do jednostki"], c:[1] },
+{ id:517, z:3, dz:28, q:"Punkt dekontaminacji wstępnej znajduje się:", a:[
+  "W bezpośrednim miejscu prowadzonych działań (tj. w strefie I)",
+  "W strefie II na pograniczu strefy I",
+  "W dowolnym miejscu strefy II / III"], c:[1] },
+{ id:518, z:3, dz:28, q:"Podstawowe metody dekontaminacji wstępnej to:", a:[
+  "Degradacja",
+  "Rozcieńczenie",
+  "Spalanie"], c:[1] },
+{ id:519, z:3, dz:28, q:"Nalepka zgodnie z przepisami ADR dla gazów niepalnych i nietrujących ma kolor:", a:[
+  "Biały",
+  "Zielony",
+  "Niebieski"], c:[1] },
+{ id:520, z:3, dz:28, q:"Numer rozpoznawczy rodzaju niebezpieczeństwa składa się z:", a:[
+  "Tylko dwóch cyfr",
+  "Dwóch lub trzech cyfr",
+  "Z czterech cyfr"], c:[1] },
+{ id:521, z:3, dz:28, q:"W razie wycieku z cysterny nieznanej substancji przed przystąpieniem do uszczelnienia w pierwszej kolejności należy:", a:[
+  "Zabezpieczyć teren wokół cysterny przez podanie piany średniej",
+  "Przeprowadzić rozpoznanie i określić wyciekającą substancję",
+  "Niezwłocznie przystąpić do rozłączania składu pociągu"], c:[1] },
+{ id:522, z:3, dz:28, q:"Kurtyny wodne sprawia się na teren akcji ratownictwa chemicznego w celu:", a:[
+  "Przeprowadzenia dekontaminacji",
+  "Opłukania terenu skażonego",
+  "Związania lub rozpuszczenia par i gazów, co zwalnia przemieszczanie się obłoku gazowego"], c:[2] },
+{ id:523, z:3, dz:28, q:"W trakcie rozpoznania w zakładzie przemysłowym widzisz wyciek z rurociągu oznaczonym wg zasad kolorem fioletowym. Uznasz że masz do czynienia z:", a:[
+  "Gorącym olejem hydraulicznym",
+  "Parą wodną",
+  "Z substancją żrącą"], c:[2] },
+{ id:524, z:3, dz:28, open:true, q:"Podaj wstępne minimalne wielkości stref dla klas ADR 8, 2.3 i 4.1.", model:[
+  "Wg arkusza: klasa 8 – 50 m; klasa 2.3 – 200 m; klasa 4.1 – 50 m."],
+  note:"Wartości wymagają potwierdzenia według aktualnych zasad i rodzaju uwolnienia; nie są uniwersalnymi odległościami." },
+{ id:525, z:3, dz:28, q:"Podczas rozpoznania wewnątrz obiektu z materiałem klasy 7 miernik wskazuje moc dawki 1,2 µSv/h. Co to oznacza?", a:[
+  "Granicę strefy zagrożenia mogą stanowić ściany pomieszczenia w którym znajduje się materiał niebezpieczny.",
+  "Wystarczająca wielkość strefy bezpiecznej wynosić będzie 50 m od materiału niebezpiecznego.",
+  "Należy wyznaczyć wielkość strefy poniżej 100 µSv/h."], c:[0],
+  note:"Klucz dla 1,2 µSv/h. Na zdjęciu widnieje 112 µSv/h, więc zachowano dwa warianty. Sama wartość nie wystarcza do wyznaczenia strefy w praktyce." },
+{ id:526, z:3, dz:28, q:"Butle z acetylenem mają kolor?", a:[
+  "Granatowy",
+  "Kasztanowy",
+  "Ciemno-zielony / szary"], c:[1] },
+{ id:527, z:3, dz:28, q:"Pojęcie sorpcja dotyczy:", a:[
+  "Objętościowego zatrzymywania substancji",
+  "Powierzchniowego zatrzymywania substancji",
+  "Objętościowego i powierzchniowego zatrzymywania substancji"], c:[2] },
+{ id:528, z:3, dz:28, open:true, q:"Podaj numer rozpoznawczy zagrożenia dla gazu toksycznego i żrącego.", model:[
+  "268 (wg klucza)."] },
+{ id:529, z:3, dz:28, q:"W jednostce transportującej materiał niebezpieczny zgodnie z ADR powinien być dokument zwany:", a:[
+  "Karta charakterystyki materiału niebezpiecznego w języku urzędowym.",
+  "Karta oznaczeń CLP",
+  "List przewozowy."], c:[2] },
+{ id:530, z:3, dz:28, q:"1% objętościowy wyrażony w PPM to:", a:[
+  "1000 PPM",
+  "10000 PPM",
+  "100000 PPM",
+  "9500 PPM"], c:[1] },
+{ id:531, z:3, dz:28, q:"Jaki wpływ na wiarygodność pomiaru elektronicznymi przyrządami ma stężenie tlenu w powietrzu?", a:[
+  "tylko przy zbyt małym stężeniu tlenu urządzenia mogą działać niepoprawnie.",
+  "tylko przy zbyt dużym stężeniu tlenu urządzenia mogą działać niepoprawnie.",
+  "przy zbyt małym i przy zbyt dużym stężeniu tlenu urządzenia mogą działać niepoprawnie.",
+  "stężenie tlenu nie wpływa ujemnie na pomiary dokonywane elektronicznymi urządzeniami"], c:[2] },
+{ id:532, z:3, dz:28, q:"Która z poniższych zasad prowadzenia pomiarów jest prawidłowa?", a:[
+  "elektroniczne urządzenia pomiarowe powinny być włączane i wyłączane w strefie zagrożenia.",
+  "elektroniczne urządzenia pomiarowe powinny być włączane poza strefą i wyłączane w strefie zagrożenia.",
+  "elektroniczne urządzenia pomiarowe powinny być włączane w strefie i wyłączane poza strefą zagrożenia.",
+  "elektroniczne urządzenia pomiarowe powinny być włączane i wyłączane poza strefą zagrożenia."], c:[3] },
+{ id:533, z:3, dz:28, q:"Jakiej wartości progowej dotyczy następująca definicja? „Jest to stężenie, które nie może być w środowisku pracy przekroczone w żadnym momencie.”", a:[
+  "NDS.",
+  "NDSCh.",
+  "NDSP.",
+  "Żadna z powyższych wartości progowych nie jest definiowana w ten sposób."], c:[2] },
+{ id:534, z:3, dz:28, q:"Jakiej wartości progowej dotyczy następująca definicja? „Jest to wartość średnia, która nie powinna spowodować ujemnych zmian w stanie zdrowia pracownika oraz w stanie zdrowia jego przyszłych pokoleń, jeżeli utrzymuje się w środowisku pracy nie dłużej niż 60 minut.”", a:[
+  "NDS.",
+  "NDSCh.",
+  "NDSP.",
+  "Żadna z powyższych wartości progowych nie jest definiowana w ten sposób."], c:[3] },
+{ id:535, z:3, dz:28, q:"Metoda katalityczna stosowana jest do pomiarów:", a:[
+  "gazów toksycznych",
+  "gazów palnych",
+  "odczynu roztworu pH",
+  "promieniowania jonizującego"], c:[1] },
+{ id:536, z:3, dz:28, q:"Alarm wysoki w eksplozymetrach jest określony przez producenta urządzenia i wynosi najczęściej:", a:[
+  "10% DGW",
+  "20% DGW",
+  "40% DGW",
+  "100% DGW."], c:[2],
+  note:"Wg klucza C (40% DGW); próg zależy od producenta i konfiguracji." },
+{ id:537, z:3, dz:28, q:"Zawartość jednostki objętości związku powietrza - 1ppm w objętości 1m3 to:", a:[
+  "1mm3",
+  "1cm3",
+  "1dm3",
+  "1mm2"], c:[1] },
+{ id:538, z:3, dz:28, q:"Pirometr służy do określenia:", a:[
+  "siły wiatru",
+  "wilgotności",
+  "temperatury",
+  "wielkości opadów atmosferycznych"], c:[2] },
+{ id:539, z:3, dz:28, q:"Licznik Geigera-Mullera służy do odczytu:", a:[
+  "stężenia par i gazów",
+  "poziomu toksyczności",
+  "promieniowania",
+  "mocy fali uderzeniowej"], c:[2] },
+{ id:540, z:3, dz:28, multi:true, q:"Do czego służą eksplozymetry:", a:[
+  "służą do wykrywania i oznaczania stężenia gazów wybuchowych",
+  "służą do określenia wartości procentowej dolnej granicy wybuchowości",
+  "służą do monitorowania atmosfery pod kątem występowania gazów palnych",
+  "służą między innymi do określenia stężenia tlenu"], c:[0,1,2],
+  note:"Scalono z pytaniem 5 o eksplozymetry z arkusza przyrządów; pełniejszy wariant wielokrotnego wyboru." },
+{ id:541, z:3, dz:28, q:"Neutralizacja jest to:", a:[
+  "pochłanianie rozlanych cieczy i innych substancji niebezpiecznych przez ciała porowate",
+  "chemiczny proces zobojętniania chemicznie aktywnych substancji niebezpiecznych",
+  "proces dyfuzyjnego przenikania składnika jednej fazy w głąb drugiej, zachodzący podczas bezpośredniego zetknięcia obu faz"], c:[1] },
+{ id:542, z:3, dz:28, q:"Podstawowym zadaniem dyspergentów:", a:[
+  "jest zredukowanie sił międzyfazowych istniejących pomiędzy cieczą a wodą",
+  "wchłanianie zneutralizowanego medium",
+  "zobojętnienie substancji niebezpiecznej"], c:[0] },
+{ id:543, z:3, dz:28, q:"Piasek, pumeks, wełna mineralna należą do grupy sorbentów pochodzenia:", a:[
+  "organicznego",
+  "nieorganicznego",
+  "chemicznego"], c:[1] },
+{ id:544, z:3, dz:28, q:"Neutralizację substancji prowadzi się za pomocą:", a:[
+  "wody",
+  "związków chemicznych",
+  "sorbentów"], c:[1] },
+{ id:545, z:3, dz:28, q:"Włókna nylonowe, pianki, słoma, siano należą do grupy sorbentów pochodzenia:", a:[
+  "organicznego",
+  "nieorganicznego",
+  "chemicznego"], c:[0] },
+{ id:546, z:3, dz:28, multi:true, q:"Co przedstawiają czerwone nalepki ADR z płomieniem, odpowiednio z cyframi 2 i 3?", a:[
+  "ciecz palna",
+  "gaz palny",
+  "materiał ciekły",
+  "w cysternie: olej napędowy i benzyna"], c:[0,1] },
+{ id:547, z:3, dz:28, q:"Podczas rozpoznania wewnątrz obiektu z materiałem klasy 7 miernik wskazuje 112 µSv/h. Co to oznacza?", a:[
+  "Granicę strefy zagrożenia mogą stanowić ściany pomieszczenia w którym znajduje się materiałniebezpieczny.",
+  "Wystarczająca wielkość strefy bezpiecznej wynosić będzie 50 m od materiału niebezpiecznego.",
+  "Należy wyznaczyć wielkość strefy poniżej 100 μSv/h."], c:[2],
+  note:"Wersja ze zdjęcia; odrębna od 1,2 µSv/h. Granicę strefy ustala się według aktualnych zasad i pomiarów. Podstawa weryfikacji i uwagi Materiał oparty na dotychczasowym arkuszu oraz 30 dodatkowych zdjęciach IMG_4666–4695. Porównano treść pytań, nie tylko litery odpowiedzi. Zdjęcia z niepełnymi, rozmytymi fragmentami (m.in. górny fragment IMG_4667 i końcówka IMG_4683) nie pozwalają odtworzyć pełnej treści każdego pytania. Nie uzupełniano ich zgadywaniem. Wybrane źródła sprawdzające: KSRG: Dz.U. 2026 poz. 872, https://eli.gov.pl/eli/DU/2026/872/ogl/pol BHP PSP: Dz.U. 2021 poz. 1681, https://eli.gov.pl/api/acts/DU/2021/1681/text.html Kierowanie ruchem: Dz.U. 2023 poz. 1101, https://eli.gov.pl/api/acts/DU/2023/1101/text.html KG PSP – zasady organizacji ratownictwa: https://www.gov.pl/web/kgpsp/zasady-ksrg KG PSP – ceremoniał pożarniczy: https://www.gov.pl/web/kgpsp/ceremonial-pozarniczy" },
+
+/* ZESTAW 3 · TEST 3 · Sprzęt ogólny i ochronny */
+{ id:548, z:3, dz:29, q:"Ubranie pełnej ochrony chemicznej dla ratownika to:", a:[
+  "kategorii I typ 1, 2, 3, 4, 5, 6",
+  "kategoria IV typ 1, 2",
+  "kategorii III typ 5",
+  "kategorii III typ 1"], c:[3],
+  note:"Typ 1, kategoria III wg klucza; rozróżnić typ i kategorię." },
+{ id:549, z:3, dz:29, q:"W skład ubrania żaroochronnego ciężkiego USC-4 typu 3 wchodzi:", a:[
+  "dodatkowy kaptur",
+  "bluza z miejscem na aparat powietrzny",
+  "dodatkowa bielizna",
+  "płaszcz zewnętrzny (ponczo)"], c:[1] },
+{ id:550, z:3, dz:29, q:"Sprzęt ochrony dróg oddechowych dzielimy na:", a:[
+  "sprzęt filtracyjny oraz sprzęt izolacyjny",
+  "sprzęt szybko i wolno głosowy",
+  "aparaty o obiegu zamkniętym oraz aparaty o obiegu otwartym",
+  "aparaty podciśnieniowe oraz aparaty nadciśnieniowe"], c:[0],
+  note:"Podstawowy podział ODO to filtracyjny i izolacyjny. Obieg otwarty/zamknięty i podciśnienie/nadciśnienie to podziały aparatów, a nie całego ODO. Nowe zdjęcie zaznacza wszystkie trzy podziały bez rozróżnienia." },
+{ id:551, z:3, dz:29, multi:true, q:"W skład noszaka aparatu ODO wchodzi:", a:[
+  "stelaż noszaka",
+  "pasy barkowe",
+  "pas biodrowy",
+  "reduktor I stopnia"], c:[0,1,2,3],
+  note:"Klucz szkoleniowy; konstrukcja noszaka z zamontowanym reduktorem zależy od aparatu." },
+{ id:552, z:3, dz:29, q:"O aparatach izolujących podciśnieniowych mówimy, kiedy:", a:[
+  "ciśnienie w masce twarzowej jest mniejsze od ciśnienia atmosferycznego",
+  "ciśnienie w masce twarzowej jest większe od ciśnienia atmosferycznego",
+  "ciśnienie w masce twarzowej nie ma znaczenia",
+  "wszystkie odpowiedzi"], c:[0] },
+{ id:553, z:3, dz:29, q:"Manometr aparatu ochrony dróg oddechowych:", a:[
+  "po zamknięciu zaworu butli wskazuje ciśnienie powietrza, jakie w niej panuje",
+  "służy do otwarcia powietrza z butli do maski twarzowej",
+  "po otwarciu zaworu butli wskazuje ciśnienie powietrza, jakie w niej panuje",
+  "nie wiem"], c:[2] },
+{ id:554, z:3, dz:29, q:"Rozróżnia się następujące rodzaje przedmiotów ekwipunku osobistego:", a:[
+  "podstawowe oraz pomocnicze",
+  "pomocnicze oraz dodatkowe",
+  "podstawowe oraz kolejne",
+  "wszystkie odpowiedzi są poprawne"], c:[0] },
+{ id:555, z:3, dz:29, q:"Ile głównych grup sprzętu pożarniczego wyróżniamy?", a:[
+  "3",
+  "5",
+  "7"], c:[1],
+  note:"Podział wg arkusza KS6; różne systematyki mogą mieć inną liczbę grup." },
+
+/* ZESTAW 3 · TEST 3 · Motopompy i autopompy */
+{ id:556, z:3, dz:30, q:"Pompa o napędzie turbinowym:", a:[
+  "posiada jedną nasadę wlotową 52 i jedną nasadę wylotową 75",
+  "służy do pompowania wody z hydrantu podziemnego",
+  "jest urządzeniem, w którym czynnikiem roboczym jest woda napędzająca turbinę wodną",
+  "posiada jeden wirnik, jedną kierownicę oraz dwie nasady tłoczne"], c:[2] },
+{ id:557, z:3, dz:30, q:"W oznaczeniu M16/8 dotyczącym motopomp cyfra 16 oznacza:", a:[
+  "ciśnienie w atmosferach",
+  "wysokość podnoszenia w barach",
+  "wydajność maksymalną w l/min",
+  "wydajność nominalną w hl/min"], c:[3] },
+{ id:558, z:3, dz:30, q:"Manowakuometr zamontowany w motopompie służy do:", a:[
+  "monitorowania podciśnienia podczas zasysania i nadciśnienia przy przetłaczaniu",
+  "kontroli parametrów pracy pompy",
+  "kontroli ciśnienia ssania lub ciśnienia tłoczenia",
+  "pomiaru podciśnienia lub nadciśnienia po stronie ssawnej pompy"], c:[3],
+  note:"Manowakuometr mierzy podciśnienie lub nadciśnienie po stronie ssawnej pompy. B jest ogólnikowe; A myli stronę ssawną z tłoczną." },
+{ id:559, z:3, dz:30, multi:true, q:"W pompach wirowych odśrodkowych do zalania pompy wodą stosuje się:", a:[
+  "tłokowe pompy próżniowe",
+  "pompy łopatkowe",
+  "strumienice gazowe",
+  "pompy próżniowe membranowe"], c:[0,1,2,3] },
+{ id:560, z:3, dz:30, q:"Dyfuzor jest elementem pompy w którym woda :", a:[
+  "zwiększa prędkość i wzrasta jej ciśnienie",
+  "zwiększa prędkość kosztem spadku ciśnienia",
+  "nie zmienia prędkości",
+  "zwiększa ciśnienie kosztem spadku prędkości"], c:[3] },
+{ id:561, z:3, dz:30, q:"Ogólny podział motopomp:", a:[
+  "motopompy, autopompy, agregaty gaśnicze",
+  "do wody czystej, do szlamu",
+  "przenośne, przewoźne, pływające",
+  "lekkie, ciężkie"], c:[2] },
+{ id:562, z:3, dz:30, q:"Manometryczna wysokość podnoszenia jest to:", a:[
+  "różnica manometrycznej i geometrycznej wysokości ssania",
+  "iloczyn manometrycznej wysokości ssania i tłoczenia",
+  "suma manometrycznej wysokości ssania i tłoczenia",
+  "błąd pomiaru"], c:[2] },
+{ id:563, z:3, dz:30, q:"Praktyczna maksymalna wysokość ssania wynosi:", a:[
+  "760mmHg",
+  "1013 hPa",
+  "7500mm",
+  "7,5 bar"], c:[2] },
+{ id:564, z:3, dz:30, q:"W praktyce nie ma możliwości osiągnięcia teoretycznej wysokości ssania z kilku powodów , między innymi:", a:[
+  "duża wysokość ciśnienia tłoczenia",
+  "zbyt małe obroty wirnika pompy",
+  "opory przepływu, które zmniejszają wysokość ssania",
+  "za mała ilość łopatek wirnika"], c:[2] },
+{ id:565, z:3, dz:30, q:"W celu przeciwdziałania kawitacji można:", a:[
+  "zwiększyć długość linii ssawnej",
+  "zmniejszyć ciśnienie tłoczenia",
+  "zwiększyć ilość linii tłocznych",
+  "ograniczyć wysokość ssania"], c:[3] },
+{ id:566, z:3, dz:30, q:"Teoretyczna wysokość ssania wynosi:", a:[
+  "33,10 mH2O",
+  "760 cmHg",
+  "1033 cmH2O",
+  "nie da się tego określić"], c:[2] },
+{ id:567, z:3, dz:30, q:"Geometryczną wysokość ssania pompy mierzymy:", a:[
+  "od osi wału pompy do końca smoka ssawnego w linii pionowej",
+  "od osi wału pompy do końca smoka ssawnego wzdłuż węży",
+  "od osi wału pompy do lustra wody w linii pionowej",
+  "od osi wału pompy do lustra wody wzdłuż węży."], c:[2] },
+{ id:568, z:3, dz:30, q:"Elementem roboczym w pompach wirowych odśrodkowych jest:", a:[
+  "silnik",
+  "wał",
+  "wirnik",
+  "kierownica"], c:[2] },
+{ id:569, z:3, dz:30, q:"Manowakuometr umieszczony jest :", a:[
+  "po stronie ssawnej pompy",
+  "po stronie tłocznej pompy",
+  "w kolektorze wydechowym",
+  "przy zaworach tłocznych"], c:[0] },
+{ id:570, z:3, dz:30, q:"Pompa wirowa odśrodkowa dwu stopniowa posiada:", a:[
+  "dyfuzor, dwie kierownice i dwa wirniki",
+  "dyfuzor, kierownicę i dwa wirniki",
+  "dwa dyfuzory, dwie kierownice i dwa wirniki",
+  "kierownicę, dwa wirniki, dyfuzora nie posiada"], c:[1] },
+{ id:571, z:3, dz:30, q:"Zależność temperatury wody i głębokości ssania mówi nam:", a:[
+  "że, większa temperatura wody, głębokość ssania mniejsza",
+  "że, mniejsza temperatura wody, głębokość ssania mniejsza",
+  "że, większa temperatura wody, głębokość ssania większa",
+  "temperatura wody nie ma wpływu na głębokość ssania"], c:[0] },
+{ id:572, z:3, dz:30, q:"Doświadczenie Torricellego przedstawia nam:", a:[
+  "wysokość ciśnienia atmosferycznego",
+  "manometryczną wysokość ciśnienia pompy",
+  "praktyczną wysokość ssania pompy",
+  "teoretyczną wysokość podnoszenia pompy"], c:[0] },
+{ id:573, z:3, dz:30, q:"Ciśnienie 1 Bar równe jest:", a:[
+  "ok.1000hPa",
+  "ok.10000hPa",
+  "ok.100000hPa",
+  "ok. 100hPa"], c:[0] },
+{ id:574, z:3, dz:30, q:"Elementem, który powoduje wzrost ciśnienia w pompach wirowych odśrodkowych jest:", a:[
+  "obracający się wirnik",
+  "kierownica",
+  "dyfuzor",
+  "zawór"], c:[2] },
+{ id:575, z:3, dz:30, q:"Zależność głębokości ssania i wydajności w pompach wirowych odśrodkowych informuje nas:", a:[
+  "że, większa głębokość ssania, mniejsza wydajność pompy",
+  "że, mniejsza głębokość ssania, mniejsza wydajność pompy",
+  "że, większa głębokość ssania, większa wydajność pompy",
+  "że, mniejsza wydajność pompy, mniejsza głębokość ssania"], c:[0] },
+{ id:576, z:3, dz:30, q:"Zależność ciśnienia i wydajności przy stałych obrotach wirnika pompy informuje nas:", a:[
+  "że, wraz ze wzrostem ciśnienia wydajność maleje",
+  "że, wraz ze wzrostem ciśnienia wydajność rośnie",
+  "że, wraz ze wzrostem ciśnienia wydajność nie zmienia się",
+  "że, wraz ze wzrostem ciśnienia głębokość ssania maleje"], c:[0] },
+{ id:577, z:3, dz:30, q:"W pompach wirowych odśrodkowych do brudnej wody (szlamowych) stosuje się urządzenia:", a:[
+  "strumienice gazowe",
+  "tłokowe pompy próżniowe",
+  "łopatkowe pompy próżniowe",
+  "wszystkie odpowiedzi są błędne"], c:[3] },
+{ id:578, z:3, dz:30, q:"Pompy wirowe odśrodkowe:", a:[
+  "nie wymagają zalania",
+  "wymagają zalania",
+  "są samozasysające",
+  "wszystkie są wyposażone w urządzenia zasysające"], c:[1] },
+
+/* ZESTAW 3 · TEST 3 · Armatura wodna i pianowa */
+{ id:579, z:3, dz:31, q:"Jakie wielkości nasad posiadają prądownice wodne:", a:[
+  "25, 52 i 75",
+  "52, 75 i 110",
+  "tylko 52 i 75",
+  "tylko 75 i 110"], c:[0] },
+{ id:580, z:3, dz:31, q:"Wysysacz głębinowy posiada:", a:[
+  "nasadę 75 wylotową i nasadę 52 do zasilania",
+  "nasadę 75 do zasilania i nasadę 52 wylotową",
+  "dwie nasady do zasilania 52 i nasadę wylotową 110",
+  "dwie nasady do zasilania 52 i nasadę wylotową 75"], c:[0],
+  note:"Zdjęcie i PDF zbiorczy A; zachowano szkolny klucz." },
+{ id:581, z:3, dz:31, q:"Generator piany GPL2/700W wytwarza pianę o liczbie spienienia:", a:[
+  "1–20",
+  "21–200",
+  "powyżej 200",
+  "poniżej 200"], c:[2] },
+{ id:582, z:3, dz:31, q:"Symbol Z-2500 oznacza:", a:[
+  "wysysacz głębinowy o wydajności 25 hl",
+  "zasysacz liniowy o liczbie spienienia 2500",
+  "zwilżacz z zasuwą o przepustowości 2500 l/min",
+  "zbiornik wodny składany o pojemności 2500 l"], c:[3] },
+{ id:583, z:3, dz:31, q:"Przy pomocy prądownicy pianowej PP4/12 w ciągu 15 minut wytworzy się objętość piany ciężkiej:", a:[
+  "6 m3",
+  "72 m3 (400 l/min × 12 × 15 min = 72 000 l = 72 m3)",
+  "18 m3",
+  "7,2 m3"], c:[1] },
+{ id:584, z:3, dz:31, q:"Nominalna wydajność pianowa wytwornicy WP 4-75 wynosi:", a:[
+  "3000 l/min",
+  "4000 l/min",
+  "30 m3/min (400 l/min × 75 = 30 000 l/min = 30 m3/min)",
+  "40 m3/min"], c:[2] },
+{ id:585, z:3, dz:31, q:"Który z wymienionych czynników ma wpływ na straty w liniach wężowych?", a:[
+  "Obroty silnika motopompy lub autopompy",
+  "Wydajność pompy",
+  "Liczba i rodzaj armatury zastosowanej do budowania linii wężowej",
+  "Rodzaj użytego środka gaśniczego."], c:[2] },
+{ id:586, z:3, dz:31, q:"Zbieracz jest częścią armatury wodnej i można go zastosować, jako:", a:[
+  "Urządzenie do rozdzielenia jednego prądu wody 110 na dwa 75",
+  "Urządzenie do rozdzielenia jednego prądu wody 75 na dwa 52 i jeden 75",
+  "Urządzenie do zbierania wody z dwóch odcinków 75 na jeden 110",
+  "Urządzenie o symbolu ZB."], c:[2] },
+{ id:587, z:3, dz:31, q:"Rodzaje smoków ssawnych ze względu od konstrukcji to:", a:[
+  "Tylko skośne",
+  "Proste i skośne",
+  "Tylko proste",
+  "Proste i ukośne."], c:[1] },
+{ id:588, z:3, dz:31, q:"Oznaczenie liczbowe zbieracza to:", a:[
+  "2/75/110",
+  "2x75/110",
+  "2x110/75",
+  "75/110."], c:[1] },
+{ id:589, z:3, dz:31, q:"Jakie wielkości nasad posiadają WP?", a:[
+  "Tylko 52",
+  "52 i 75",
+  "Tylko 75",
+  "25 i 52."], c:[1] },
+{ id:590, z:3, dz:31, q:"Nominalna wydajność roztworu środka pianotwórczego prądownicy pianowej PP8-12 wynosi:", a:[
+  "80 l/min",
+  "12 dm³/min",
+  "8 hl/min",
+  "0,12 m³/min."], c:[2] },
+{ id:591, z:3, dz:31, q:"Do poboru środka pianotwórczego z zewnętrznego zbiornika służy:", a:[
+  "Wysysacz głębinowy",
+  "Wysysacz liniowy",
+  "Pompka tłokowo-próżniowa",
+  "Zasysacz liniowy."], c:[3] },
+{ id:592, z:3, dz:31, q:"Pianę średnią wytwarza się przy pomocy:", a:[
+  "Prądownic pianowych",
+  "Działka pianowego",
+  "Wytwornic pianowych",
+  "Generatorów piany."], c:[2] },
+{ id:593, z:3, dz:31, q:"Za pomocą wytwornicy WP4-75 pomieszczenie o wymiarach 10 m x 15 m x 4 m wypełni się pianą w czasie:", a:[
+  "15 min",
+  "10 min",
+  "20 min",
+  "25 min."], c:[2] },
+{ id:594, z:3, dz:31, q:"Do wytwarzania piany ciężkiej służy następujący sprzęt:", a:[
+  "GPL-2/650/S",
+  "PP2-12",
+  "WP2-150",
+  "PP8-25."], c:[1] },
+{ id:595, z:3, dz:31, q:"Do linii W-52 zaliczany jest zasysacz:", a:[
+  "Z8",
+  "Z2",
+  "Z6",
+  "Z3."], c:[1] },
+{ id:596, z:3, dz:31, q:"W generatorze piany lekkiej czynnikiem roboczym jest:", a:[
+  "Środek pianotwórczy",
+  "Wodny roztwór środka pianotwórczego",
+  "Woda",
+  "Ślinik spalinowy"], c:[1] },
+{ id:597, z:3, dz:31, q:"Oznaczenie DWP16/24 oznacza:", a:[
+  "Działko o zmiennej wydajności pianowej 16 m³ i 24 m³ piany przy ciśnieniu roboczym 8 MPa",
+  "Działko wodne pianowe o regulowanej wydajności 1600 i 2400 l/min przy ciśnieniu 8 bar",
+  "Działko wodno pianowe o regulowanej wydajności 800, 1600, 2400 l/min",
+  "Działko o regulowanej wydajności wodnej 800 i 1600 l/min i wydajności piany 2400 m/min."], c:[1] },
+{ id:598, z:3, dz:31, q:"Podaj nominalny wydatek wodny węża W-25:", a:[
+  "50 l/min",
+  "100 l/min",
+  "200 l/min",
+  "800 l/min."], c:[0] },
+{ id:599, z:3, dz:31, q:"Stojak hydrantowy służy:", a:[
+  "Zassaniu wody z hydrantu podziemnego",
+  "Poboru wody z hydrantu nadziemnego",
+  "Pobrania wody z hydrantu podziemnego",
+  "Jako uchwyt do przechowywania hydrantu."], c:[2] },
+{ id:600, z:3, dz:31, q:"Zgodnie z rozporządzeniem MSWiA z dnia 27 kwietnia 2010 ciśnienie próbne dla pożarniczych węży tłocznych do motopomp i autopomp średnicy 75 wynosi:", a:[
+  "18 bar",
+  "22,5 bar",
+  "12 bar",
+  "15 bar. wymagania."], c:[1],
+  note:"Wg źródłowego klucza. Pytanie odwołuje się do konkretnego rozporządzenia; zweryfikować obowiązujące" },
+{ id:601, z:3, dz:31, q:"Strata ciśnienia wynikająca ze wzrostu wysokości wynosi:", a:[
+  "760 mm Hg na każdy metr wysokości",
+  "100 hPa na każdy metr wysokości",
+  "1 bar na każdy metr wysokości",
+  "0,1 MPa na każdy metr wysokości."], c:[1],
+  note:"Źródło D jest błędne. 1 m słupa wody ≈ 9,81 kPa ≈ 100 hPa (0,1 bar)." },
+{ id:602, z:3, dz:31, multi:true, q:"Podaj, jaką objętość piany na minutę uzyskamy z poniżej wymienionego sprzętu:", a:[
+  "WP-2/75 – 15- 16 m3/min",
+  "PP-8 – 9,6 - 12 m3/min",
+  "WP-2/150 – 30 m3/min",
+  "PP4 – 4,8 - 6 m3/min"], c:[0,1,2,3] },
+{ id:603, z:3, dz:31, q:"Różnica w ilości piany wytworzonej przez wytwornicę WP-4/75 i prądownicę pianową PP-4 wynika między innymi z:", a:[
+  "Różnej ilości wodnego roztworu środka pianotwórczego przepływającego przez te urządzenia",
+  "Różnej ilości powietrza przepływającego przez te urządzenia",
+  "Wielkości urządzenia wytwarzającego",
+  "Różnej konstrukcji zaworu odcinającego."], c:[1] },
+{ id:604, z:3, dz:31, multi:true, q:"Minimalna pojemność zbiornika wodnego składanego wynosi:", a:[
+  "25 hl",
+  "2500 l",
+  "50 hl",
+  "500 l wyboru."], c:[0,1],
+  note:"A i B to identyczna wartość: 25 hl = 2500 l. Klucz zaznacza B; pytanie wadliwe jako jednokrotnego" },
+{ id:605, z:3, dz:31, q:"Prądownica pianowa służy do wytwarzania piany:", a:[
+  "lekkiej",
+  "średniej",
+  "ciężkiej",
+  "bardzo ciężkiej"], c:[2] },
+{ id:606, z:3, dz:31, q:"Wydajność piany 150 hl/min dotyczy następującego sprzętu pianowego:", a:[
+  "PP2",
+  "WP 2-75",
+  "PP4",
+  "WP 2-300"], c:[1],
+  note:"150 hl/min = 15 m³/min = 200 l/min × 75. Na zdjęciu błędnie zaznaczono A." },
+{ id:607, z:3, dz:31, q:"W rozdzielaczu stosujemy zawory:", a:[
+  "kłowe",
+  "grzybkowe, kulowe",
+  "pneumatyczne, grzybkowe, kulowe"], c:[1] },
+{ id:608, z:3, dz:31, q:"Pożarnicze węże tłoczne występują w wielkościach:", a:[
+  "25, 52, 75, 110",
+  "25, 42, 52, 75, 110",
+  "75, 52, 110"], c:[1],
+  note:"Według arkusza; nie jest to pełny wykaz wszystkich dostępnych średnic." },
+{ id:609, z:3, dz:31, q:"Maksymalna długość rzutu strumienia piany dla prądownicy pianowej PP8 wynosi:", a:[
+  "20 m",
+  "25 m",
+  "30 m"], c:[2],
+  note:"Klucz szkoleniowy; zależy od modelu i warunków pracy." },
+{ id:610, z:3, dz:31, q:"Jeżeli ciśnienie wody w sieci wynosi 0,4 MPa lub więcej, czy można prowadzić podawanie wody bezpośrednio z hydrantu?", a:[
+  "tak",
+  "nie"], c:[0],
+  note:"Klucz szkoleniowy; zależy również od wydajności i warunków zasilania." },
+
+/* ZESTAW 3 · TEST 3 · Podręczny sprzęt gaśniczy */
+{ id:611, z:3, dz:32, q:"Ze względu na sposób magazynowania czynnika roboczego (gazu napędowego) wyróżniamy gaśnice:", a:[
+  "ABC; BC",
+  "A, B, C, D, F",
+  "Z, X",
+  "ABCX, BCZ"], c:[2] },
+{ id:612, z:3, dz:32, q:"Gaśnica proszkowa to najpopularniejszy typ gaśnic, w których środkiem gaśniczym jest proszek (drobno zmielone, niepalne związki fosforanowe lub węglanowe) wyrzucany za pomocą sprężonego gazu; do jakich grup pożarów są używane:", a:[
+  "ZX",
+  "A, B, C, D, F",
+  "ABC, BC",
+  "AB, BC"], c:[2] },
+{ id:613, z:3, dz:32, q:"Sito kominowe to sprzęt, który wchodzi w skład jakiego rodzaju sprzętu:", a:[
+  "podręcznego sprzętu gaśniczego",
+  "mechanicznego",
+  "burzącego",
+  "ręcznego"], c:[0] },
+{ id:614, z:3, dz:32, q:"Podręczny sprzęt gaśniczy jest to:", a:[
+  "przenośny sprzęt gaśniczy uruchamiany ręcznie, służący do zwalczania pożarów w zarodku",
+  "stacjonarny sprzęt gaśniczy uruchamiany ręcznie, służący do zwalczania pożarów w zarodku",
+  "przewoźny sprzęt gaśniczy uruchamiany ręcznie, służący do zwalczania pożarów w zarodku",
+  "wszystkie odpowiedzi są błędne"], c:[0] },
+{ id:615, z:3, dz:32, q:"Jaka litera w nazwie gaśnicy oznacza środek gaśniczy pod stałym ciśnieniem?", a:[
+  "Y",
+  "X",
+  "Z"], c:[1] },
+
+/* ZESTAW 3 · TEST 3 · Sprzęt burzący i mechaniczny */
+{ id:616, z:3, dz:33, open:true, q:"Wymień rodzaje wyciągarek silnikowych.", model:[
+  "Elektryczne i hydrauliczne (wg arkusza)."] },
+{ id:617, z:3, dz:33, q:"Jaki jest maksymalny uciąg wyciągarki elektrycznej (wg arkusza)?", a:[
+  "5 t",
+  "13 t",
+  "16 t"], c:[1],
+  note:"Wartość szkolna, nie uniwersalny limit urządzeń." },
+{ id:618, z:3, dz:33, open:true, q:"Podział wyciągarek ręcznych.", model:[
+  "Linowe i łańcuchowe (wg zdjęcia)."] },
+{ id:619, z:3, dz:33, open:true, q:"Opisz budowę wyciągarki na rysunku.", model:[
+  "Na zdjęciu odpowiedzi odręczne częściowo nieczytelne; zweryfikować z dokumentacją modelu."] },
+{ id:620, z:3, dz:33, open:true, q:"Jakie napięcia akumulatora pojazdu wykorzystują wyciągarki elektryczne?", model:[
+  "12 V i 24 V (wg arkusza)."] },
+{ id:621, z:3, dz:33, q:"Jaki jest maksymalny uciąg wyciągarki hydraulicznej (wg arkusza)?", a:[
+  "10 t",
+  "20 t",
+  "30 t"], c:[2],
+  note:"Wartość szkolna, nie uniwersalny limit urządzeń." },
+{ id:622, z:3, dz:33, open:true, q:"Wymień rodzaje napędu w wyciągarkach ręcznych.", model:[
+  "Korbowy i dźwigniowy (wg arkusza)."] },
+{ id:623, z:3, dz:33, open:true, q:"Wymień narzędzia udarowe w młotach.", model:[
+  "Łopatkowe, szpice, przecinaki (odczyt orientacyjny ze zdjęcia)."] },
+{ id:624, z:3, dz:33, open:true, q:"Wymień rodzaje młotów udarowych.", model:[
+  "Hydrauliczne, pneumatyczne, spalinowe, elektryczne (wg zdjęcia)."] },
+{ id:625, z:3, dz:33, q:"Młoty udarowe podzielone na klasy według masy:", a:[
+  "lekkie 5 kg, średnie 8 kg, ciężkie 15 kg",
+  "lekkie 2 kg, średnie 10 kg, ciężkie 12 kg",
+  "lekkie 2 kg, średnie 5 kg, ciężkie 10 kg"], c:[2],
+  note:"Wg arkusza; podział szkoleniowy." },
+{ id:626, z:3, dz:33, multi:true, q:"Jaki napęd mogą mieć wyciągarki?", a:[
+  "mechaniczny",
+  "hydrauliczny",
+  "ręczny",
+  "elektryczny"], c:[0,1,2,3] },
+
+/* ZESTAW 3 · TEST 3 · Hydraulika, rozpieracze, pneumatyka i normy */
+{ id:627, z:3, dz:34, q:"Agregat hydrauliczny przeznaczony do zasilania dwóch narzędzi, które działają jednocześnie, ma symbol:", a:[
+  "STO",
+  "ATO",
+  "MTO",
+  "MSO"], c:[2] },
+{ id:628, z:3, dz:34, q:"Oznaczenie AS35/750-15 zgodne z normą PN-EN 13204 dotyczy następującego sprzętu:", a:[
+  "agregat piany lekkiej o wydajności wodnej 35 hl/min i liczbie spienienia 750",
+  "rozpieracz ramieniowy typ AS o nominalnej sile rozpierania 35 kN, nominalnym rozwarciu ramion 750 mm i masie 15 kg",
+  "nożyce hydrauliczne typ AS o nominalnej sile cięcia 35 kN, nominalnym rozwarciu ostrzy 750 mm i masie 15 kg kg",
+  "rozpieracz cylindryczny typ AS o sile rozpierania 35 kN, wysuwie tłoczyska 750 mm i masie 15"], c:[1] },
+{ id:629, z:3, dz:34, multi:true, q:"Co wchodzi w skład pneumatycznego zestawu podnoszącego?", a:[
+  "korek pneumatyczny",
+  "reduktor ciśnienia",
+  "przewody, w których czynnikiem roboczym jest sprężone powietrze",
+  "przewody, w których czynnikiem roboczym jest sprężona ciecz"], c:[1,2] },
+{ id:630, z:3, dz:34, multi:true, q:"Z jakich elementów składa się siłownik dwustronnego działania stosowany w narzędziach hydraulicznych:", a:[
+  "dwie komory robocze",
+  "uszczelniacz",
+  "tłoczysko",
+  "tłok"], c:[0,1,2,3] },
+{ id:631, z:3, dz:34, multi:true, q:"Siłowniki pneumatyczne niskociśnieniowe umożliwiają:", a:[
+  "wysokie podnoszenie",
+  "niskie podnoszenie",
+  "unoszenie ze stałą siłą na całej powierzchni roboczej",
+  "mają nieograniczony zakres prawidłowego działania niezależnie od temperatury WZORCOWYMI (91–96)"], c:[0,2] },
+
+/* ZESTAW 3 · TEST 3 · Drabiny, skokochrony i sprzęt wysokościowy */
+{ id:632, z:3, dz:35, q:"Skokochrony, które utrzymują swój kształt dzięki pneumatycznemu stelażowi, są zasilane:", a:[
+  "wentylatorami spalinowymi",
+  "butlą sprężonego powietrza",
+  "wentylatorami elektrycznymi",
+  "wszystkie odpowiedzi są poprawne"], c:[1] },
+{ id:633, z:3, dz:35, q:"Wierzchołek drabiny powinien wystawać ponad konstrukcję podpierającego elementu:", a:[
+  "jeden szczebel",
+  "dwa szczeble",
+  "trzy szczeble",
+  "cztery szczeble"], c:[2] },
+{ id:634, z:3, dz:35, q:"Linka strażacka ratownicza o średnicy 12 mm i długości 2000 cm posiada minimalną wytrzymałość na zerwanie:", a:[
+  "25 kg",
+  "15 kN",
+  "800 kg",
+  "1500 kN"], c:[1],
+  note:"15 kN, w przybliżeniu 1500 kgf; na nowych zdjęciach występuje rozbieżność długości 2000 mm vs 2000 cm i jednostek. Nie mylić kg masy z siłą." },
+{ id:635, z:3, dz:35, multi:true, q:"Nasadkowa drabina to:", a:[
+  "drabina jednoprzęsłowa",
+  "drabina wieloprzęsłowa",
+  "drabina mechaniczna",
+  "drabina ratownicza"], c:[1,3] },
+{ id:636, z:3, dz:35, multi:true, q:"Skokochrony pneumatyczne dzielimy na:", a:[
+  "napełniane szybko",
+  "napełniane wentylatorami",
+  "napełniane podciśnieniowo",
+  "napełniane z butli ze sprężonym powietrzem"], c:[1,3] },
+{ id:637, z:3, dz:35, open:true, q:"Wymień co najmniej sześć elementów szelek ratowniczych.", model:[
+  "Pas naramienny, biodrowy, udowy, pętla zaczepu piersiowego, tylna klamra zaczepowa, klamra łącząco-regulacyjna, karabinek (wg arkusza)."] },
+{ id:638, z:3, dz:35, open:true, q:"Podaj parametry drewnianej drabiny nasadkowej: długość 1–4 przęseł, rozstaw bocznic, masa 1 przęsła.", model:[
+  "Wg arkusza sprzętu: 2730, 4650, 6570, 8490 mm; rozstaw 400/480 mm; 12 kg.",
+  "Drugi arkusz podaje 2730, 4680, 6630, 8580 mm i ok. 380 mm; sprawdzić konkretny model."] },
+{ id:639, z:3, dz:35, q:"Kąt pochylenia drabiny przystawnej nie może być większy niż:", a:[
+  "50°",
+  "65°",
+  "75°",
+  "85°"], c:[2] },
+{ id:640, z:3, dz:35, q:"Maksymalnie z ilu przęseł sprawia się regulaminowo DN 2,73?", a:[
+  "trzech",
+  "czterech",
+  "pięciu",
+  "sześciu"], c:[1] },
+{ id:641, z:3, dz:35, q:"Standardowo drabinę wysuwaną o symbolu D 10 W stosuje się:", a:[
+  "zawsze podpartą",
+  "może być stosowana jako wolnostojąca",
+  "może być stosowana jako wolnostojąca pod warunkiem niewysuwania górnego przęsła oraz zabezpieczenia jej drążkami podporowymi",
+  "wszystkie odpowiedzi"], c:[0],
+  note:"Klucz szkoleniowy; obowiązuje instrukcja konkretnego modelu." },
+{ id:642, z:3, dz:35, q:"Drabina słupkowa to drabina o symbolu:", a:[
+  "D-5",
+  "D-3,1",
+  "D-4,2",
+  "D-3,4"], c:[1] },
+{ id:643, z:3, dz:35, q:"Sprzęt ewakuacyjny jest to specjalistyczny sprzęt przeznaczony do przeprowadzania ewakuacji z zagrożonych miejsc i terenów:", a:[
+  "na wysokości i terenów niższych",
+  "terenów równych",
+  "odpowiedzi A i B są poprawne",
+  "wszystkie odpowiedzi błędne"], c:[2] },
+{ id:644, z:3, dz:35, q:"Wszystkie typy drabin przenośnych zgodnie z normą muszą być trwale oznakowane, np. napisami lub tabliczkami, na wysokości:", a:[
+  "1,5–2 m nad stopą drabiny",
+  "1,5–1,8 m nad stopą drabiny",
+  "2 m nad stopą drabiny"], c:[0],
+  note:"Według arkusza; brak wskazanej edycji normy. Podstawa weryfikacji i uwagi Materiał oparty na dotychczasowym arkuszu oraz 30 dodatkowych zdjęciach IMG_4666–4695. Porównano treść pytań, nie tylko litery odpowiedzi. Zdjęcia z niepełnymi, rozmytymi fragmentami (m.in. górny fragment IMG_4667 i końcówka IMG_4683) nie pozwalają odtworzyć pełnej treści każdego pytania. Nie uzupełniano ich zgadywaniem. Wybrane źródła sprawdzające: KSRG: Dz.U. 2026 poz. 872, https://eli.gov.pl/eli/DU/2026/872/ogl/pol BHP PSP: Dz.U. 2021 poz. 1681, https://eli.gov.pl/api/acts/DU/2021/1681/text.html Kierowanie ruchem: Dz.U. 2023 poz. 1101, https://eli.gov.pl/api/acts/DU/2023/1101/text.html KG PSP – zasady organizacji ratownictwa: https://www.gov.pl/web/kgpsp/zasady-ksrg KG PSP – ceremoniał pożarniczy: https://www.gov.pl/web/kgpsp/ceremonial-pozarniczy" }
 ];
 
 QUESTIONS.forEach(q => { if (!q.z) q.z = 1; });   // wszystko bez oznaczenia należy do zestawu 1
@@ -1387,11 +3625,17 @@ $("#lNext").addEventListener("click", () => {
 /* ====== PRZEŁĄCZNIK ZESTAWÓW ====== */
 function opisZestawu() {
   const qs = pula(), dz = dzialyZestawu(), otw = qs.filter(q => q.open).length;
-  const nazwy = dz.map(d => d.short || d.name).join(", ");
+  const skroty = dz.map(d => d.short || d.name);
+  const nazwy = skroty.length > 6
+    ? skroty.slice(0, 6).join(", ") + " i " + (skroty.length - 6) + " innych"
+    : skroty.join(", ");
   const baza = zestaw === 0
-    ? "Oba zestawy razem: " + qs.length + " pytań z " + dz.length + " działów."
+    ? "Wszystkie zestawy razem: " + qs.length + " pytań z " + dz.length + " działów."
     : qs.length + " pytań z " + dz.length + " działów: " + nazwy + ".";
-  return baza + (otw ? " W tym " + otw + " pytania otwarte — pojawiają się tylko w nauce." : "");
+  const ost = otw % 10, ost2 = otw % 100;
+  const slowo = otw === 1 ? "pytanie otwarte"
+    : (ost >= 2 && ost <= 4 && !(ost2 >= 12 && ost2 <= 14)) ? "pytania otwarte" : "pytań otwartych";
+  return baza + (otw ? " W tym " + otw + " " + slowo + " — pojawiają się tylko w nauce." : "");
 }
 function drawSets() {
   const box = $("#setFilters");
