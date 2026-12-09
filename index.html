@@ -145,21 +145,26 @@ button{font-family:inherit;color:inherit}
 /* okrągła pieczęć „POWODZENIA NA EGZAMINIE” */
 .exam-badge{
   position:absolute;top:14px;right:14px;z-index:2;
-  width:132px;height:132px;border-radius:50%;
-  display:grid;place-items:center;text-align:center;
+  width:176px;height:176px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-align:center;
   border:3px solid var(--line);background:#ffd23f;color:#241a00;
-  box-shadow:4px 4px 0 var(--shadow), inset 0 0 0 4px var(--panel), inset 0 0 0 7px var(--line);
-  font-size:7px;line-height:1.9;padding:20px;
+  box-shadow:5px 5px 0 var(--shadow), inset 0 0 0 5px var(--panel), inset 0 0 0 9px var(--line);
+  font-size:9px;line-height:1.7;padding:22px;
   animation:badgeWobble 2.8s ease-in-out infinite;
   transform-origin:50% 50%;
 }
-.exam-badge b{display:block;font-size:9px;color:#c92a1f;text-shadow:1px 1px 0 #fff2c2;margin-bottom:2px}
+.exam-badge span{display:block;width:100%;transform:translateY(-3px)}   /* optyczne wyrównanie w kole */
+.exam-badge b{display:block;font-size:12px;color:#c92a1f;text-shadow:1px 1px 0 #fff2c2;margin:0 0 10px}
 @keyframes badgeWobble{
   0%,100%{transform:rotate(-7deg)}
   50%{transform:rotate(7deg)}
 }
-@media (max-width:760px){
-  .exam-badge{position:static;margin:0 auto 16px;width:124px;height:124px;font-size:7px;padding:18px}
+@media (min-width:1000px){
+  .title-card{min-height:214px;padding-left:216px;padding-right:216px;display:flex;flex-direction:column;justify-content:center}
+}
+@media (max-width:999px){
+  .exam-badge{position:static;margin:0 auto 18px;width:156px;height:156px;font-size:8px;padding:20px}
+  .exam-badge b{font-size:10px;margin-bottom:8px}
 }
 
 .select-label{font-size:11px;color:var(--yellow);margin:4px 2px}
@@ -310,7 +315,7 @@ button{font-family:inherit;color:inherit}
   <!-- ====== MENU ====== -->
   <main id="screen-menu">
     <div class="title-card">
-      <div class="exam-badge pix" id="examBadge"><b>POWODZENIA</b>NA<br>EGZAMINIE</div>
+      <div class="exam-badge pix" id="examBadge"><span><b>POWODZENIA</b>NA<br>EGZAMINIE</span></div>
       <h1 class="logo">STRAŻAK<span class="sub">POWTÓRKA DO EGZAMINU PSP</span></h1>
       <p class="tagline" id="tagline"></p>
     </div>
@@ -3688,6 +3693,14 @@ function drawSets() {
     Math.ceil(len * PASS) + "/" + len + ").";
 }
 drawSets();
+
+/* pieczęć „POWODZENIA NA EGZAMINIE” znika sama po dniu egzaminu (10.12.2026) */
+(function ukryjBadgePoEgzaminie() {
+  const badge = $("#examBadge");
+  if (!badge) return;
+  const koniec = new Date(2026, 11, 10, 23, 59, 59);   // miesiące liczone od zera, więc 11 = grudzień
+  if (Date.now() > koniec.getTime()) badge.remove();
+})();
 
 /* skróty klawiszowe w quizie i nauce */
 document.addEventListener("keydown", (e) => {
